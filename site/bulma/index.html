@@ -7,14 +7,14 @@
     <title>Bulma — SPV Workspace | Vegeta</title>
     <meta
       name="description"
-      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing and payment instructions. Self-hosted and open source."
+      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing, payment instructions and closing. Self-hosted and open source."
     />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Bulma — SPV Workspace | Vegeta" />
     <meta
       property="og:description"
-      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing and payment instructions. Self-hosted and open source."
+      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing, payment instructions and closing. Self-hosted and open source."
     />
     <meta property="og:url" content="https://vegeta-ops.vercel.app/bulma/" />
     <meta property="og:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="Bulma — SPV Workspace | Vegeta" />
     <meta
       name="twitter:description"
-      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing and payment instructions. Self-hosted and open source."
+      content="Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing, payment instructions and closing. Self-hosted and open source."
     />
     <meta name="twitter:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta name="twitter:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
@@ -186,7 +186,7 @@
       <section class="steps" id="how" aria-labelledby="how-h">
         <h2 class="sr-only" id="how-h">How it works</h2>
         <div class="steps__body" data-tone="dark">
-          <div class="deck deck--4" data-deck>
+          <div class="deck deck--5" data-deck>
             <div class="deck__stage">
               <div class="deck__cards">
                 <article class="card" id="step-1" data-card data-tone="dark">
@@ -341,6 +341,61 @@
                     </div>
                   </div>
                 </article>
+                <article class="card" id="step-5" data-card data-tone="dark">
+                  <div class="card__text">
+                    <p class="eyebrow">Step 5 · Close</p>
+                    <h3 class="card__title">The lead confirms the amounts. The operator pays the company.</h3>
+                    <p class="card__body">
+                      The operator works out the allocation in Goten and reads the result back. A second person approves the release sheet before the payout.
+                      Then each investor gets a certificate.
+                    </p>
+                  </div>
+                  <div class="media media--sky">
+                    <div class="media__stage">
+                      <div class="media__glow" aria-hidden="true"></div>
+                      <div class="media__frame media__frame--illus">
+                        <div
+                          class="illus illus--close"
+                          data-illus="close"
+                          role="img"
+                          aria-label="A sample deal&rsquo;s closing tasks in order and who each waits on. Done: the final amounts, the lead; the company&rsquo;s agreement, the company; the signing, the lead. Now: paying the company, the operator. Not started: the documents to investors, the operator."
+                        >
+                          <div aria-hidden="true">
+                            <div class="illus__head"><span class="illus__title">Closing tasks</span></div>
+                            <ul class="illus__rows">
+                              <li class="illus__row ia ia--1">
+                                <span class="illus__who"
+                                  >Fees and final amounts<small><span>Waits on</span> <span>the lead</span></small></span
+                                ><span class="pill pill--plain">Done</span>
+                              </li>
+                              <li class="illus__row ia ia--2">
+                                <span class="illus__who"
+                                  >Waiting for the company&rsquo;s agreement<small><span>Waits on</span> <span>the company</span></small></span
+                                ><span class="pill pill--plain">Done</span>
+                              </li>
+                              <li class="illus__row ia ia--3">
+                                <span class="illus__who"
+                                  >Reviewing and signing the agreement<small><span>Waits on</span> <span>the lead</span></small></span
+                                ><span class="pill pill--plain">Done</span>
+                              </li>
+                              <li class="illus__row is-focus ia ia--4">
+                                <span class="illus__who"
+                                  >Paying the company<small><span>Waits on</span> <span>the operator</span></small></span
+                                ><span class="pill pill--plain">Now</span>
+                              </li>
+                              <li class="illus__row ia ia--5">
+                                <span class="illus__who"
+                                  >Documents to investors, then closed<small><span>Waits on</span> <span>the operator</span></small></span
+                                ><span class="pill pill--plain">Not started</span>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <!-- /illus -->
+                      </div>
+                    </div>
+                  </div>
+                </article>
               </div>
               <ol class="deck__nav" aria-label="Steps">
                 <li>
@@ -361,6 +416,11 @@
                 <li>
                   <a href="#step-4" data-deck-link
                     >Follow<span class="deck__bar" aria-hidden="true"><span></span></span
+                  ></a>
+                </li>
+                <li>
+                  <a href="#step-5" data-deck-link
+                    >Close<span class="deck__bar" aria-hidden="true"><span></span></span
                   ></a>
                 </li>
               </ol>

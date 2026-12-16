@@ -31,7 +31,7 @@ const layout = (page) =>
     })),
   }))
 try {
-  for (const path of ['/goten/', '/trunks/']) {
+  for (const path of ['/bulma/', '/goten/', '/trunks/']) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: out, size: { width: 1440, height: 900 } } })
     const page = await context.newPage()
     page.setDefaultTimeout(10000)
@@ -86,9 +86,15 @@ try {
       // Stop the second card in the middle and watch a complete illustration cycle without moving the page.
       await moveTo(page, 0.45)
       const incoming = page.locator('[data-illus]').nth(1)
-      await page.waitForFunction(() => document.querySelectorAll('[data-illus]')[1].classList.contains('is-on'))
+      // /bulma/'s second picture is short and still below the cards' lower edge here; it plays once it is in view, at 0.55 below
+      if (path !== '/bulma/') await page.waitForFunction(() => document.querySelectorAll('[data-illus]')[1].classList.contains('is-on'))
       assert.equal(await page.locator('[data-deck-link][aria-current="step"]').getAttribute('href'), '#step-1')
       await moveTo(page, 0.55)
+      // running, with its start time set: a picture that has only just come into view has none yet
+      await page.waitForFunction(() => {
+        const el = document.querySelectorAll('[data-illus]')[1]
+        return el.classList.contains('is-on') && typeof el.getAnimations({ subtree: true })[0]?.startTime === 'number'
+      })
       const before = await incoming.evaluate((el) => ({
         y: scrollY,
         top: el.closest('[data-card]').getBoundingClientRect().top,

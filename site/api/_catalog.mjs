@@ -12,7 +12,7 @@ export default {
   {
    "id": "bulma",
    "title": "Bulma — SPV Workspace",
-   "desc": "Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing and payment instructions. Self-hosted and open source.",
+   "desc": "Bulma by Vegeta: an SPV workspace for syndicate leads and the investors they invite. Invitations, eligibility, commitments, identity checks, signing, payment instructions and closing. Self-hosted and open source.",
    "groups": [
     "Bulma: Raise a deal and bring investors in"
    ]

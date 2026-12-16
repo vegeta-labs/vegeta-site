@@ -1135,6 +1135,9 @@ a:hover > .arrow {
   .js .deck--4 {
     --steps: 4;
   }
+  .js .deck--5 {
+    --steps: 5;
+  }
   /* The stage and scroll geometry match the live site. */
   .js .deck__stage {
     position: sticky;

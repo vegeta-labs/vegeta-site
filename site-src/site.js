@@ -393,14 +393,23 @@ function scrollEffects() {
   }
 
   // the step links scroll to where that card is fully up, not to the card's own (stacked) position
-  links.forEach((a, i) => {
-    a.addEventListener('click', (e) => {
-      if (!pinned()) return
-      e.preventDefault()
-      const run = deck.offsetHeight - innerHeight
-      const top = deck.getBoundingClientRect().top + scrollY + (run * i) / (cards.length - 1)
-      scrollTo({ top, behavior: 'smooth' })
-    })
+  const go = (i, behavior) => {
+    if (i < 0 || !pinned()) return false
+    const run = deck.offsetHeight - innerHeight
+    scrollTo({ top: deck.getBoundingClientRect().top + scrollY + (run * i) / (cards.length - 1), behavior })
+    return true
+  }
+  links.forEach((a, i) => a.addEventListener('click', (e) => go(i, 'smooth') && e.preventDefault()))
+  // an address that names a step opens at that step; a reload or Back keeps the reader's own place
+  const toHash = () =>
+    go(
+      links.findIndex((a) => a.hash === location.hash),
+      'instant',
+    )
+  addEventListener('hashchange', toHash)
+  // two frames after load: Safari makes its own jump to the address once more after the load event
+  addEventListener('load', () => {
+    if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') requestAnimationFrame(() => requestAnimationFrame(toHash))
   })
 
   addEventListener('scroll', queue)

@@ -25,7 +25,7 @@ try {
     page.on('pageerror', (e) => errors.push(`${variant}: ${e.message}`))
     page.on('console', (m) => m.type() === 'error' && errors.push(`${variant}: ${m.text()}`))
     if (variant === 'noobserver') await page.addInitScript(() => delete window.IntersectionObserver)
-    for (const path of ['/goten/', '/trunks/']) {
+    for (const path of ['/bulma/', '/goten/', '/trunks/']) {
       await page.goto(base + path)
       await page.evaluate(() => document.fonts.ready)
       const cards = page.locator('[data-card]')
@@ -118,7 +118,7 @@ try {
     const page = await browser.newPage(variants[variant])
     page.setDefaultTimeout(10000)
     page.on('pageerror', (e) => errors.push(`independent/${variant}: ${e.message}`))
-    for (const path of ['/goten/', '/trunks/']) {
+    for (const path of ['/bulma/', '/goten/', '/trunks/']) {
       await page.goto(base + path)
       const count = await page.locator('[data-card]').count()
       for (let i = 1; i < count; i++) {
@@ -133,6 +133,32 @@ try {
             },
             i - 1 + fraction,
           )
+          // a short picture can still be below the cards' lower edge at this point: then it must not play yet
+          await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+          const below = await page.evaluate((i) => {
+            const top = document.querySelectorAll('[data-illus]')[i].getBoundingClientRect().top
+            return top >= Math.min(innerHeight, document.querySelector('.deck__cards').getBoundingClientRect().bottom)
+          }, i)
+          if (below) {
+            assert.ok(path === '/bulma/' && fraction === 0.45, 'only a short /bulma/ picture may still be out of view, and only before the middle')
+            await page.waitForTimeout(250)
+            assert.ok(
+              !(await page.evaluate((i) => document.querySelectorAll('[data-illus]')[i].classList.contains('is-on'), i)),
+              'a picture out of view must not play',
+            )
+            // just before the middle it is in view, and the previous step is still the current one: the same checks run there
+            await page.evaluate(
+              (progress) => {
+                const d = document.querySelector('[data-deck]')
+                scrollTo({
+                  top: d.getBoundingClientRect().top + scrollY + ((d.offsetHeight - innerHeight) * progress) / (d.querySelectorAll('[data-card]').length - 1),
+                  behavior: 'instant',
+                })
+              },
+              i - 1 + 0.49,
+            )
+            await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+          }
           await page.waitForFunction((i) => document.querySelectorAll('[data-illus]')[i].classList.contains('is-on'), i)
           const state = await page
             .locator('[data-illus]')
@@ -156,14 +182,16 @@ try {
           assert.ok(after.time > state.time + 100, 'animation time must advance while the card stays in the middle')
         }
       }
-      console.log(`independent/${variant}${path}: every incoming illustration plays at45/55/65%, including before the current-step change PASS`)
+      console.log(
+        `independent/${variant}${path}: every incoming illustration plays at45 (or49, once in view)/55/65%, including before the current-step change PASS`,
+      )
     }
     await page.close()
   }
   // Visibility and reduced-motion preference changes must also work during an active cycle.
   const page = await browser.newPage(variants.light)
   page.on('pageerror', (e) => errors.push(`lifecycle: ${e.message}`))
-  for (const path of ['/goten/', '/trunks/']) {
+  for (const path of ['/bulma/', '/goten/', '/trunks/']) {
     await page.goto(base + path)
     const focus = () =>
       page.evaluate(() => {

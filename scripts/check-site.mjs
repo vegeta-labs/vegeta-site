@@ -937,7 +937,42 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   const scene = /<figure class="scene[^"]*"[\s\S]*?<figcaption/.exec(page)?.[0] ?? ''
   if (!scene) fail('/bulma/: no hero picture')
   const pictures = [...page.matchAll(illustrationPattern)]
-  if (pictures.map((m) => m[1]).join(',') !== 'setup,invite,pay,follow') fail('/bulma/: expected the setup, invite, pay and follow step pictures, in order')
+  if (pictures.map((m) => m[1]).join(',') !== 'setup,invite,pay,follow,close')
+    fail('/bulma/: expected the setup, invite, pay, follow and close step pictures, in order')
+  // plan 46: the closing picture is Bulma's whole task list: each stage's name, whom it waits on in the shipped packs, and a
+  // status, in Bulma's order; the stages before the current one are done and the ones after it have not started
+  {
+    const lib = stripComments(read(join(BULMA, 'src/lib/closingTasks.ts')))
+    const web = stripComments(read(join(BULMA, 'src/web/Closing.tsx')))
+    const pairs = (body) => Object.fromEntries([...(body ?? '').matchAll(/(\w+):\s*(['"])(.*?)\2/g)].map((m) => [m[1], m[3]]))
+    const labels = pairs(/const LABEL[^=]*=\s*\{([\s\S]*?)\}/.exec(lib)?.[1])
+    const party = pairs(/const PARTY_WORDS = words\(\{([\s\S]*?)\}\)/.exec(web)?.[1])
+    const status = pairs(/const TASK_WORDS = words\(\{([\s\S]*?)\}\)/.exec(web)?.[1])
+    const order = [...(/const STAGES\b[^=]*=\s*\[([^\]]*)\]/.exec(lib)?.[1] ?? '').matchAll(/'(\w+)'/g)].map((m) => m[1])
+    const packs = readdirSync(join(BULMA, 'packs')).filter((d) => existsSync(join(BULMA, 'packs', d, 'pack.json')))
+    const waits = packs.map((d) => {
+      const found = []
+      const look = (o) => {
+        if (!o || typeof o !== 'object') return
+        if (order.length && order.every((s) => o[s]?.waiting_on)) found.push(order.map((s) => o[s].waiting_on).join())
+        Object.values(o).forEach(look)
+      }
+      look(JSON.parse(read(join(BULMA, 'packs', d, 'pack.json'))))
+      return found.join(';')
+    })
+    if (order.length !== 5 || !waits.length || new Set(waits).size !== 1 || waits[0].split(',').length !== 5)
+      fail("/bulma/: cannot read one closing task list from Bulma's source and shipped packs")
+    else {
+      const now = order.indexOf('payout')
+      const want = [
+        'Closing tasks',
+        ...order.flatMap((s, i) => [labels[s], 'Waits on', party[waits[0].split(',')[i]], i < now ? status.done : i === now ? status.current : status.waiting]),
+      ]
+      const got = leaves((pictures.find((m) => m[1] === 'close')?.[0] ?? '').replace(/aria-label="[^"]*"/, '')).map((t) => t.replace(/\u2019/g, "'"))
+      if (want.some((w) => !w) || got.join(' | ') !== want.join(' | '))
+        fail(`/bulma/: the closing picture is not Bulma's task list\n  expected: ${want.join(' | ')}\n  actual:   ${got.join(' | ')}`)
+    }
+  }
   const unbacked = new Set()
   for (const frag of [scene, ...pictures.map((m) => m[0].replace(/aria-label="[^"]*"/, ''))])
     for (const t of leaves(frag)) if (!ui.has(t) && !demoValues.includes(t)) unbacked.add(t)
@@ -1005,7 +1040,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   const allowed = new Set(['2.0', bulmaVersion, ...facts.flatMap(([f]) => [f, ...(f.match(/\d+(?:[.,]\d+)*/g) ?? [])])])
   const rest = plain(
     page
-      .replace(/<p class="eyebrow">Step [1-4] · /g, '<p class="eyebrow">')
+      .replace(/<p class="eyebrow">Step [1-5] · /g, '<p class="eyebrow">')
       .replace(/<span class="built__n">0[1-4]<\/span>/g, ' ')
       .replace(illustrationPattern, ' ')
       .replace(/<figure class="scene[\s\S]*?<\/figure>/, ' ')
