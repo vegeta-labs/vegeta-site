@@ -220,6 +220,56 @@ export default {
    ]
   },
   {
+   "id": "close-your-deal",
+   "title": "Close your deal, with a certificate for each investor",
+   "desc": "Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.",
+   "groups": [
+    "Bulma: Raise a deal and bring investors in"
+   ],
+   "sections": [
+    [
+     "where-the-deal-stands",
+     "Where the deal stands"
+    ],
+    [
+     "what-bulma-spv-workspace-does",
+     "What Bulma — SPV Workspace does"
+    ],
+    [
+     "before-she-asks-to-close",
+     "Before she asks to close"
+    ],
+    [
+     "deciding-for-yamcha",
+     "Deciding for Yamcha"
+    ],
+    [
+     "confirming-the-final-amounts",
+     "Confirming the final amounts"
+    ],
+    [
+     "paying-senzu-labs",
+     "Paying Senzu Labs"
+    ],
+    [
+     "what-goku-receives",
+     "What Goku receives"
+    ],
+    [
+     "what-a-person-still-does",
+     "What a person still does"
+    ],
+    [
+     "how-it-was-tested",
+     "How it was tested"
+    ],
+    [
+     "try-it",
+     "Try it"
+    ]
+   ]
+  },
+  {
    "id": "from-bank-statement-to-exit",
    "title": "The money work on an SPV, ready for a person to check",
    "desc": "What Goten prepares at each step of the money work on an SPV, from bank statement to exit, and what a person still decides.",

@@ -51,6 +51,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/close-your-deal",
+      "destination": "/blog/close-your-deal/",
+      "permanent": true
+    },
+    {
       "source": "/blog/what-an-spv-is",
       "destination": "/blog/what-an-spv-is/",
       "permanent": true

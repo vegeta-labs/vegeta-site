@@ -3,6 +3,7 @@
   "clock": "2026-10-16T12:00:00+01:00",
   "timezone": "Europe/London",
   "prelude": {
+    "empty": [["click", "I understand"]],
     "loaded": [
       ["click", "I understand"],
       ["click", "Load sample deal"]
@@ -186,6 +187,19 @@
         "selector": "[data-testid=alloc-totals]"
       },
       "head": "h3:text-is('Result')"
+    },
+    "G21": {
+      "state": "An allocation request exported by Bulma, imported into an empty deal.",
+      "prelude": "empty",
+      "steps": [
+        ["click", { "tab": "Allocation" }],
+        ["upload", { "label": "Import hand-off request" }, "site-src/demos-goten-handoff.json"],
+        ["wait", "to allocate."]
+      ],
+      "panel": {
+        "selectors": ["[data-testid=handoff-request]", "[data-testid=alloc-totals]", "button:text-is('Export result')"]
+      },
+      "head": "h3:text-is('Allocation hand-off (JSON)')"
     },
     "G11": {
       "state": "Sample deal, after the review and the hand-off to allocation.",

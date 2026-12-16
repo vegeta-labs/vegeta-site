@@ -1,6 +1,6 @@
 {
   "goten": "ad7873e61594d4b77b9974d3076a0f2cc9b7057d",
-  "steps": "c31825a2a069607531099311f53cb11d2d2f876cb8d21f5b7fc05c0af33016ad",
+  "steps": "0937f4589884a6278e59dc295c12ec07aa3e20293dfb194f7b1fde2ce2e5fcc0",
   "clock": "2026-10-16T12:00:00+01:00",
   "controls": [
     "1. Reconciliation",
@@ -386,6 +386,42 @@
         ["Refunds", "£0.00"],
         ["Company-paid fees", "£1,500.00"],
         ["Wire to company", "£98,895.00"]
+      ]
+    },
+    "G21": {
+      "state": "An allocation request exported by Bulma, imported into an empty deal.",
+      "wide": [
+        "Hand-off ho_VQChfEisqheJA6agxWKR84kq for deal 25ef5967-8c04-467b-9597-81789a117493: 4 to allocate.",
+        "Yamcha: commitment 25000.00 GBP, cash due 25500.00 GBP, money held 15300.00 GBP",
+        "Tien: commitment 15000.00 GBP, cash due 15300.00 GBP, money held 15300.00 GBP",
+        "Krillin: commitment 5000.00 GBP, cash due 5100.00 GBP, money held 5100.00 GBP",
+        "Son Goku: commitment 10000.00 GBP, cash due 10200.00 GBP, money held 10200.00 GBP",
+        ["Cash received", "£45,900.00"],
+        ["Total invested", "£45,000.00"],
+        ["Investor fees", "£900.00"],
+        ["Refunds", "£0.00"],
+        ["Company-paid fees", "£0.00"],
+        ["Wire to company", "£45,000.00"],
+        ["Pro-rata platform fee (the lead)", "£2,250.00"],
+        ["Invoice to lead", "£2,250.00"],
+        "‹Export result›"
+      ],
+      "head": "Allocation hand-off (JSON)",
+      "narrow": [
+        "Hand-off ho_VQChfEisqheJA6agxWKR84kq for deal 25ef5967-8c04-467b-9597-81789a117493: 4 to allocate.",
+        "Yamcha: commitment 25000.00 GBP, cash due 25500.00 GBP, money held 15300.00 GBP",
+        "Tien: commitment 15000.00 GBP, cash due 15300.00 GBP, money held 15300.00 GBP",
+        "Krillin: commitment 5000.00 GBP, cash due 5100.00 GBP, money held 5100.00 GBP",
+        "Son Goku: commitment 10000.00 GBP, cash due 10200.00 GBP, money held 10200.00 GBP",
+        ["Cash received", "£45,900.00"],
+        ["Total invested", "£45,000.00"],
+        ["Investor fees", "£900.00"],
+        ["Refunds", "£0.00"],
+        ["Company-paid fees", "£0.00"],
+        ["Wire to company", "£45,000.00"],
+        ["Pro-rata platform fee (the lead)", "£2,250.00"],
+        ["Invoice to lead", "£2,250.00"],
+        "‹Export result›"
       ]
     },
     "G11": {

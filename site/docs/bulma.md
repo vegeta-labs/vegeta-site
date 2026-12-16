@@ -1,6 +1,6 @@
 # Use Bulma
 
-> Bulma v0.3.0. Source: https://github.com/vegeta-labs/bulma/blob/b8ce94395bd967ad8cd24c00adc941bc14fc9c4b/docs/en/use/README.md
+> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/use/README.md
 
 Bulma is the SPV Workspace module of Vegeta. A lead sets up an SPV deal, a reviewer at the operator checks it, and investors are invited by link or email. Investors confirm their eligibility, commit, pass an identity check, sign a deal sheet and get payment instructions. At closing, the final amounts are worked out in Goten, the lead confirms them, the operator pays the company, and each investor gets their documents.
 

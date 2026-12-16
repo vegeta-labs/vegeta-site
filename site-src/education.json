@@ -2688,7 +2688,11 @@
       "card": "/media/blog/bulma-follow.webp",
       "title": "Start a deal and bring your investors in",
       "summary": "Set up and submit your deal for review. Once approved, go live, invite investors and follow their progress from commitment to payment instructions.",
-      "tag": "Bulma"
+      "tag": "Bulma",
+      "more": {
+        "href": "/blog/close-your-deal/",
+        "title": "Close your deal, with a certificate for each investor"
+      }
     }
   ],
   "featured": {

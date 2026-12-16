@@ -53,12 +53,12 @@ const hiddenTag = (tag) => /\shidden\b|\sdata-nh=|class="[^"]*\bsr-only\b/.test(
 // per module: its feature list (groups and counts, brief §6 / the module's feature list), where its words come from, and
 // where its try-it links go
 const MODULES = {
-  goten: { name: 'Goten', features: { A: 7, B: 6, C: 10, D: 2, E: 8, F: 6, G: 7, H: 6 }, app: 'https://vegeta-goten.vercel.app', state: true },
-  // Bulma (feature list v2, groups A–J; K–L, running an instance and its limits, have no screen in the demo and are left to
+  goten: { name: 'Goten', features: { A: 7, B: 6, C: 10, D: 2, E: 9, F: 6, G: 7, H: 6 }, app: 'https://vegeta-goten.vercel.app', state: true },
+  // Bulma (feature list v2, groups A–J, and M, closing, from the 0.3.0 release notes: plan 47 §4; K–L, running an instance and its limits, have no screen in the demo and are left to
   // /bulma/ and the docs); the demo's own wording, the sandbox banner and the placeholder texts are never drawn
   bulma: {
     name: 'Bulma',
-    features: { A: 14, B: 7, C: 9, D: 15, E: 9, F: 10, G: 11, H: 17, I: 10, J: 10 },
+    features: { A: 14, B: 7, C: 9, D: 15, E: 9, F: 10, G: 11, H: 17, I: 10, J: 10, M: 10 },
     app: '/bulma/demo/',
     state: false,
     demoOnly: ['Demo:', 'Demo view', 'PLACEHOLDER', 'Not legal text', 'not legal text'],
@@ -104,13 +104,20 @@ export function checkDemos({ pages, goten, trunks, bulma, fail }) {
     fail(`demos: site-src/demos-bulma.json, the demo package and bulma.ref are not the same Bulma commit (rerun the extraction)`)
   // the steps and the code that reads them, as scripts/demos-extract-trunks.mjs fingerprints them
   // each module's extraction was read with its current steps and extraction code
-  const fingerprint = (id) =>
+  const hash = (files) =>
     createHash('sha256')
-      .update(
-        [`site-src/demos-${id}.steps.json`, `scripts/demos-extract-${id}.mjs`, 'scripts/demos-serialise.mjs'].map((f) => readFileSync(f, 'utf8')).join('\n'),
-      )
+      .update(files.map((f) => readFileSync(f, 'utf8')).join('\n'))
       .digest('hex')
-  if (data.goten.steps !== fingerprint('goten')) fail('demos: site-src/demos-goten.json was read with other steps or extraction code (rerun the extraction)')
+  const fingerprint = (id, more = []) => hash([`site-src/demos-${id}.steps.json`, `scripts/demos-extract-${id}.mjs`, 'scripts/demos-serialise.mjs', ...more])
+  // Bulma's closing scenes are read from the app at bulma.ref, not from the pack (plan 47)
+  const closing = data.bulma.closing
+  if (closing.bulma !== readFileSync('bulma.ref', 'utf8').trim())
+    fail('demos: site-src/demos-bulma-close.json is not from bulma.ref (run scripts/demos-extract-bulma-close.mjs)')
+  if (closing.steps !== hash(['scripts/demos-extract-bulma-close.mjs', 'scripts/demos-serialise.mjs']))
+    fail('demos: site-src/demos-bulma-close.json was read with other extraction code (run scripts/demos-extract-bulma-close.mjs)')
+  for (const id of Object.keys(closing.scenes)) if (id in data.bulma.packScenes) fail(`demos: Bulma scene ${id} is in both extractions`)
+  if (data.goten.steps !== fingerprint('goten', ['site-src/demos-goten-handoff.json']))
+    fail('demos: site-src/demos-goten.json was read with other steps or extraction code (rerun the extraction)')
   const stepsHash = createHash('sha256')
     .update(
       ['site-src/demos-trunks.steps.json', 'scripts/demos-extract-trunks.mjs', 'scripts/demos-serialise.mjs'].map((f) => readFileSync(f, 'utf8')).join('\n'),
@@ -157,16 +164,21 @@ export function checkDemos({ pages, goten, trunks, bulma, fail }) {
     .join('\n')
   const bulmaShown = new Set([
     ...strings(bulmaData),
-    ...strings(data.bulma.scenes).map(bare),
-    ...Object.values(data.bulma.scenes).map((x) => x.head),
+    ...strings(data.bulma.packScenes).map(bare),
+    ...Object.values(data.bulma.packScenes).map((x) => x.head),
     ...Object.entries(bulmaData.views).map(([v, { name }]) => `${v[0].toUpperCase()}${v.slice(1)} (${name})`),
   ])
   // loose by design: any whole string literal of the demo's script counts (its labels and headings live there), so a
   // name the demo shows on another page also passes; the reviewer and the Bulma session read the paths
   const inScript = (name) => ['"', "'", '`'].some((q) => bulmaScript.includes(q + name + q))
+  // the demo stops before closing: a path never sends a reader to a heading or button that only the closing scenes show
+  const closingOnly = new Set([
+    ...Object.values(closing.scenes).map((x) => x.head),
+    ...[...JSON.stringify(closing.scenes).matchAll(/‹([^›]+)›/g)].map((m) => m[1]),
+  ])
   const exists = (pid, name) =>
     pid === 'bulma'
-      ? bulmaShown.has(name) || inScript(name)
+      ? bulmaShown.has(name) || (inScript(name) && !closingOnly.has(name))
       : pid === 'trunks'
         ? shown.has(name)
         : gotenShown.has(name) || [...gotenShown].some((t) => t.split(/\s*[·:]\s*|\s*\(/)[0] === name)
@@ -221,6 +233,9 @@ export function checkDemos({ pages, goten, trunks, bulma, fail }) {
       if (!/role="img"/.test(card.tag) || !label) fail(`${at}: the card needs role="img" and an aria-label`)
       for (const n of numbers(label.replace(/ Highlighted: .*$/, '')))
         if (!numbers(panelText).includes(n)) fail(`${at}: the aria-label's ${n} is not on the panel`)
+      // references (BU-WGB2SQ, GEJB4E): random per demo package, so a label left from an older one is caught here
+      for (const [code] of label.matchAll(/\b(?:[A-Z]{2,4}-)?(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{6}\b|\b[A-Z]{2,4}-[A-Z0-9]{6}\b/g))
+        if (!panelText.includes(code)) fail(`${at}: the aria-label's reference ${code} is not on the panel`)
       // names: capitalised words after the first of each sentence must be on the panel
       for (const sentence of label.split(/(?<=[.:;])\s+/))
         for (const w of sentence.split(/\s+/).slice(1)) {

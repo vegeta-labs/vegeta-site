@@ -271,7 +271,7 @@
       "id": "close",
       "nav": "Close",
       "title": "Close the round",
-      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. For the blocker, set [[Round cap]] to 80000.",
+      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. For the blocker, set [[Round cap]] to 80000. The allocation from Bulma starts from a file Bulma exports.",
       "scenes": [
         {
           "id": "G10",
@@ -388,6 +388,25 @@
             ["Then Hand off to exit distribution.", "E8"]
           ],
           "alt": "The closing confirmation for the lead: totals, fees, the wire to the company of £98,895.00, each investor, and over-payments to refund, Hugo Bernard £5,000.00."
+        },
+        {
+          "id": "G21",
+          "title": "An allocation from Bulma, and back",
+          "head": {
+            "extracted": true
+          },
+          "rows": [1, 2, 3, 4, 5, 6, 7, 10, 13],
+          "focus": {
+            "row": 13
+          },
+          "covers": {
+            "1": "E9"
+          },
+          "copy": [
+            ["Import the request file Bulma exports: investors, fees, minimum, share price and cap come with it.", "E9"],
+            ["Export the result for Bulma to read back; change an input after the import and the export is off.", "E9"]
+          ],
+          "alt": "Allocation hand-off: Yamcha, Tien, Krillin and Son Goku, each with commitment, cash due and money held. Cash received £45,900.00, total invested £45,000.00, investor fees £900.00, wire to company £45,000.00. Export result."
         }
       ]
     },

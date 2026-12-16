@@ -87,6 +87,7 @@ async function act(page, step) {
   } else if (verb === 'paste') await target(arg).first().fill(value)
   else if (verb === 'select') await target(arg).first().selectOption({ label: value })
   else if (verb === 'check') await target(arg).first().check()
+  else if (verb === 'upload') await target(arg).first().setInputFiles(value)
   else if (verb === 'open') {
     const summary = page.locator('summary').filter({ hasText: arg }).first()
     if (!(await summary.evaluate((el) => el.parentElement.open))) await summary.click()
@@ -96,7 +97,13 @@ async function act(page, step) {
 
 const browser = await chromium.launch()
 // the steps and the code that reads them: a change to either calls for a new extraction (check-demos compares)
-const EXTRACTION_FILES = ['site-src/demos-goten.steps.json', 'scripts/demos-extract-goten.mjs', 'scripts/demos-serialise.mjs']
+// and the allocation request a scene imports (written by scripts/demos-extract-bulma-close.mjs)
+const EXTRACTION_FILES = [
+  'site-src/demos-goten.steps.json',
+  'scripts/demos-extract-goten.mjs',
+  'scripts/demos-serialise.mjs',
+  'site-src/demos-goten-handoff.json',
+]
 const stepsHash = createHash('sha256')
   .update(EXTRACTION_FILES.map((f) => readFileSync(f, 'utf8')).join('\n'))
   .digest('hex')

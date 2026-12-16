@@ -128,6 +128,7 @@ for (const [name, path] of [
   ['goten', '/blog/from-bank-statement-to-exit/'],
   ['trunks', '/blog/every-investor-email/'],
   ['bulma', '/blog/from-deal-to-payment/'],
+  ['bulma-close', '/blog/close-your-deal/'],
 ]) {
   const steps = [hero, ['film', at('.article__media')], ['figure', at('figure:nth-of-type(2)')], ['footer', bottom]]
   await run(`blog-${name}-light`, path, DESK, steps)

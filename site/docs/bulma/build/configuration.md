@@ -1,6 +1,6 @@
 # Configuration reference
 
-> Bulma v0.3.0. Source: https://github.com/vegeta-labs/bulma/blob/b8ce94395bd967ad8cd24c00adc941bc14fc9c4b/docs/en/configuration.md
+> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/configuration.md
 
 Bulma is configured by environment variables, secret files and a few JSON files. Most settings are made in the app by an admin; this page covers what the server reads when it starts.
 

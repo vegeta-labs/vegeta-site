@@ -63,6 +63,8 @@ function card(scene, extracted, pid) {
       continue
     }
     table = null
+    // people a list leaves out here show as the same dashed gap
+    if (scene.gaps?.includes(i)) out.push('<span class="dm-pre-gap"></span>')
     if (Array.isArray(l))
       out.push(`<div${attrs(i, 'dm-kv')}><span>${ui(l[0])}</span><span${isMoney(l[1]) ? ' class="dm-nw"' : ''}>${ui(l[1] ?? '')}</span></div>`)
     else if (scene.pre) {
@@ -132,7 +134,16 @@ export const PRODUCTS = ['bulma', 'goten', 'trunks']
 export function readInputs(root = '.') {
   const read = (f) => readFileSync(join(root, f), 'utf8')
   return {
-    products: PRODUCTS.map((id) => ({ id, data: JSON.parse(read(`site-src/demos-${id}.json`)), spec: JSON.parse(read(`site-src/demos-${id}.scenes.json`)) })),
+    products: PRODUCTS.map((id) => {
+      const data = JSON.parse(read(`site-src/demos-${id}.json`))
+      // Bulma's scenes after "Ask to close" come from the app itself: the static demo stops before them (plan 47)
+      if (id === 'bulma') {
+        data.closing = JSON.parse(read('site-src/demos-bulma-close.json'))
+        data.packScenes = data.scenes
+        data.scenes = { ...data.scenes, ...data.closing.scenes }
+      }
+      return { id, data, spec: JSON.parse(read(`site-src/demos-${id}.scenes.json`)) }
+    }),
     shell: read('site/goten/index.html'),
     // the module names and released versions the docs index shows (kept in step with the release notes by build-docs)
     docs: JSON.parse(read('site-src/docs.json')),
@@ -265,6 +276,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const bulmaPack = JSON.parse(readFileSync('site/bulma/demo/snapshot-info.json', 'utf8')).commit
   const bulma = inputs.products.find((m) => m.id === 'bulma').data
   if (bulma.bulma !== bulmaPack) throw new Error(`demos-bulma.json is from Bulma ${bulma.bulma}, the demo package is ${bulmaPack}: rerun the extraction`)
+  const closing = inputs.products.find((m) => m.id === 'bulma').data.closing.bulma
+  const bulmaRef = readFileSync('bulma.ref', 'utf8').trim()
+  if (closing !== bulmaRef)
+    throw new Error(`demos-bulma-close.json is from Bulma ${closing}, bulma.ref is ${bulmaRef}: run scripts/demos-extract-bulma-close.mjs`)
   for (const [url, html] of Object.entries(renderDemos(inputs))) {
     mkdirSync(join('site', url), { recursive: true })
     writeFileSync(join('site', url, 'index.html'), html)

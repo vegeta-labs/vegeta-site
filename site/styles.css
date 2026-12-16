@@ -4316,6 +4316,23 @@ html:not(.js) .subnav {
 .blogband .blogfeature strong {
   margin-top: 12px;
 }
+/* a module's next article, under its card */
+.blogfeature__more {
+  display: block;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(246, 248, 243, 0.16);
+  color: #f6f8f3;
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .blogfeature__more:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
 /* The mask is a strip of 8 frames: the chosen card's broken edge fills in, and breaks again when it is left. --mask-step is a registered integer,
    so an interrupted hover still lands on whole frames and the join between two frames never shows. Without @property the picture simply changes at once. */
 @property --mask-step {

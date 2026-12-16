@@ -1,6 +1,6 @@
 # Run locally and deploy your own copy
 
-> Bulma v0.3.0. Source: https://github.com/vegeta-labs/bulma/blob/b8ce94395bd967ad8cd24c00adc941bc14fc9c4b/docs/en/run-and-deploy.md
+> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/run-and-deploy.md
 
 This page starts a Bulma instance with Docker Compose, sets up a machine for development, and explains how to deploy and check your own copy. A new instance is always a sandbox, with fictional data and no email leaving it.
 

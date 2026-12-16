@@ -1,6 +1,6 @@
 # Operator guide
 
-> Bulma v0.3.0. Source: https://github.com/vegeta-labs/bulma/blob/b8ce94395bd967ad8cd24c00adc941bc14fc9c4b/docs/en/operator-guide.md
+> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/operator-guide.md
 
 The operator runs a Bulma instance: it deploys it, configures it and reviews what leads and investors do in it. This page lists the guides and the review work in the app. Leads and investors have their own guides: see [Use Bulma](https://vegeta-ops.vercel.app/docs/bulma.md).
 
@@ -64,7 +64,7 @@ On a deal:
 - **Refunds after the final amounts** (reviewer or admin): see [Closing a deal](#closing-a-deal).
 - **Holdings** (admin, once the company is paid): who still holds the deal's investment. Once you know a holding has ended, for example after a sale or a write-off, click **Record that the holding ended** and confirm. It is recorded once and cannot be undone: that person's retention period starts from it.
 
-A reviewer also sees **Open the deal's review page** here, which leads to closing (below).
+A reviewer also sees **Open the deal's review page** here, which leads to closing (below). For a draft, or a deal the reviewer has a stake in, there is no such page for them, and this page says why instead.
 
 ## Money
 

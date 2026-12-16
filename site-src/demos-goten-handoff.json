@@ -1,0 +1,125 @@
+{
+  "format": "goten.allocation-request/1",
+  "handoff_id": "ho_VQChfEisqheJA6agxWKR84kq",
+  "deal_id": "25ef5967-8c04-467b-9597-81789a117493",
+  "engine": "goten-rules/0.9",
+  "projection_hash": "sha256:3c938c97d9597dae5f472676baa5f1c0ebd862511613e3b83a015f2723c0df65",
+  "projection": {
+    "currency": "GBP",
+    "instrument": "equity",
+    "share_price_micros": "1500000",
+    "cap": "25000000",
+    "minimum": "100000",
+    "platform_fee": {
+      "rate_bps": "500",
+      "minimum": "50000",
+      "maximum": "2500000",
+      "add_on_threshold": "0",
+      "add_on_rate_bps": "0",
+      "payer": "lead"
+    },
+    "deal_fees": [],
+    "participants": [
+      {
+        "id": "fef6ebb1-8af2-4ac5-90e4-1d054ca34c47",
+        "order": "1",
+        "status": "active",
+        "decision": "allocate",
+        "terms": {
+          "fee_mode": "on_top",
+          "fee": {
+            "kind": "rate",
+            "rate_bps": "200"
+          },
+          "carry_bps": "2000"
+        },
+        "commitment": "2500000",
+        "cash_due": "2550000",
+        "allocation_amount": "1530000",
+        "scheme": "none"
+      },
+      {
+        "id": "0b92180f-826f-409a-a972-0b06b2e1547d",
+        "order": "2",
+        "status": "active",
+        "decision": "allocate",
+        "terms": {
+          "fee_mode": "on_top",
+          "fee": {
+            "kind": "rate",
+            "rate_bps": "200"
+          },
+          "carry_bps": "2000"
+        },
+        "commitment": "1500000",
+        "cash_due": "1530000",
+        "allocation_amount": "1530000",
+        "scheme": "none"
+      },
+      {
+        "id": "a516dc13-7677-4645-b5a7-abb18b4ccd60",
+        "order": "3",
+        "status": "active",
+        "decision": "allocate",
+        "terms": {
+          "fee_mode": "on_top",
+          "fee": {
+            "kind": "rate",
+            "rate_bps": "200"
+          },
+          "carry_bps": "2000"
+        },
+        "commitment": "500000",
+        "cash_due": "510000",
+        "allocation_amount": "510000",
+        "scheme": "none"
+      },
+      {
+        "id": "9af0c6e9-ddbc-4735-b996-4e7aaeb8088f",
+        "order": "4",
+        "status": "active",
+        "decision": "allocate",
+        "terms": {
+          "fee_mode": "on_top",
+          "fee": {
+            "kind": "rate",
+            "rate_bps": "200"
+          },
+          "carry_bps": "2000"
+        },
+        "commitment": "1000000",
+        "cash_due": "1020000",
+        "allocation_amount": "1020000",
+        "scheme": "none"
+      }
+    ]
+  },
+  "bookkeeping": {
+    "participants": [
+      {
+        "id": "fef6ebb1-8af2-4ac5-90e4-1d054ca34c47",
+        "name": "Yamcha",
+        "email": "yamcha@run-4a984dec.demo.invalid",
+        "money_held": "1530000"
+      },
+      {
+        "id": "0b92180f-826f-409a-a972-0b06b2e1547d",
+        "name": "Tien",
+        "email": "tien@run-4a984dec.demo.invalid",
+        "money_held": "1530000"
+      },
+      {
+        "id": "a516dc13-7677-4645-b5a7-abb18b4ccd60",
+        "name": "Krillin",
+        "email": "krillin@run-4a984dec.demo.invalid",
+        "money_held": "510000"
+      },
+      {
+        "id": "9af0c6e9-ddbc-4735-b996-4e7aaeb8088f",
+        "name": "Son Goku",
+        "email": "goku@run-4a984dec.demo.invalid",
+        "money_held": "1020000"
+      }
+    ]
+  }
+}

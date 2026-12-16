@@ -1,0 +1,139 @@
+{
+  "bulma": "3411152f6cabb83c85946e84d35fe8ad64909a4f",
+  "version": "0.3.1",
+  "steps": "24255be4f02d1bae2c0e4e4bb52b52dca5c6159c699a2eba45ba2833c2892374",
+  "scenes": {
+    "M2": {
+      "view": "lead",
+      "head": "Closing decisions",
+      "wide": [
+        "Closing decisions",
+        "Decide for everyone who has not paid in full or cannot yet go into the allocation. The decisions apply when a reviewer starts closing; nobody waiting can be left open by then.",
+        "Raise once the decisions apply: £30,000.00",
+        "Decisions still needed: 1.",
+        "Yamcha BU-PPVCHW Received £15,300.00 of £25,500.00. If they go ahead with what arrived, about £15,000.00 goes into the allocation (expected by Goten's rules, before any scale-back). «No decision yet»",
+        "‹Wait for the money›",
+        "‹Go ahead with what has arrived›",
+        "‹Exclude them and refund what arrived›"
+      ],
+      "narrow": [
+        "Closing decisions",
+        "Decide for everyone who has not paid in full or cannot yet go into the allocation. The decisions apply when a reviewer starts closing; nobody waiting can be left open by then.",
+        "Raise once the decisions apply: £30,000.00",
+        "Decisions still needed: 1.",
+        "Yamcha BU-PPVCHW Received £15,300.00 of £25,500.00. If they go ahead with what arrived, about £15,000.00 goes into the allocation (expected by Goten's rules, before any scale-back). «No decision yet»",
+        "‹Wait for the money›",
+        "‹Go ahead with what has arrived›",
+        "‹Exclude them and refund what arrived›"
+      ]
+    },
+    "M4": {
+      "view": "lead",
+      "head": "Final amounts",
+      "wide": [
+        "Final amounts",
+        "Goten's result for everyone still in the deal. Check it: confirming sets each person's final investment, ends every payment instruction, and excludes and refunds anyone not in the allocation.",
+        "Share price: £1.50",
+        "Yamcha BU-PPVCHW",
+        "Invests £15,000.00 (10,000 shares). Own fee £300.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Tien BU-B8ANPF",
+        "Invests £15,000.00 (10,000 shares). Own fee £300.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Krillin BU-GFMZNJ",
+        "Invests £5,000.00 (3,333.333333 shares). Own fee £100.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Son Goku BU-7CCCJ2",
+        "Invests £10,000.00 (6,666.666666 shares). Own fee £200.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Invested in all: £45,000.00",
+        "Platform fee: £2,250.00",
+        "To be paid to the company: £45,000.00",
+        "☐",
+        "I have checked these amounts",
+        "‹Confirm the final amounts›"
+      ],
+      "narrow": [
+        "Final amounts",
+        "Goten's result for everyone still in the deal. Check it: confirming sets each person's final investment, ends every payment instruction, and excludes and refunds anyone not in the allocation.",
+        "Share price: £1.50",
+        "Yamcha BU-PPVCHW",
+        "Invests £15,000.00 (10,000 shares). Own fee £300.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Tien BU-B8ANPF",
+        "Invests £15,000.00 (10,000 shares). Own fee £300.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Krillin BU-GFMZNJ",
+        "Invests £5,000.00 (3,333.333333 shares). Own fee £100.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Son Goku BU-7CCCJ2",
+        "Invests £10,000.00 (6,666.666666 shares). Own fee £200.00, share of the platform fee £0.00, refund from the allocation £0.00. Refund due in all £0.00.",
+        "Invested in all: £45,000.00",
+        "Platform fee: £2,250.00",
+        "To be paid to the company: £45,000.00",
+        "☐",
+        "I have checked these amounts",
+        "‹Confirm the final amounts›"
+      ]
+    },
+    "M5": {
+      "view": "reviewer",
+      "head": "Release sheet",
+      "wide": [
+        "Release sheet",
+        "The system draws up what the company is paid, from the confirmed final amounts and the company's checked account. One person prepares it; someone else approves it. Anything that changes after that (a reversal, a new account, a hold) voids it and tells both of them.",
+        "«Waiting for a second person» Prepared on 2026-12-16",
+        ["Deal", "Senzu Labs round"],
+        ["Pay", "Senzu Labs Ltd"],
+        ["Account", "Sort code: 10-20-30, Account number: 11112222 (version 1, as checked)"],
+        ["Amount", "£45,000.00"],
+        ["Final amounts", "Confirmed by the lead on 2026-12-16"],
+        ["Fingerprint", "sha256:53aaae5e00100e8c714616450e4c20f265a9b2a78572839a5ed9601dc3858e93"],
+        ["Money recorded by hand, not matched to a bank line", "4"],
+        "‹Approve the release sheet›"
+      ],
+      "narrow": [
+        "Release sheet",
+        "The system draws up what the company is paid, from the confirmed final amounts and the company's checked account. One person prepares it; someone else approves it. Anything that changes after that (a reversal, a new account, a hold) voids it and tells both of them.",
+        "«Waiting for a second person» Prepared on 2026-12-16",
+        ["Deal", "Senzu Labs round"],
+        ["Pay", "Senzu Labs Ltd"],
+        ["Account", "Sort code: 10-20-30, Account number: 11112222 (version 1, as checked)"],
+        ["Amount", "£45,000.00"],
+        ["Final amounts", "Confirmed by the lead on 2026-12-16"],
+        ["Fingerprint", "sha256:53aaae5e00100e8c714616450e4c20f265a9b2a78572839a5ed9601dc3858e93"],
+        ["Money recorded by hand, not matched to a bank line", "4"],
+        "‹Approve the release sheet›"
+      ]
+    },
+    "M7": {
+      "view": "investor",
+      "head": "Your investment",
+      "wide": [
+        "Your investment",
+        "Senzu Labs Ltd «Closed»",
+        "Your final investment: £10,000.00",
+        "6,666.666666 shares",
+        "Share price: £1.50",
+        "Your documents",
+        "Download your documents and keep your own copy: this service is not a permanent store.",
+        "Investment certificate",
+        "issued on 2026-12-16",
+        "Signed deal sheet",
+        "The company's signed agreement",
+        "investment-agreement.pdf",
+        "Tax document: not yet",
+        "Download all your documents for this investment"
+      ],
+      "narrow": [
+        "Your investment",
+        "Senzu Labs Ltd «Closed»",
+        "Your final investment: £10,000.00",
+        "6,666.666666 shares",
+        "Share price: £1.50",
+        "Your documents",
+        "Download your documents and keep your own copy: this service is not a permanent store.",
+        "Investment certificate",
+        "issued on 2026-12-16",
+        "Signed deal sheet",
+        "The company's signed agreement",
+        "investment-agreement.pdf",
+        "Tax document: not yet",
+        "Download all your documents for this investment"
+      ]
+    }
+  }
+}

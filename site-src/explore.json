@@ -79,6 +79,10 @@
     "from-deal-to-payment": {
       "url": "/blog/from-deal-to-payment/"
     },
+    "close-your-deal": {
+      "url": "/blog/close-your-deal/",
+      "keys": "closing final amounts allocation release sheet payout investment certificate part paid refund"
+    },
     "from-bank-statement-to-exit": {
       "url": "/blog/from-bank-statement-to-exit/"
     },
@@ -281,7 +285,8 @@
         ["bulma-investors", "docs"],
         ["demos-bulma", "demo"],
         ["bulma-demo", "try"],
-        ["from-deal-to-payment", "story"]
+        ["from-deal-to-payment", "story"],
+        ["close-your-deal", "story"]
       ]
     },
     {
@@ -325,7 +330,7 @@
         {
           "id": "closing",
           "q": "How are allocations worked out at closing?",
-          "path": ["following-one-cheque", "demos-goten", "goten", "docs-goten"]
+          "path": ["following-one-cheque", "close-your-deal", "demos-goten", "goten"]
         },
         {
           "id": "exit",

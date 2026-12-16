@@ -1,6 +1,6 @@
 # Upgrades and backups
 
-> Bulma v0.3.0. Source: https://github.com/vegeta-labs/bulma/blob/b8ce94395bd967ad8cd24c00adc941bc14fc9c4b/docs/en/upgrade-and-backup.md
+> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/upgrade-and-backup.md
 
 Run these from the folder holding `.env` and `secrets`. Compose reads `.env` on every command, so no setting has to be exported first. Back up `.env` too.
 

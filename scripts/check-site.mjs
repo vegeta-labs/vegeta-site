@@ -94,7 +94,8 @@ const EDU_SOURCES =
 const BLOG_TOPICS = EDUCATION.categories.map((c) => `/blog/${c.anchor}/`)
 const BLOG_TRUNKS = '/blog/every-investor-email/'
 const BLOG_BULMA = '/blog/from-deal-to-payment/'
-const BLOGS = [BLOG_LIST, ...BLOG_TOPICS, BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA, ...EDU_URLS]
+const BLOG_CLOSE = '/blog/close-your-deal/'
+const BLOGS = [BLOG_LIST, ...BLOG_TOPICS, BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA, BLOG_CLOSE, ...EDU_URLS]
 // /docs/ (plan 30): the index and every sidebar item with a route in site-src/docs.json
 const DOCS_SPEC = JSON.parse(read('site-src/docs.json'))
 const DOCS_ITEMS = DOCS_SPEC.products.flatMap((p) => p.groups.flatMap((g) => g.items.filter((i) => i.route).map((i) => ({ ...i, product: p }))))
@@ -183,15 +184,22 @@ const bulmaNotes = releaseSection(bulmaNotesRaw, bulmaVersion)
 if (!bulmaNotes) fail(`Bulma release notes (docs/en/RELEASE_NOTES.md) have no section for v${bulmaVersion}`)
 // a figure is backed when one line of that section (not a heading) has it as a whole number and shares a word of five or
 // more letters with what the site says it measures, so a date or a count of something else does not back it
-const bulmaNoteLines = bulmaNotes
-  .split('\n')
-  .filter((l) => l.trim() && !/^\s*#/.test(l))
-  .map((l) =>
-    plain(l.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'))
-      .replace(/\s+/g, ' ')
-      .toLowerCase(),
-  )
-const bulmaBacked = (figure, label) => {
+const noteLines = (notes) =>
+  notes
+    .split('\n')
+    .filter((l) => l.trim() && !/^\s*#/.test(l))
+    .map((l) =>
+      plain(l.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'))
+        .replace(/\s+/g, ' ')
+        .toLowerCase(),
+    )
+// /bulma/ names the release whose checks measured its figures; a later release may keep them only while its notes say the
+// calculations did not change (same rule as Goten's)
+const bulmaMeasuredVersion = /<p class="trust__note">Figures from the v([\d.]+) release checks\.<\/p>/.exec(html['/bulma/'] ?? '')?.[1] ?? ''
+const bulmaMeasuredNotes = bulmaMeasuredVersion && releaseSection(bulmaNotesRaw, bulmaMeasuredVersion)
+if (!bulmaMeasuredNotes) fail(`/bulma/: the trust note must name a release in Bulma's notes ("Figures from the vX.Y.Z release checks.")`)
+const bulmaBacked = (figure, label, notes = bulmaNotes) => {
+  const bulmaNoteLines = noteLines(notes)
   const re = new RegExp(`(?<!\\d|\\d[.,])${esc(figure.toLowerCase())}(?!\\d|[.,]\\d)`)
   const words = label.toLowerCase().match(/[a-z]{5,}/g) ?? []
   // the figure's own line must share a word with its label, and the label must not borrow a word that only another
@@ -201,12 +209,20 @@ const bulmaBacked = (figure, label) => {
   const others = bulmaNoteLines.filter((l) => !re.test(l) && /^- [^:]+: .*\d/.test(l)).map((l) => l.slice(2, l.indexOf(':')))
   return own.some((l) => words.some((w) => l.includes(w)) && !words.some((w) => !l.includes(w) && others.some((o) => o.includes(w))))
 }
-let bulmaLatest = null
+let bulmaReleases = []
 try {
-  bulmaLatest = releasesOf(bulmaNotesRaw)[0] ?? null
+  bulmaReleases = releasesOf(bulmaNotesRaw)
 } catch (e) {
   fail(`Bulma release notes: ${e.message}`)
 }
+const bulmaLatest = bulmaReleases[0] ?? null
+if (bulmaMeasuredNotes)
+  for (const { version } of bulmaReleases) {
+    if (version === `v${bulmaMeasuredVersion}`) break
+    // the whole section, so a line added under "No change." does not pass
+    if (!/^### Calculations\s+No change\.\s*(?=^#|(?![\s\S]))/m.test(releaseSection(bulmaNotesRaw, version.slice(1))))
+      fail(`/bulma/: Bulma ${version} does not say the calculations did not change, so figures from v${bulmaMeasuredVersion} cannot stand for it`)
+  }
 if (bulmaNotes && bulmaLatest?.version !== `v${bulmaVersion}`) fail('Bulma: the newest release in docs/en/RELEASE_NOTES.md is not the package version')
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}(),])\/\/.*$/gm, '$1')
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))
@@ -288,7 +304,7 @@ for (const [url, h] of Object.entries(html)) {
     // plan 44 (owner 2026-11-27): /explore/ marks the articles it opens with ?from=explore[:situation], so they can offer the way back
     const from = /\?from=explore(?::([a-z0-9-]+))?$/.exec(path ?? '')
     if (from) {
-      if (url !== EXPLORE || !EDU_URLS.concat(BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA).includes(path.slice(0, from.index)))
+      if (url !== EXPLORE || !EDU_URLS.concat(BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA, BLOG_CLOSE).includes(path.slice(0, from.index)))
         fail(at(`${ref}: only /explore/ marks its links, and only to articles`))
       else if (from[1] && !ids.includes(from[1])) fail(at(`${ref}: no situation ${from[1]} on /explore/`))
       path = path.slice(0, from.index)
@@ -467,6 +483,7 @@ if (/\/releases\/tag\//.test([...footers][0] ?? '')) fail('the footer must not l
     '/trunks/': formUrl({ product: 'Trunks' }),
     '/blog/from-bank-statement-to-exit/': formUrl({ product: 'Goten' }),
     '/blog/every-investor-email/': formUrl({ product: 'Trunks' }),
+    '/blog/close-your-deal/': formUrl({ product: 'Bulma' }),
     [BLOG_BULMA]: formUrl({ product: 'Bulma' }),
   }
   for (const a of EDUCATION.articles) formOn[`/blog/${a.slug}/`] = formUrl({ role: ROLE_OF_CATEGORY[a.category] })
@@ -1002,14 +1019,16 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   // why trust it: every figure is in the release's notes, and so is the sentence under a figure that is a word
   const trust = /<section class="trust" id="trust"[\s\S]*?<\/section>/.exec(page)?.[0] ?? ''
   const facts = [...trust.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => [norm(plain(m[1])), norm(plain(m[2]))])
-  const notesText = norm(plain(bulmaNotes.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')))
+  const notesText = norm(plain(bulmaMeasuredNotes.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')))
   if (facts.length < 3 || facts.length > 4) fail(`/bulma/: why trust it has ${facts.length} figures, expected 3 or 4`)
   for (const [figure, under] of facts)
     // plan 43: a sentence may leave out the notes' "with fictional data" (said once on /policy/), and nothing else
-    if (/\d/.test(figure) ? !bulmaBacked(figure, under) : ![notesText, notesText.replace(/ with fictional data/g, '')].some((t) => t.includes(under)))
-      fail(`/bulma/ trust figure ${figure}: no line of the v${bulmaVersion} section of Bulma's release notes has it with what it measures`)
-  if (!trust.includes(`<p class="trust__note">Figures from the v${bulmaVersion} release checks.</p>`))
-    fail(`/bulma/: the trust note must name the v${bulmaVersion} release checks`)
+    if (
+      /\d/.test(figure)
+        ? !bulmaBacked(figure, under, bulmaMeasuredNotes)
+        : ![notesText, notesText.replace(/ with fictional data/g, '')].some((t) => t.includes(under))
+    )
+      fail(`/bulma/ trust figure ${figure}: no line of the v${bulmaMeasuredVersion} section of Bulma's release notes has it with what it measures`)
   // Limits: each sentence is Bulma's own, from its README or English docs at the pin
   // whole sentences only, so a fragment that drops a negation ("holds shares or runs a wallet.") does not pass
   const own = new Set(
@@ -1037,7 +1056,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   // every other figure on the page is in this inventory
   // numbering is left out by element (step eyebrows and the server list), not allowed everywhere; a figure such as
   // "301 / 301" is allowed number by number
-  const allowed = new Set(['2.0', bulmaVersion, ...facts.flatMap(([f]) => [f, ...(f.match(/\d+(?:[.,]\d+)*/g) ?? [])])])
+  const allowed = new Set(['2.0', bulmaVersion, bulmaMeasuredVersion, ...facts.flatMap(([f]) => [f, ...(f.match(/\d+(?:[.,]\d+)*/g) ?? [])])])
   const rest = plain(
     page
       .replace(/<p class="eyebrow">Step [1-5] · /g, '<p class="eyebrow">')
@@ -1098,7 +1117,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   const MODULE_PROOF = {
     bulma: {
       figure: bulmaFigures[0],
-      release: bulmaVersion,
+      release: bulmaMeasuredVersion,
       latest: bulmaLatest ?? { version: `v${bulmaVersion}`, date: 'unknown' },
     },
     // Goten's figure is restated by v1.5.0 (its calculations changed, so nothing older can stand for it);
@@ -1438,6 +1457,11 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   // Bulma's figures show its screen words, so moving bulma.ref means rendering them again and checking the words
   if (manifest.gotenRef !== read('goten.ref').trim() || manifest.trunksRef !== read('trunks.ref').trim() || manifest.bulmaRef !== read('bulma.ref').trim())
     fail('blog: the figures were rendered at other releases')
+  // the closing figures' words and amounts are read from the text the Demos extraction took from Bulma itself
+  if (manifest.closing !== sha('site-src/demos-bulma-close.json')) fail('blog: the closing figures were rendered from a different extraction')
+  const handoff = JSON.stringify(JSON.parse(read('site-src/demos-goten.json')).scenes.G21.wide)
+  if (manifest.handoff !== createHash('sha256').update(handoff).digest('hex'))
+    fail('blog: the closing figures were rendered from a different Goten hand-off screen')
   const figureDir = join(SITE, 'media', 'blog')
   const figureFiles = readdirSync(figureDir)
     .filter((f) => f !== 'edu')
@@ -1631,19 +1655,21 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
 
   // Bulma (plan 39 S5): the story deal from set-up to payment instructions; the test figures are the release notes' own
   const bulmaTests = [
-    ['1,517', 'unit and real-database tests'],
-    ['52', 'browser tests'],
-    ['239', 'test-plan cases'],
-    ['2,801', 'deliberate code breakages, full run'],
-    ['50,084', 'random and boundary cases'],
+    ['1,521', 'unit and real-database tests', bulmaVersion],
+    ['52', 'browser tests', bulmaVersion],
+    ['239', 'test-plan cases', bulmaVersion],
+    // not run again for v0.3.1: the article says which release they belong to
+    ['2,801', 'deliberate code breakages, full run', bulmaMeasuredVersion],
+    ['50,084', 'random and boundary cases', bulmaMeasuredVersion],
   ]
-  for (const [n, what] of bulmaTests) if (!bulmaBacked(n, what)) fail(`${BLOG_BULMA}: ${n} ${what} is not in the v${bulmaVersion} release notes`)
+  for (const [n, what, v] of bulmaTests)
+    if (!bulmaBacked(n, what, releaseSection(bulmaNotesRaw, v))) fail(`${BLOG_BULMA}: ${n} ${what} is not in the v${v} release notes`)
   article(BLOG_BULMA, {
     title: 'Start a deal and bring your investors in',
     summary:
       'Set up and submit your deal for review. Once approved, go live, invite investors and follow their progress from commitment to payment instructions.',
     film: 'bulma',
-    numbers: ['10,000', '19', ...bulmaTests.map(([n]) => n), bulmaVersion],
+    numbers: ['10,000', '19', ...bulmaTests.map(([n]) => n), bulmaVersion, bulmaMeasuredVersion],
     figures: {
       'bulma-follow':
         'Bulma investor list: Son Goku, to pay, waiting on the investor; Yamcha, to sign, waiting on the investor; Krillin, verifying, waiting on a reviewer; Tien, funded.',
@@ -1664,9 +1690,103 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'A lead cannot mark a payment as received',
       'Bulma does not move money, hold shares or run a wallet',
       "It does not take on the operator's regulatory duties",
+      'Checked on the release branch, run locally: 1,521 of 1,521 unit and real-database tests and 52 of 52 browser tests passed, and all 239 test-plan cases due in this release',
+      `On v${bulmaMeasuredVersion}, a full mutation run broke the code on purpose 2,801 times`,
+      `50,084 of 50,084 random and boundary cases in the same release`,
       `Bulma v${bulmaVersion} runs on the operator's own server with Docker`,
     ],
   })
+
+  // Bulma's closing (plan 47): the same deal from asking to close to the certificates. Every amount comes from the text extracted from
+  // Bulma (site-src/demos-bulma-close.json) and from Goten's screen of the file Bulma exported (demos-goten.json G21)
+  {
+    const rowsOf = (scene) => scene.wide.map((r) => (Array.isArray(r) ? r.join(' ') : r))
+    const bulmaScenes = JSON.parse(read('site-src/demos-bulma-close.json')).scenes
+    const screens = [
+      ...['M2', 'M4', 'M5', 'M7'].flatMap((id) => rowsOf(bulmaScenes[id])),
+      ...rowsOf(JSON.parse(read('site-src/demos-goten.json')).scenes.G21),
+    ].join('\n')
+    const onScreen = [...screens.matchAll(/\d[\d,.]*\d|\d/g)].map(([n]) => Number(n.replace(/,/g, '')))
+    const people = [
+      // name, committed, due, received, invests, shares, lead fee
+      ['Son Goku', '10,000', '10,200', '10,200', '10,000', '6,666.666666', '200'],
+      ['Krillin', '5,000', '5,100', '5,100', '5,000', '3,333.333333', '100'],
+      ['Tien', '15,000', '15,300', '15,300', '15,000', '10,000', '300'],
+      ['Yamcha', '25,000', '25,500', '15,300', '15,000', '10,000', '300'],
+    ]
+    const n = (v) => Number(v.replace(/,/g, ''))
+    const sum = (i) => people.reduce((t, p) => t + n(p[i]), 0)
+    const fixed = (v) => n(v).toFixed(2)
+    const finals = rowsOf(bulmaScenes.M4)
+    for (const [name, committed, due, received, invests, shares, fee] of people) {
+      if (!screens.includes(`${name}: commitment ${fixed(committed)} GBP, cash due ${fixed(due)} GBP, money held ${fixed(received)} GBP`))
+        fail(`${BLOG_CLOSE}: ${name}'s commitment, due and received are not on Goten's extracted screen`)
+      const at = finals.findIndex((r) => r.startsWith(`${name} `))
+      if (!finals[at + 1]?.startsWith(`Invests £${invests}.00 (${shares} shares). Own fee £${fee}.00,`) || !finals[at + 1].endsWith('Refund due in all £0.00.'))
+        fail(`${BLOG_CLOSE}: ${name}'s final amounts are not on Bulma's extracted screen`)
+    }
+    const totals = [sum(1), sum(2)].map((v) => v.toLocaleString('en-GB'))
+    const amounts = [
+      '45,900',
+      '45,000',
+      '2,250',
+      '1.50',
+      '45,900.00',
+      '900.00',
+      '0.00',
+      '45,000.00',
+      '2,250.00',
+      '15,300.00',
+      '25,500.00',
+      '15,000.00',
+      '10,000.00',
+      '5,000.00',
+    ]
+    for (const v of amounts) if (!onScreen.includes(n(v))) fail(`${BLOG_CLOSE}: ${v} is not on the extracted screens`)
+    if (people.some((p) => n(p[2]) !== n(p[1]) * 1.02)) fail(`${BLOG_CLOSE}: the lead fee is no longer 2%`)
+    const text = article(BLOG_CLOSE, {
+      title: 'Close your deal, with a certificate for each investor',
+      summary:
+        'Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.',
+      numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,521', '52', bulmaVersion],
+      figures: {
+        'close-tasks':
+          "Bulma closing tasks for Senzu Labs. Done: fees and final amounts, the company's agreement, reviewing and signing it. Now: paying the company. Not started: documents to investors, then closed.",
+        'close-decisions':
+          'Bulma closing decisions: Yamcha, received £15,300.00 of £25,500.00; no decision yet. If they go ahead, about £15,000.00 goes in. Wait for the money, go ahead with what has arrived, or exclude them and refund what arrived.',
+        'close-allocation':
+          'Goten allocation hand-off: cash received £45,900.00, investor fees £900.00, refunds £0.00, total invested £45,000.00, wire to company £45,000.00. Export result.',
+        'close-amounts':
+          'Bulma final amounts: Son Goku £10,000.00, Krillin £5,000.00, Tien £15,000.00 and Yamcha £15,000.00, with their shares. Invested in all £45,000.00, platform fee £2,250.00, to be paid to the company £45,000.00. Confirm the final amounts.',
+        'close-release':
+          'Bulma release sheet, waiting for a second person: pay Senzu Labs Ltd £45,000.00, to the account as checked; final amounts confirmed by the lead. Approve the release sheet.',
+        'close-documents':
+          "Bulma, Goku's investment in Senzu Labs Ltd, closed: £10,000.00, 6,666.666666 shares at £1.50. Investment certificate, signed deal sheet and the company's signed agreement; tax document not yet. Download all your documents.",
+      },
+      phrases: [
+        // an amount in a sentence is held to its sentence: the number list alone lets one of the deal's amounts stand in for another
+        'Her fee as lead is 2% on top',
+        'So far £45,900 has arrived',
+        'if she goes ahead: £15,000',
+        'The share price is £1.50',
+        'Together they invest £45,000, and all of it goes to the company',
+        'Bulma pays the platform fee herself: £2,250',
+        'The operator pays £45,000 from its own bank',
+        'his final investment, £10,000',
+        'Closing cannot start while a decision is open or anyone is left waiting',
+        'One person at the operator prepares it, and a second approves it',
+        'Bulma never moves money',
+        'Bulma records the payout as the operator states it',
+        'The wording that ships with Bulma is placeholder text',
+        `Bulma v${bulmaVersion} runs on the operator's own server with Docker`,
+      ],
+    })
+    for (const p of people) {
+      if (!text.includes(`${p[0]} £${p[1]} £${p[2]} £${p[3]}`)) fail(`${BLOG_CLOSE}: ${p[0]}'s row in the first table changed`)
+      if (!text.includes(`${p[0]} £${p[4]} ${p[5]} £${p[6]}`)) fail(`${BLOG_CLOSE}: ${p[0]}'s row in the final amounts changed`)
+    }
+    if (!text.includes(`committed £${totals[0]}`) || !text.includes(`£${totals[1]} is due in all`)) fail(`${BLOG_CLOSE}: the totals do not match its table`)
+  }
 
   // the list page links to exactly the published articles
   const listBody = /<main\b[\s\S]*<\/main>/.exec(html[BLOG_LIST])?.[0] ?? ''
@@ -1705,6 +1825,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
     BLOG_GOTEN,
     BLOG_TRUNKS,
     BLOG_BULMA,
+    BLOG_CLOSE,
     ...EDU_URLS,
     POLICY,
     EXPLORE,
@@ -1721,12 +1842,18 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   const featured = `<a class="blogfeature" href="${feat.href}" ?> ?<img src="${feat.card}"[^>]*> ?<span ?> ?<small ?>${feat.tag}</small ?> ?<strong ?>${feat.title} ?</strong ?> ?<em ?> ?${feat.summary} ?</em ?> ?</span ?> ?</a ?>`
   if (feat.href !== BLOG_GOTEN || !new RegExp(featured).test(flatList)) fail(`${BLOG_LIST}: the featured article is wrong`)
   const cardOrder = [...flatList.matchAll(/<a class="blogfeature"[^>]*> ?<img[^>]*> ?<span ?> ?<small ?>([A-Za-z]+)<\/small/g)].map((m) => m[1]).join(',')
+  // Bulma's second article is linked under its card
+  if (
+    !/<a class="blogfeature__more" href="\/blog\/close-your-deal\/" ?> ?<span ?>Close your deal, with a certificate for each investor<\/span ?>/.test(flatList)
+  )
+    fail(`${BLOG_LIST}: no link to ${BLOG_CLOSE}`)
   if (cardOrder !== 'Bulma,Goten,Trunks') fail(`${BLOG_LIST}: the module cards are ${cardOrder}, expected Bulma, Goten, Trunks (owner 2026-11-23)`)
   if (!html[BLOG_GOTEN].replace(/\s+/g, ' ').includes(`<p class="article__date">Updated ${EDUCATION.updated}</p>`)) fail(`${BLOG_GOTEN}: no update date`)
   for (const [url, picture] of [
     [BLOG_GOTEN, 'goten-share.jpg'],
     [BLOG_TRUNKS, 'trunks-share.jpg'],
     [BLOG_BULMA, 'bulma-share.jpg'],
+    [BLOG_CLOSE, 'bulma-close-share.jpg'],
   ])
     if (
       !html[url].includes(`<meta property="og:image" content="https://vegeta-ops.vercel.app/media/${picture}" />`) ||

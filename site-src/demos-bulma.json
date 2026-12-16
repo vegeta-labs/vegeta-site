@@ -1,7 +1,7 @@
 {
-  "bulma": "b8ce94395bd967ad8cd24c00adc941bc14fc9c4b",
-  "version": "0.3.0",
-  "built": "2026-12-15T15:54:08.000Z",
+  "bulma": "3411152f6cabb83c85946e84d35fe8ad64909a4f",
+  "version": "0.3.1",
+  "built": "2026-12-16T12:09:01.000Z",
   "steps": "87bee12e71b87c4795273d0ff010bbfffc79bb835ca5e70e968582ed98ce4513",
   "clock": "2026-11-02T10:00:00.000Z",
   "scenes": {
@@ -9,7 +9,7 @@
       "page": "1",
       "view": "lead",
       "wide": [
-        "«With the reviewer» Reference M9DRS8",
+        "«With the reviewer» Reference GEJB4E",
         "A reviewer usually reads a deal within 5 days.",
         "‹Withdraw from review›",
         "History",
@@ -17,7 +17,7 @@
       ],
       "head": "Kame House round",
       "narrow": [
-        "«With the reviewer» Reference M9DRS8",
+        "«With the reviewer» Reference GEJB4E",
         "A reviewer usually reads a deal within 5 days.",
         "‹Withdraw from review›",
         "History",
@@ -369,7 +369,7 @@
       "page": "5",
       "view": "investor",
       "wide": [
-        "Invitation reference DBVJAX. The details are shown once you have an account and have completed a few checks.",
+        "Invitation reference UK2FE6. The details are shown once you have an account and have completed a few checks.",
         "Before you start",
         "8 steps in all. Times are estimates; review usually takes 2 days. (Sample wording, not legal text.)",
         "8 steps in all. Roughly 35 minutes of your time, then up to 2 days for the operator's checks. These are estimates.",
@@ -382,7 +382,7 @@
       ],
       "head": "You have been invited",
       "narrow": [
-        "Invitation reference DBVJAX. The details are shown once you have an account and have completed a few checks.",
+        "Invitation reference UK2FE6. The details are shown once you have an account and have completed a few checks.",
         "Before you start",
         "8 steps in all. Times are estimates; review usually takes 2 days. (Sample wording, not legal text.)",
         "8 steps in all. Roughly 35 minutes of your time, then up to 2 days for the operator's checks. These are estimates.",
@@ -464,7 +464,7 @@
       "wide": [
         ["Total commitment: the amount to pay", "£10,200.00"],
         ["Received", "£0.00"],
-        ["Payment reference", "BU-AMXZGU"],
+        ["Payment reference", "BU-WGB2SQ"],
         "‹Payment details›",
         "Signed deal sheet",
         "‹Change the amount›",
@@ -473,7 +473,7 @@
         "Still to pay: £10,200.00",
         ["Amount to pay in total", "£10,200.00"],
         ["Received so far", "£0.00"],
-        ["Payment reference", "BU-AMXZGU"],
+        ["Payment reference", "BU-WGB2SQ"],
         "How the amount is made up",
         ["Investment part (before the platform fee)", "£10,000.00"],
         ["Lead fee", "£200.00"],
@@ -503,7 +503,7 @@
       "narrow": [
         ["Total commitment: the amount to pay", "£10,200.00"],
         ["Received", "£0.00"],
-        ["Payment reference", "BU-AMXZGU"],
+        ["Payment reference", "BU-WGB2SQ"],
         "‹Payment details›",
         "Signed deal sheet",
         "‹Change the amount›",
@@ -512,7 +512,7 @@
         "Still to pay: £10,200.00",
         ["Amount to pay in total", "£10,200.00"],
         ["Received so far", "£0.00"],
-        ["Payment reference", "BU-AMXZGU"],
+        ["Payment reference", "BU-WGB2SQ"],
         "How the amount is made up",
         ["Investment part (before the platform fee)", "£10,000.00"],
         ["Lead fee", "£200.00"],
