@@ -76,7 +76,7 @@ export default {
   {
    "id": "docs-bulma",
    "title": "Use Bulma",
-   "desc": "Bulma is the SPV Workspace module of Vegeta. A lead sets up an SPV deal, a reviewer at the operator checks it, and investors are invited by link or email. Investors confirm their eligibility, commit, pass an identity check, sign a deal sheet and get payment instructions.",
+   "desc": "Bulma is the SPV Workspace module of Vegeta. A lead sets up an SPV deal, a reviewer at the operator checks it, and investors are invited by link or email. Investors confirm their eligibility, commit, pass an identity check, sign a deal sheet and get payment instructions. At closing, the final amounts are worked out in Goten, the lead confirms them, the operator pays the company, and each investor gets their documents.",
    "groups": [
     "Bulma: Raise a deal and bring investors in"
    ]
@@ -1975,7 +1975,7 @@ export default {
   },
   {
    "id": "bulma-investors",
-   "title": "Investor guide: from an invitation to payment instructions",
+   "title": "Investor guide: from an invitation to your investment documents",
    "desc": "You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page.",
    "groups": [
     "Bulma: Raise a deal and bring investors in"

@@ -31,7 +31,7 @@
     {
       "says": "A change to a live deal's terms (the film: the valuation) goes to a reviewer; a higher price always needs reconfirming; an approver then approves it where the operator asks",
       "module": "bulma",
-      "evidence": "vendor/bulma/docs/en/use/lead-guide.md:116"
+      "evidence": "vendor/bulma/docs/en/use/lead-guide.md:118"
     },
     {
       "says": "A change of terms: 'Do not send money: your earlier payment instructions are no longer valid'",
@@ -41,12 +41,12 @@
     {
       "says": "Investors reconfirm changed terms and get new payment details",
       "module": "bulma",
-      "evidence": "vendor/bulma/docs/en/use/investor-guide.md:97"
+      "evidence": "vendor/bulma/docs/en/use/investor-guide.md:98"
     },
     {
       "says": "The lead sees each investor's status and who it waits on",
       "module": "bulma",
-      "evidence": "vendor/bulma/src/web/LeadPanel.tsx:342"
+      "evidence": "vendor/bulma/src/web/LeadPanel.tsx:343"
     },
     {
       "says": "The team imports the investor list into Goten (a person does it; nothing is handed over automatically)",
@@ -164,5 +164,5 @@
       "evidence": "vendor/trunks/src/web/CaseE3.tsx:517"
     }
   ],
-  "bulma": "0eac4d1c8e969aa7bf876540873df26b7b6c5379"
+  "bulma": "b8ce94395bd967ad8cd24c00adc941bc14fc9c4b"
 }

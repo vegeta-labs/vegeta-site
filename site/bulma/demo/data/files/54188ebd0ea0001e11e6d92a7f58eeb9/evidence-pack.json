@@ -8,16 +8,16 @@
     "Each text is given in full with two hashes: the one recorded when it was shown and the one of the text kept today. When they differ, the text kept today is not the one shown.",
     "Answers to the assessment questions are not included, only the results."
   ],
-  "generated_at": "2026-11-02T10:01:00.538Z",
-  "software_version": "0.2.0",
+  "generated_at": "2026-11-02T10:01:00.251Z",
+  "software_version": "0.3.0",
   "person": {
-    "id": "b4188cc3-d8c3-4284-8e3d-aa8d05cca01f",
+    "id": "667601ae-ecbf-4f2c-a08e-331fad6e4df1",
     "name": "Krillin",
-    "email": "krillin@run-b4f9aacb.demo.invalid"
+    "email": "krillin@run-4eb525e3.demo.invalid"
   },
   "deal": {
-    "id": "e7abd1cb-75c9-4794-a245-8aa642303782",
-    "code": "TKW7E6",
+    "id": "6ca0e93c-41e3-427a-9e87-be43be6cf4da",
+    "code": "DBVJAX",
     "name": "Senzu Labs round"
   },
   "sections": [
@@ -27,7 +27,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-31T09:00:00.255Z",
+          "at": "2026-10-31T09:00:00.439Z",
           "what": "Eligibility statement made",
           "fields": {
             "regime": "uk-fpo",
@@ -36,7 +36,7 @@
             "answers": "{\"category\":\"high_net_worth\",\"high_net_worth\":{\"income\":{\"yes\":true,\"amount_minor\":\"10000000\"},\"net_assets\":{\"yes\":false}}}",
             "signed_name": "Krillin",
             "signed_on": "2026-10-31",
-            "expires_at": "2027-10-31T09:00:00.250Z",
+            "expires_at": "2027-10-31T09:00:00.435Z",
             "statement_sha256": "b334ed724ca8c425ec5ce202bbee9661d08f8e9a2d9592563cc0c99e22d7ad4a",
             "sign_in_method": "password",
             "text_key": "statement_high_net_worth",
@@ -58,7 +58,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-31T09:00:00.275Z",
+          "at": "2026-10-31T09:00:00.460Z",
           "what": "Risk warning shown",
           "fields": {
             "choice": "continue",
@@ -88,11 +88,11 @@
       "note": "Results only; the questions asked and the answers given are not included.",
       "items": [
         {
-          "at": "2026-10-31T09:00:00.262Z",
+          "at": "2026-10-31T09:00:00.447Z",
           "what": "Assessment attempt",
           "fields": {
             "result": "passed",
-            "answered_at": "2026-10-31T09:00:00.265Z",
+            "answered_at": "2026-10-31T09:00:00.450Z",
             "next_try_from": null
           }
         }
@@ -104,7 +104,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-31T09:00:00.371Z",
+          "at": "2026-10-31T09:00:00.562Z",
           "what": "Identity check of an individual",
           "fields": {
             "details_version": 1,
@@ -123,20 +123,20 @@
       "note": "This is the operator's internal record that the content was approved. It is not the statutory approval of a financial promotion.",
       "items": [
         {
-          "at": "2026-10-31T09:00:00.354Z",
+          "at": "2026-10-31T09:00:00.547Z",
           "what": "Deal page version 2 returned to this account",
           "fields": {
             "version": 2,
             "version_kind": "approved",
-            "version_made": "2026-10-28T10:00:01.058Z",
+            "version_made": "2026-10-28T10:00:01.278Z",
             "times_returned": 1,
-            "last_returned": "2026-10-31T09:00:00.354Z",
+            "last_returned": "2026-10-31T09:00:00.547Z",
             "content_approvals": 0
           },
           "shown": {
             "hashed_as": "sha256 of the value as JSON with keys sorted, no spaces",
-            "sha256_recorded": "3d2b215c9dff91e5a655e442636f52bbde8e9430aea76599a58ada70c010264f",
-            "sha256_now": "3d2b215c9dff91e5a655e442636f52bbde8e9430aea76599a58ada70c010264f",
+            "sha256_recorded": "87764855c599b9e2d0d73cccb1264778cbea394b57efd180d0680e7d30aed816",
+            "sha256_now": "87764855c599b9e2d0d73cccb1264778cbea394b57efd180d0680e7d30aed816",
             "matches": true,
             "value": {
               "files": {
@@ -163,7 +163,7 @@
                 "deal_type": "primary",
                 "structure": "uk_bare_trust",
                 "syndicate": {
-                  "id": "2836b14b-b2b9-45c4-b20e-4423db13015a",
+                  "id": "1b2a1790-110f-4327-a117-5f329fb62966",
                   "mode": "existing"
                 }
               },
@@ -171,7 +171,7 @@
                 "address": "1 Sample Street, Fictional Town",
                 "legal_name": "Senzu Labs Ltd",
                 "jurisdiction": "England and Wales",
-                "contact_version": "d112acc2-de52-4e50-8e98-cbf8963de86b",
+                "contact_version": "458ddf3f-fbb7-4260-94f9-5ec72eb2559f",
                 "registration_number": "SAMPLE-00000000"
               },
               "economics": {
@@ -180,7 +180,7 @@
                   {
                     "kind": "person",
                     "share_bps": 10000,
-                    "person_version": "0e187f0f-46d4-4b6f-8386-5c41babca516"
+                    "person_version": "708077c7-37da-406e-a58d-5205d2d72542"
                   }
                 ],
                 "default_carry_bps": 2000
@@ -203,7 +203,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-28T10:00:01.327Z",
+          "at": "2026-10-28T10:00:01.538Z",
           "what": "Invitation through a link",
           "fields": {
             "state": "active",
@@ -216,8 +216,8 @@
             "lead_fee_minor": null,
             "lead_fee_mode": "on_top",
             "terms_approved_at": null,
-            "terms_fixed_at": "2026-10-31T09:00:00.339Z",
-            "terms_fixed": "{\"fee_bps\":200,\"link_id\":\"6698e0db-89c2-4b73-970e-2305f82bb527\",\"fee_kind\":\"percent\",\"fee_mode\":\"on_top\",\"carry_bps\":2000,\"fee_minor\":null}"
+            "terms_fixed_at": "2026-10-31T09:00:00.529Z",
+            "terms_fixed": "{\"fee_bps\":200,\"link_id\":\"3a386683-56e2-437e-ae0b-5fa4eda71df9\",\"fee_kind\":\"percent\",\"fee_mode\":\"on_top\",\"carry_bps\":2000,\"fee_minor\":null}"
           }
         }
       ]
@@ -252,8 +252,8 @@
       "note": "The site keeps the subject and when each email was sent, not its text, except for messages from the lead above.",
       "items": [
         {
-          "at": "2026-10-31T09:00:00.344Z",
-          "what": "Email sent: Your commitment has been recorded (deal TKW7E6)",
+          "at": "2026-10-31T09:00:00.534Z",
+          "what": "Email sent: Your commitment has been recorded (deal DBVJAX)",
           "fields": {
             "kind": "account",
             "wording": "fixed wording",
@@ -273,14 +273,14 @@
           "what": "Rule pack uk-fpo-demo-template version 1",
           "fields": {
             "regime": "uk-fpo",
-            "content_sha256": "5c7146a5bca30ad631ed51c458dae92711b4bcfd81a75bc1f34c1a256774f515"
+            "content_sha256": "7a7979258f4b099aefe427d75adee7842aaf98889250bf3de403506bfb9161f3"
           }
         },
         {
-          "at": "2026-10-28T10:00:01.310Z",
-          "what": "Software version 0.2.0 in use for this person's actions",
+          "at": "2026-10-28T10:00:01.523Z",
+          "what": "Software version 0.3.0 in use for this person's actions",
           "fields": {
-            "until": "2026-10-31T09:00:00.369Z"
+            "until": "2026-10-31T09:00:00.559Z"
           }
         }
       ]

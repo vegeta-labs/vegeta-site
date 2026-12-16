@@ -526,7 +526,8 @@ for (const sheet of ['styles.css', 'docs.css']) {
       // counted from the notes and resolved against the page, not with releasesOf, which builds the list
       const hrefs = [...sub.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
       const count = i.source === p.source.notes ? (read(join('vendor/docs', p.id, p.source.notes)).match(/^## v\d/gm) ?? []).length : 0
-      if (hrefs.length !== count || hrefs.some((id) => !h.includes(`<h2 id="${id}">`))) fail(`${i.route}: the sidebar's releases are not the release notes`)
+      if (hrefs.length !== count || hrefs.some((id) => !new RegExp(`<h2\\s+id="${esc(id)}"\\s*>`).test(h)))
+        fail(`${i.route}: the sidebar's releases are not the release notes`)
       if (!new RegExp(`<a href="${esc(i.route)}" aria-current="page">`).test(side)) fail(`${i.route}: the sidebar does not mark this page`)
       for (const [, ref] of h.matchAll(/href="(https:\/\/github\.com\/vegeta-labs\/[a-z-]+\/blob\/[^"/]+)\//g))
         if (/<main\b[\s\S]*<\/main>/.exec(h)[0].includes(ref) && ref !== `${p.source.repo}/blob/${p.source.ref}`)
@@ -1118,14 +1119,13 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   // plan 39: Bulma is released, so nothing on / says it is in development
   if (/modnext|In development|Not released yet/.test(html['/'])) fail('/: a released module is not shown as in development')
   // plan 41 (owner 2026-11-21): Where it fits is one bar per module across the four stages, each stage named for screen readers
-  // (the tag is shown on phones). The bars must match what each module has released; Bulma's closing is its one upcoming
-  // stage, a dashed bar that says Upcoming and nothing more (D5). Change a row here only when that module's release notes do
+  // (the tag is shown on phones). The bars must match what each module has released (Bulma's closing since v0.3.0).
+  // Change a row here only when that module's release notes do
   const FX_STAGES = ['Raise', 'Pay', 'Close', 'Exit']
   const FX_BARS = [
-    'bulma||Raise:Deal set-up, invitations, commitments, signing|Pay:Payment instructions, money received',
-    'bulma|soon|Close:Closing<i>Upcoming</i>',
-    'goten||Pay:Payment reconciliation|Close:Closing allocation|Exit:Exit distribution',
-    'trunks||Raise:KYC documents, signing invitations|Pay:Payment queries, proofs of payment|Close:Withdrawals, closing confirmations|Exit:Distribution questions, tax certificates',
+    'bulma|Raise:Deal set-up, invitations, commitments, signing|Pay:Payment instructions, money received|Close:Final amounts, investment certificates',
+    'goten|Pay:Payment reconciliation|Close:Closing allocation|Exit:Exit distribution',
+    'trunks|Raise:KYC documents, signing invitations|Pay:Payment queries, proofs of payment|Close:Withdrawals, closing confirmations|Exit:Distribution questions, tax certificates',
   ]
   const fits = /<section class="fx" id="fits"[\s\S]*?<\/section>/.exec(html['/'])?.[0] ?? ''
   if (!fits) fail('/: Where it fits is missing (plan 41)')
@@ -1135,15 +1135,15 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
     [...fits.matchAll(/<p class="fx__head"[^>]*>[\s\S]*?<\/p>/g)].map((m) => flatTags(m[0])).join()
   )
     fail('/: Where it fits heads its columns Raise, Pay, Close, Exit (plan 41)')
-  const bars = [...fits.matchAll(/<p class="fx__bar fx__bar--(\w+)( fx__bar--soon)? fx__span--(\d)-(\d)">([\s\S]*?)<\/p>/g)]
-  const barText = bars.map(([, mod, soon, , , body]) => {
+  const bars = [...fits.matchAll(/<p class="fx__bar fx__bar--(\w+) fx__span--(\d)-(\d)">([\s\S]*?)<\/p>/g)]
+  const barText = bars.map(([, mod, , , body]) => {
     const flat = flatTags(body).trim()
     const cells = [...flat.matchAll(/<span><b class="fx__tag sr-only">(\w+)<\/b>(.*?)<\/span>/g)]
     if (flat !== cells.map((c) => c[0]).join('')) fail(`/: a ${mod} bar of Where it fits holds something other than its stages`)
-    return [mod, soon ? 'soon' : '', ...cells.map(([, stage, text]) => `${stage}:${text.trim()}`)].join('|')
+    return [mod, ...cells.map(([, stage, text]) => `${stage}:${text.trim()}`)].join('|')
   })
   if (barText.join('\n') !== FX_BARS.join('\n')) fail('/: the bars of Where it fits are not the released ones (plan 41)')
-  for (const [, mod, , from, to, body] of bars) {
+  for (const [, mod, from, to, body] of bars) {
     const stages = [...body.matchAll(/fx__tag sr-only">(\w+)</g)].map((m) => FX_STAGES.indexOf(m[1]))
     if (+from !== stages[0] + 1 || +to !== stages.at(-1) + 2 || stages.some((n, i) => n !== stages[0] + i))
       fail(`/: a ${mod} bar of Where it fits does not span the stages it names (plan 41)`)
@@ -1596,11 +1596,11 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
 
   // Bulma (plan 39 S5): the story deal from set-up to payment instructions; the test figures are the release notes' own
   const bulmaTests = [
-    ['1,246', 'unit and real-database tests'],
-    ['41', 'browser tests'],
-    ['201', 'test-plan cases'],
-    ['1,878', 'full mutation run'],
-    ['35,084', 'random and boundary cases'],
+    ['1,517', 'unit and real-database tests'],
+    ['52', 'browser tests'],
+    ['239', 'test-plan cases'],
+    ['2,801', 'deliberate code breakages, full run'],
+    ['50,084', 'random and boundary cases'],
   ]
   for (const [n, what] of bulmaTests) if (!bulmaBacked(n, what)) fail(`${BLOG_BULMA}: ${n} ${what} is not in the v${bulmaVersion} release notes`)
   article(BLOG_BULMA, {
@@ -1624,7 +1624,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'An email invitation works only for the address it was sent to',
       'Neither the link nor the email shows the company, the amounts or the terms',
       "Bulma's own emails never include bank details",
-      'This first version does not handle the closing itself',
+      'A second person at the operator approves the release sheet',
       'it does not mark the money as received',
       'A lead cannot mark a payment as received',
       'Bulma does not move money, hold shares or run a wallet',

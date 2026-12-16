@@ -152,7 +152,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Operator guide</h1>
-          <p class="docs__version">v0.2.0</p>
+          <p class="docs__version">v0.3.0</p>
           <div class="docs__body">
             <p>
               The operator runs a Bulma instance: it deploys it, configures it and reviews what leads and investors do in it. This page lists the guides and the
@@ -240,8 +240,8 @@
                 bank shows it. A reversal keeps the record. Leads cannot record money.
               </li>
               <li>
-                <strong>Deal sheet wording, version</strong> N (approver, on <strong>Home</strong>): approve the admin&#39;s new deal sheet text with
-                <strong>Approve this wording</strong>.
+                <strong>Deal sheet wording, version</strong> N and <strong>Investment certificate wording, version</strong> N (approver, on
+                <strong>Home</strong>): approve the admin&#39;s new text with <strong>Approve this wording</strong>.
               </li>
               <li><strong>Pause</strong> (reviewer): stop one deal, one lead&#39;s deals, or everything, at once. Someone else must end it.</li>
               <li>
@@ -260,7 +260,7 @@
             <p>
               Admin sections: <strong>Instance mode</strong>, <strong>Changes waiting for an admin</strong>, <strong>Regime packs</strong>,
               <strong>Platform fee</strong>, <strong>Deal settings</strong>, <strong>Switches</strong>, <strong>Deal sheet</strong>,
-              <strong>Mail to investors</strong>, <strong>Receiving accounts</strong>, <strong>Audit log</strong>,
+              <strong>Investment certificate</strong>, <strong>Mail to investors</strong>, <strong>Receiving accounts</strong>, <strong>Audit log</strong>,
               <strong>How long things are kept</strong> and, in the sandbox, <strong>Sandbox outbox</strong>.
             </p>
             <p>
@@ -271,7 +271,15 @@
             <p>
               <strong>How long things are kept</strong> also covers payments:
               <strong>Years payment details are kept, counted from each payment (at most 10)</strong>. When that time passes, the payer&#39;s details are taken
-              out and the amounts stay. A deal&#39;s own records go a set time after the deal ended, unless a hold stops it.
+              out and the amounts stay. A deal&#39;s own records go a set time after the deal ended, unless a hold stops it. Two more periods cover a deal&#39;s
+              expected-investor list: <strong>Days after a deal&#39;s list ends that it keeps someone who never answered</strong>, and
+              <strong>Months untouched after which a draft, or a deal sent back for changes, counts as ended for its list</strong>. They start at 90 days and 12
+              months; the rows are then deleted.
+            </p>
+            <p>
+              <strong>Investment certificate</strong> holds the wording of the certificate each investor gets after the company is paid. It lists the slots you
+              can use and the ones every certificate must name, such as the shares and the share price. <strong>Save as a new version</strong>: an approver
+              approves it before certificates use it in the real mode. The shipped text is a placeholder, and the real mode sends no certificate with it.
             </p>
             <h2 id="operations">Operations<a class="docs__anchor" href="#operations" aria-label="Link to this section">#</a></h2>
             <p><strong>Operations</strong> (staff) has three parts.</p>
@@ -313,7 +321,14 @@
                 <strong>Goten roster and ledger</strong>: <strong>Make the roster for Goten</strong> gives a CSV to copy into Goten.
                 <strong>Read back a Goten ledger</strong> checks Goten&#39;s ledger against what is recorded; you decide each row.
               </li>
+              <li><strong>Refunds after the final amounts</strong> (reviewer or admin): see <a href="#closing-a-deal">Closing a deal</a>.</li>
+              <li>
+                <strong>Holdings</strong> (admin, once the company is paid): who still holds the deal&#39;s investment. Once you know a holding has ended, for
+                example after a sale or a write-off, click <strong>Record that the holding ended</strong> and confirm. It is recorded once and cannot be undone:
+                that person&#39;s retention period starts from it.
+              </li>
             </ul>
+            <p>A reviewer also sees <strong>Open the deal&#39;s review page</strong> here, which leads to closing (below).</p>
             <h2 id="money">Money<a class="docs__anchor" href="#money" aria-label="Link to this section">#</a></h2>
             <p>
               <strong>Money: bank statements, unassigned money, refunds and held money</strong>, from <strong>Operations</strong>. Bulma never moves money: you
@@ -353,18 +368,19 @@
               >
             </h3>
             <p>
-              Bulma&#39;s matching is its own code, not Goten&#39;s. Only the roster and the reconciliation ledger pass between them; closing does not. Where
-              the two differ:
+              Bulma&#39;s matching is its own code, not Goten&#39;s. The roster and the reconciliation ledger pass between them, and at closing the allocation
+              and Goten&#39;s result (see <a href="#closing-a-deal">Closing a deal</a>). Where the two count money differently:
             </p>
             <ul>
               <li>
-                <strong>Refunds.</strong> Bulma counts money received net of refunds made or under way. Goten counts it gross: a refund is a line of money out,
-                which it skips. When anyone in the roster has a refund, Bulma warns you to check their rows in Goten.
+                <strong>Refunds.</strong> Both count money received net of refunds made or under way. Goten does not see a refund in a statement, because it
+                skips lines of money out: it takes the figure from the roster&#39;s <code>refunded</code> column. Make the roster again after refunds change.
               </li>
               <li>
                 <strong><code>refund_only</code>.</strong> The roster marks everyone in a final state, not only those who withdrew, so their money is matched
-                and not chased. Goten does not read this column; check those rows yourself.
+                and not chased: <code>withdrawn</code> for those who withdrew, <code>closed</code> for the others.
               </li>
+              <li><strong>The roster&#39;s columns.</strong> It also gives each person&#39;s own fee terms and carry. Reading all of them takes Goten 0.9.</li>
               <li>
                 <strong>The same statement twice.</strong> Bulma recognises lines it already has, even without a transaction ID. Goten lists such lines as
                 possible duplicates.
@@ -386,16 +402,152 @@
               </li>
               <li><strong>Dates before 2000.</strong> Bulma refuses the whole statement. Goten accepts such lines.</li>
               <li>
-                <strong>Late money.</strong> Money that arrives after a deal is settled is marked as late and listed for refund. No deal reaches settled in this
-                version: the steps after <strong>Ask to close</strong> are not built yet. Goten has nothing like this.
+                <strong>Late money.</strong> Money that arrives after someone&#39;s part ended (removed, withdrawn, excluded or cancelled) is marked as late and
+                listed for refund. Goten has nothing like this.
               </li>
               <li>
                 <strong>Money already recorded.</strong> When a statement line has the same person and amount as money you already recorded, Bulma asks whether
                 it is the same transfer, so it is counted once. Goten has nothing like this.
               </li>
             </ul>
-            <h2 id="not-built-yet">Not built yet<a class="docs__anchor" href="#not-built-yet" aria-label="Link to this section">#</a></h2>
-            <p>Closing a deal: a reviewer can see a request to close but cannot take the deal on to completion.</p>
+            <h2 id="closing-a-deal">Closing a deal<a class="docs__anchor" href="#closing-a-deal" aria-label="Link to this section">#</a></h2>
+            <p>
+              A reviewer does the closing work on the deal&#39;s review page. To get there from <strong>Operations</strong>, open the deal and click
+              <strong>Open the deal&#39;s review page</strong>, or click <strong>Open</strong> on a to-do item for <strong>Closing</strong>,
+              <strong>Release sheet to approve</strong> or <strong>Payout to sort out</strong>. Anyone with a stake in the deal cannot do this work. The page
+              shows only what fits the deal&#39;s state.
+            </p>
+            <h3 id="before-closing">Before closing<a class="docs__anchor" href="#before-closing" aria-label="Link to this section">#</a></h3>
+            <ul>
+              <li>
+                <strong>People who own or control the company.</strong> The lead lists them, and each person sends an identity document and a proof of address
+                through their own link. Download each person&#39;s files, then <strong>Pass</strong> them, <strong>Send back</strong> or
+                <strong>Refuse</strong>. Sending back or refusing needs a reason, which the lead sees. Refusing takes a second click, and a refused check cannot
+                be sent again. Then check the list against the company&#39;s own records, tick the box and click <strong>Confirm the list is complete</strong>.
+                Any change to the list needs a new confirmation. The deal cannot close until the list is confirmed and everyone who needs a check has passed.
+              </li>
+              <li>
+                <strong>The company&#39;s bank account.</strong> The lead gives the account the company is paid into. Check it outside this software, for
+                example by calling the company on a number you already know, or from a bank letter. Write how you checked it, then click
+                <strong>The account is checked</strong> or <strong>Do not accept it</strong>. If you do not accept it, the lead gets your reason by email.
+              </li>
+            </ul>
+            <h3 id="start-closing">Start closing<a class="docs__anchor" href="#start-closing" aria-label="Link to this section">#</a></h3>
+            <p>
+              After the lead asks to close, <strong>Closing</strong> shows the lead&#39;s closing decisions, read only, for everyone who has not paid in full or
+              cannot go into the allocation. <strong>Start closing</strong> applies them, starts the task list and tells the lead; the button&#39;s note says
+              how many people are excluded and refunded. It is refused while a decision is still needed, or while something the lead&#39;s request to close
+              needed is missing again (for example the minimum raise, once the decisions apply). <strong>Take back the request to close</strong>, on the
+              deal&#39;s operations page under <strong>Decisions</strong>, reopens the deal instead.
+            </p>
+            <p>
+              While the deal is closing, <strong>Send the deal back to live</strong> reopens the links and ends the decisions and the task list. The lead is
+              told your reason. If a release sheet is open, also say how you know no money went to the company. Going back to live voids the sheet, and any
+              confirmed final amounts no longer count.
+            </p>
+            <p>
+              <strong>Closing tasks</strong> has five stages: <strong>Fees and final amounts</strong> (the lead),
+              <strong>Waiting for the company&#39;s agreement</strong> (the company), <strong>Reviewing and signing the agreement</strong> (the lead),
+              <strong>Paying the company</strong> and <strong>Documents to investors, then closed</strong> (the operator). Each shows its expected date and
+              whether it is late, and the lead is emailed as each one starts. You end the second and third with <strong>Mark ... done</strong>, adding a note if
+              you like. The third cannot end until the company&#39;s bank account is checked, and neither can end while a payout is to be sorted out. At the
+              payout stage you can fill in <strong>Where the payout can be followed</strong> and click <strong>Save the tracking</strong>. The other stages end
+              on their own: the first when the lead confirms the final amounts, the fourth when the payout is recorded, the last when you close the deal. The
+              working days for each stage, and whom each waits on, come from the regime pack; without its own numbers they are 3, 10, 5, 3 and 5 working days,
+              and the company&#39;s bank account is due 5 working days before the payout is expected.
+            </p>
+            <h3 id="the-allocation-in-goten">
+              The allocation in Goten<a class="docs__anchor" href="#the-allocation-in-goten" aria-label="Link to this section">#</a>
+            </h3>
+            <p>
+              Under <strong>The allocation in Goten</strong>, click <strong>Export the allocation</strong>. The file is shown with
+              <strong>Save the file</strong> and a fingerprint. Work the allocation out in Goten, then paste Goten&#39;s result or choose its file, and click
+              <strong>Read the result back</strong>.
+            </p>
+            <ul>
+              <li>A file with problems is not taken, and the problems are listed.</li>
+              <li>If Goten cannot close the allocation as it is, its reasons are listed.</li>
+              <li>In both cases nothing is kept.</li>
+            </ul>
+            <p>
+              A result counts only for the latest export, and only while the deal&#39;s figures stay the same. If anything changes, for example a payment is
+              reversed, export again. Once a result is taken, the lead checks the final amounts and confirms them. Confirming ends every payment instruction for
+              the deal, and excludes and refunds anyone the allocation leaves out. If the deal&#39;s figures change after the lead confirmed, the confirmation
+              ends: any release sheet is voided, the task list goes back to the first stage, and the lead is emailed. Export and read back again, and the lead
+              confirms again.
+            </p>
+            <h3 id="refunds-after-the-final-amounts">
+              Refunds after the final amounts<a class="docs__anchor" href="#refunds-after-the-final-amounts" aria-label="Link to this section">#</a>
+            </h3>
+            <p>
+              On the deal&#39;s operations page, <strong>Refunds after the final amounts</strong> lists what the allocation did not use, for each person. Click
+              <strong>Prepare these refunds as one batch</strong>. Someone else clicks <strong>Approve the batch</strong>, which works only once the company is
+              paid. <strong>Cancel the batch</strong> takes a second click. If the confirmation of the final amounts ends while a batch waits for approval, the
+              batch is cancelled with it and says so; once the final amounts are confirmed again, prepare the refunds again. An approved batch gives
+              <strong>Make the file for the bank</strong>, a CSV for your bank&#39;s portal. Then, on the refunds list under <strong>Money</strong>, click
+              <strong>Mark as sent</strong> and <strong>Record the refund</strong> for each one, as for other refunds. Refunds that cannot go into a batch are
+              listed under <strong>Done one by one, on the refunds list</strong>, with the reason.
+            </p>
+            <h3 id="the-release-sheet-and-the-payout">
+              The release sheet and the payout<a class="docs__anchor" href="#the-release-sheet-and-the-payout" aria-label="Link to this section">#</a>
+            </h3>
+            <p>
+              At the payout stage, once the company&#39;s account is checked, <strong>Release sheet</strong> shows what the system draws up: the deal, the
+              payee, the account with its version, the amount, the day the lead confirmed the final amounts, a fingerprint, and how many payments were recorded
+              by hand without a matching bank line. Click <strong>Prepare the release sheet</strong>. Someone else then clicks
+              <strong>Approve the release sheet</strong>; if they cannot, the reason shows instead. Anything that changes after that, such as a reversal, a new
+              account or a hold, voids the sheet and emails both of them. The draft then shows again.
+            </p>
+            <p>
+              Pay the company from your bank. Then, under <strong>Payout to the company</strong>, give <strong>Paid on</strong>, <strong>Amount</strong> and
+              <strong>How you know it went</strong> (the bank&#39;s reference or statement line), and click <strong>Record the payout</strong>.
+            </p>
+            <ul>
+              <li>If it matches the approved release sheet, the deal&#39;s status becomes <strong>Company paid</strong> and the lead is told.</li>
+              <li>
+                A payout is always recorded, even when something is not in order: no approved release sheet, a different amount, or a deal not ready. It is then
+                kept as <strong>To sort out</strong>, with the reasons, and the deal stays in or returns to <strong>Closing</strong>. Refunds on the deal are
+                not approved until it is sorted out.
+              </li>
+              <li>
+                Someone other than the person who recorded it sorts it out. <strong>Accept the payout</strong>, with a reason, settles the deal on final amounts
+                confirmed for today&#39;s figures. <strong>The money came back</strong> records what the company sent back: choose the payout it came from (when
+                there is more than one), the amount (at most what is still out on that payout), the day, the evidence and your reason. The card shows what is
+                <strong>still with the company</strong>. Once nothing is still out, the release goes again with a new sheet. If only part came back, the payout
+                stays to sort out: record more as it comes back, or accept the payout, which accepts the amount still with the company as paid.
+              </li>
+              <li>If the company was paid before every closing decision was made, the lead can still decide, and each decision applies at once.</li>
+              <li>
+                If the company was paid after the deal was cancelled, <strong>People the cancellation ended</strong> lists them, with the money held and what
+                happens to each refund. Someone other than the person who recorded the payout can <strong>Bring</strong> each person <strong>back</strong>, with
+                a reason. The record of the cancellation is kept, and whoever is not brought back is still refunded.
+              </li>
+            </ul>
+            <h3 id="after-the-payout">After the payout<a class="docs__anchor" href="#after-the-payout" aria-label="Link to this section">#</a></h3>
+            <p><strong>After the payout</strong> on the review page covers the last stage.</p>
+            <ul>
+              <li>
+                <strong>Documents for the investors</strong> lists each investor, what they invested and their certificate. A warning shows while the
+                certificate wording is still the placeholder. <strong>Send the documents</strong> gives each investor their certificate and emails them to
+                download their documents. If they cannot be sent yet, for example because a certificate is missing something or the wording would be too long
+                once each investor&#39;s details are filled in, the page says why.
+              </li>
+              <li>
+                <strong>Tax document</strong>, for each investor: choose the <strong>Kind</strong> (<strong>SEIS3 certificate</strong>,
+                <strong>EIS3 certificate</strong> or <strong>Other tax document</strong>), mark it <strong>Not yet</strong> or
+                <strong>Expected on a day</strong>, and click <strong>Save where it is</strong>. Adding the file marks it as arrived and emails the investor;
+                the email names no company, amount or person. If the file is wrong, add the right one.
+              </li>
+              <li>
+                <strong>The company&#39;s signed investment agreement</strong>: add the file. A newer file replaces it on screen, and the older one stays on
+                record. The lead and the people who invested see it; people who did not invest do not.
+              </li>
+              <li>
+                <strong>Close the deal</strong>, then <strong>Yes, close the deal</strong>, ends the last stage and tells the lead. It is refused until the
+                documents are sent, every earlier stage is done and the confirmed final amounts still hold. From then on, the lead writes to investors only
+                through company updates, which reach only the people who hold an investment in the deal.
+              </li>
+            </ul>
           </div>
         </div>
       </div>

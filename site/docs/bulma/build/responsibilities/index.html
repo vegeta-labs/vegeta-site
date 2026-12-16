@@ -152,7 +152,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Who does what</h1>
-          <p class="docs__version">v0.2.0</p>
+          <p class="docs__version">v0.3.0</p>
           <div class="docs__body">
             <p>
               This software leaves most compliance work with the operator. &quot;Nobody&quot; means this version has no control for it at all. If you run this
@@ -160,7 +160,7 @@
             </p>
             <p>
               This page describes the current version: sign-in, roles, modes, packs, the audit log, investor eligibility and KYC review, deals, invitations,
-              commitments, signing, payment instructions, recording money, refunds, complaints and content approval. Closing a deal is not built yet.
+              commitments, signing, payment instructions, recording money, refunds, complaints, content approval and closing a deal.
             </p>
             <div class="docs__table" tabindex="0">
               <table>
@@ -189,6 +189,15 @@
                     <td>Client money reconciliation</td>
                     <td>Matches an imported bank statement against what is due, by reference; a person decides each line</td>
                     <td>Holds the money, reconciles against the bank, decides</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Paying the company at closing</td>
+                    <td>
+                      Draws up a release sheet from the confirmed final amounts and the company&#39;s checked account, needs a second person to approve it, and
+                      records the payout as stated; a payout that does not match is kept as one to sort out
+                    </td>
+                    <td>Checks the company&#39;s account outside the software, pays from its own bank, and sorts out any payout that does not match</td>
                     <td></td>
                   </tr>
                   <tr>

@@ -152,12 +152,10 @@
               <p class="fx__head" aria-hidden="true"><i>03</i>Close</p>
               <p class="fx__head" aria-hidden="true"><i>04</i>Exit</p>
               <p class="fx__name fx__name--bulma">Bulma</p>
-              <p class="fx__bar fx__bar--bulma fx__span--1-3">
+              <p class="fx__bar fx__bar--bulma fx__span--1-4">
                 <span><b class="fx__tag sr-only">Raise</b> Deal set-up, invitations, commitments, signing</span
-                ><span><b class="fx__tag sr-only">Pay</b> Payment instructions, money received</span>
-              </p>
-              <p class="fx__bar fx__bar--bulma fx__bar--soon fx__span--3-4">
-                <span><b class="fx__tag sr-only">Close</b> Closing <i>Upcoming</i></span>
+                ><span><b class="fx__tag sr-only">Pay</b> Payment instructions, money received</span
+                ><span><b class="fx__tag sr-only">Close</b> Final amounts, investment certificates</span>
               </p>
               <p class="fx__name fx__name--goten">Goten</p>
               <p class="fx__bar fx__bar--goten fx__span--2-5">
@@ -184,7 +182,7 @@
             <article class="module module--bulma" data-reveal>
               <h3 class="module__name"><a href="/bulma/">Bulma</a></h3>
               <p class="module__type">SPV Workspace</p>
-              <p class="module__version"><a href="/changelog/">v0.2.0 · 2026-11-27</a></p>
+              <p class="module__version"><a href="/changelog/">v0.3.0 · 2026-12-15</a></p>
               <p class="module__lede">For syndicate leads and invited investors.</p>
               <p class="module__runs">Runs on your server</p>
               <p class="fact__links">
@@ -260,7 +258,7 @@
               <summary>What is Vegeta?</summary>
               <p>
                 Vegeta is open-source software for syndicate leads, the investors they invite and the teams that run SPVs. Each module handles a specific part
-                of the work. <a href="/bulma/">Bulma — SPV Workspace</a> takes invited investors from eligibility to payment instructions, on your own server.
+                of the work. <a href="/bulma/">Bulma — SPV Workspace</a> takes a deal from the first invitation to closing, on your own server.
                 <a href="/goten/">Goten — Deal Calculations</a> reconciles receipts, works out the closing allocation and splits an exit, in your browser.
                 <a href="/trunks/">Trunks — Operations Inbox</a> prepares each email in your operations mailbox for a person to review, on your own server.
               </p>
@@ -297,8 +295,9 @@
             <details class="faq__item" id="dfaq-fit">
               <summary>How do the modules fit together?</summary>
               <p>
-                They are separate tools. Trunks can import your deals, the Goten commitments file, your bank statement and the reconciliation ledger exported
-                from Goten as CSV files, read-only, and it suggests actions such as marking an investor withdrawn in Goten. A person makes the change.
+                They are separate tools. At closing, the operator exports the allocation from Bulma as a file, works it out in Goten and reads the result back.
+                Trunks can import your deals, the Goten commitments file, your bank statement and the reconciliation ledger exported from Goten as CSV files,
+                read-only, and it suggests actions such as marking an investor withdrawn in Goten. A person makes the change.
               </p>
             </details>
             <details class="faq__item" id="dfaq-tested">

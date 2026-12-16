@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Lead guide: set up a deal, invite investors, follow up | Vegeta</title>
+    <title>Lead guide: set up a deal, invite investors, follow up, close | Vegeta</title>
     <meta
       name="description"
       content="A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator's reviewer checks every deal before it goes live."
     />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lead guide: set up a deal, invite investors, follow up | Vegeta" />
+    <meta property="og:title" content="Lead guide: set up a deal, invite investors, follow up, close | Vegeta" />
     <meta
       property="og:description"
       content="A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator's reviewer checks every deal before it goes live."
@@ -22,7 +22,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lead guide: set up a deal, invite investors, follow up | Vegeta" />
+    <meta name="twitter:title" content="Lead guide: set up a deal, invite investors, follow up, close | Vegeta" />
     <meta
       name="twitter:description"
       content="A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator's reviewer checks every deal before it goes live."
@@ -151,8 +151,8 @@
             </nav>
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
-          <h1 class="docs__title">Lead guide: set up a deal, invite investors, follow up</h1>
-          <p class="docs__version">v0.2.0</p>
+          <h1 class="docs__title">Lead guide: set up a deal, invite investors, follow up, close</h1>
+          <p class="docs__version">v0.3.0</p>
           <div class="docs__body">
             <p>
               A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator&#39;s
@@ -194,9 +194,10 @@
               <li>
                 <strong>Terms</strong>: currency (nothing is converted), SEIS or EIS, round, instrument, price or valuation, <strong>SPV allocation</strong>,
                 <strong>Minimum commitment</strong>, <strong>Minimum raise</strong>, dates, <strong>Default voter</strong> and <strong>Custom terms</strong>.
-                Ticking SEIS or EIS records what you say: the software does not judge whether the company qualifies. The <strong>Payment deadline</strong> only
-                sets when payment reminders stop: nothing else happens on that day. <strong>When the allocation is full</strong> is
-                <strong>Tell me and keep accepting</strong> or <strong>Stop and start a waiting list</strong>.
+                For equity the share price can be at most 1,000,000 a share, the highest the allocation calculation takes. Ticking SEIS or EIS records what you
+                say: the software does not judge whether the company qualifies. The <strong>Payment deadline</strong> only sets when payment reminders stop:
+                nothing else happens on that day. <strong>When the allocation is full</strong> is <strong>Tell me and keep accepting</strong> or
+                <strong>Stop and start a waiting list</strong>.
               </li>
               <li>
                 <strong>Files</strong>: an optional <strong>Memo</strong> and <strong>Pitch deck</strong> (a PDF up to 10 MB, or a link), and at least one
@@ -211,7 +212,11 @@
                 shareholder approval.
               </li>
             </ul>
-            <p>Click <strong>Submit for review</strong>. To add a co-lead or member from the syndicate, use <strong>People on this deal</strong>.</p>
+            <p>
+              Click <strong>Submit for review</strong>. To add a co-lead or member from the syndicate, use <strong>People on this deal</strong>. A member sees
+              the deal&#39;s closing progress, the final amounts, the view after closing and the company&#39;s signed agreement, but does not act on them; the
+              people who control the company stay with you and your co-leads.
+            </p>
             <h2 id="3-the-company-check">3. The company check<a class="docs__anchor" href="#3-the-company-check" aria-label="Link to this section">#</a></h2>
             <p>
               When you submit, the company contact gets a link to upload the company&#39;s documents without an account. The link works for 14 days unless the
@@ -372,8 +377,11 @@
               only if the operator allows leads to export.
             </p>
             <p>
-              Besides the statuses in section 6, the list can show <strong>Waitlisted</strong>, <strong>Removed</strong>, <strong>Withdrawn</strong> and
-              <strong>Cancelled</strong>. <strong>no answer by the deadline</strong> means someone did not answer changed terms in time.
+              Besides the statuses in section 6, the list can show <strong>Waitlisted</strong>, <strong>Removed</strong>, <strong>Withdrawn</strong>,
+              <strong>Cancelled</strong>, <strong>Excluded at close</strong> and, once the deal is closed, <strong>Invested</strong>. From the moment the final
+              amounts are confirmed, <strong>Funded</strong> means the person has paid what their final investment uses (someone going ahead with part of the
+              amount is no longer <strong>Part paid</strong>), and <strong>Funded · refund due</strong> means money is left over to refund.
+              <strong>no answer by the deadline</strong> means someone did not answer changed terms in time.
             </p>
             <p><strong>Actions for</strong> a person opens what you can do for them. A button you cannot use says why under it.</p>
             <ul>
@@ -419,6 +427,10 @@
               The result says how many it went to and who was left out and why. <strong>Messages sent through this site</strong> keeps what was sent. Sending to
               many people at once works only if the operator turned it on.
             </p>
+            <p>
+              Messages can be sent from <strong>Live</strong> to <strong>Closing</strong>. Once the company is paid, nothing can be sent until the deal is
+              closed. After that, <strong>Write a company update</strong> sends to everyone who holds an investment in the deal and nobody else.
+            </p>
             <h2 id="9-change-a-live-deal">9. Change a live deal<a class="docs__anchor" href="#9-change-a-live-deal" aria-label="Link to this section">#</a></h2>
             <p>
               Click <strong>Change this deal</strong>, edit the sections, write <strong>What changes and why, in one sentence (investors read it)</strong> and
@@ -445,31 +457,169 @@
               When investors must reconfirm, they agree or decline by a deadline in working days. Silence is not agreement. If someone does not answer in time
               and no money has arrived from them, you can remove them; if money has arrived, a reviewer decides.
             </p>
-            <h2 id="10-closing-and-cancelling">
-              10. Closing and cancelling<a class="docs__anchor" href="#10-closing-and-cancelling" aria-label="Link to this section">#</a>
+            <h2 id="10-the-people-who-own-or-control-the-company">
+              10. The people who own or control the company<a
+                class="docs__anchor"
+                href="#10-the-people-who-own-or-control-the-company"
+                aria-label="Link to this section"
+                >#</a
+              >
             </h2>
+            <p>
+              Every deal needs an identity check of the people who own or control the company before it can close, so start this early. The
+              <strong>People who own or control the company</strong> card on the deal page says how large a share counts. List everyone who owns more than that,
+              and everyone who controls the company in another way: <strong>Full name</strong>, <strong>Email</strong>,
+              <strong>How they are connected</strong> (<strong>Owns shares</strong> or <strong>Controls the company</strong>) and
+              <strong>Share of the company (%)</strong> (enter 0 for someone who holds no shares; it cannot be left empty), then
+              <strong>Add to the list</strong>. Each row says whether that person needs a check. To change someone&#39;s details, remove them and add them
+              again; their check then starts again.
+            </p>
+            <p>
+              <strong>Send a link to</strong> a person emails them a link of their own, and any earlier link stops working. The button shows while they are
+              waiting for their documents or were sent back. The link works for a limited time (the page tells them until when). They do not need an account. On
+              that page they check what you wrote about them, add an identity document and a proof of address, tick that the details are right and send them. If
+              something you wrote is wrong, they should tell you rather than send: remove them, add them again and send a new link.
+            </p>
+            <p>
+              You see each person&#39;s status (<strong>Waiting for their documents</strong>, <strong>Sent, waiting for a reviewer</strong>,
+              <strong>Passed</strong>, <strong>Sent back to them</strong> with the reason, or <strong>Refused</strong>) and how many documents arrived, never
+              the documents themselves. A reviewer checks the list against the company&#39;s records and confirms it is complete. Any change to the list needs a
+              new confirmation. The card lists what is still missing. The list can change until the company is paid. A change while the deal is closing needs a
+              new confirmation before you can confirm the final amounts.
+            </p>
+            <h2 id="11-ask-to-close">11. Ask to close<a class="docs__anchor" href="#11-ask-to-close" aria-label="Link to this section">#</a></h2>
             <p>
               The <strong>Closing and cancelling</strong> card shows what is committed against the minimum raise, and <strong>SPV allocation</strong>,
               <strong>Received</strong>, <strong>Lead fees</strong> and <strong>Estimated investment, before the platform fee</strong>.
             </p>
             <p>
-              <strong>Ask to close.</strong> Under <strong>Before you can ask to close:</strong> the card lists what is missing. This includes your own identity
-              check, the company check and the identity checks of the people who control the company, so start them early. When nothing is, tick the box and
-              click <strong>Ask to close</strong>. Links stop taking new commitments, proposed amounts not yet answered end, and nobody more is let in from the
-              waiting list. <strong>Take back the request to close</strong> reopens the deal.
+              Under <strong>Before you can ask to close:</strong> the card lists what is missing. This includes your own identity check, the company check and
+              the people in section 10. When nothing is, tick the box and click <strong>Ask to close</strong>. Links stop taking new commitments, proposed
+              amounts not yet answered end, and nobody more is let in from the waiting list. <strong>Take back the request to close</strong> reopens the deal.
             </p>
             <p>
-              <strong>Cancel the deal.</strong> <strong>Ask to cancel the deal</strong> shows what happens and any note from the operator on fees. Add a reason
-              if you like and click <strong>Send the request to cancel</strong>. A reviewer must confirm it. Then every commitment ends, payment details stop
-              being valid, investors are told not to pay, and money already received is refunded by the operator.
+              <strong>Closing decisions.</strong> Once you have asked, the <strong>Getting to close</strong> card lists everyone who has not paid in full or
+              cannot go into the allocation yet, for example because their identity check has not passed. For each person it shows what was received against
+              what is due, and what stops them. Where going ahead is open to them, it also shows about how much would go into the allocation by Goten&#39;s
+              rules, before any scale-back; if Goten would leave them out, it says they would be excluded and refunded. Once the operator has read Goten&#39;s
+              result back, the card shows Goten&#39;s own figure for them instead. The choices:
             </p>
-            <h2 id="what-you-cannot-do-yet">
-              What you cannot do yet<a class="docs__anchor" href="#what-you-cannot-do-yet" aria-label="Link to this section">#</a>
-            </h2>
             <ul>
-              <li>Close a deal. Asking to close stops new commitments, but no version yet takes the deal on from there to completion.</li>
+              <li><strong>Wait for the money</strong>: nothing changes yet.</li>
+              <li>
+                <strong>Go ahead with what has arrived</strong>: they invest with what they paid. Only for someone who paid part and can go into the allocation.
+              </li>
+              <li><strong>Exclude them and refund what arrived</strong>.</li>
             </ul>
-            <p>Recording money and refunds is the operator&#39;s job, not the lead&#39;s.</p>
+            <p>
+              The card shows <strong>Raise once the decisions apply</strong> against the minimum raise, and <strong>Decisions still needed:</strong> with a
+              count. A reviewer can start closing only when every decision is made, nobody is left on <strong>Wait for the money</strong>, and nothing under
+              <strong>Before you can ask to close:</strong> is missing again. Your decisions apply at that moment: anyone excluded is told that their commitment
+              has ended, and the operator refunds what they paid.
+            </p>
+            <p>
+              <strong>The company&#39;s bank account.</strong> Under <strong>The company&#39;s bank account</strong>, give the account the company is paid into:
+              <strong>Account holder (the company&#39;s legal name)</strong> and a sort code and account number, or an IBAN, then
+              <strong>Give the account</strong>. The account must be in the company&#39;s own name. A reviewer checks it outside the software before the company
+              is paid; the card shows <strong>Waiting for a reviewer&#39;s check</strong> or <strong>Checked</strong>, and a date it is due by.
+              <strong>Give a new account</strong> replaces it, and the new one must be checked again. If a reviewer does not accept the account, it disappears
+              from the card and their reason comes to you by email. You can give the account from <strong>Live</strong> until the company is paid.
+            </p>
+            <h2 id="12-closing">12. Closing<a class="docs__anchor" href="#12-closing" aria-label="Link to this section">#</a></h2>
+            <p>
+              When a reviewer clicks <strong>Start closing</strong>, the deal&#39;s status becomes <strong>Closing</strong> and you are told.
+              <strong>Closing tasks</strong> shows five stages in order:
+            </p>
+            <div class="docs__table" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Waits on (unless the operator set otherwise)</th>
+                    <th>Ends when</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. <strong>Fees and final amounts</strong></td>
+                    <td>the lead</td>
+                    <td>you confirm the final amounts</td>
+                  </tr>
+                  <tr>
+                    <td>2. <strong>Waiting for the company&#39;s agreement</strong></td>
+                    <td>the company</td>
+                    <td>a reviewer marks it done</td>
+                  </tr>
+                  <tr>
+                    <td>3. <strong>Reviewing and signing the agreement</strong></td>
+                    <td>the lead</td>
+                    <td>a reviewer marks it done</td>
+                  </tr>
+                  <tr>
+                    <td>4. <strong>Paying the company</strong></td>
+                    <td>the operator</td>
+                    <td>a payout that matches the approved release sheet is recorded, or a second person accepts one that did not</td>
+                  </tr>
+                  <tr>
+                    <td>5. <strong>Documents to investors, then closed</strong></td>
+                    <td>the operator</td>
+                    <td>a reviewer closes the deal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Each stage shows <strong>Now</strong>, <strong>Done</strong> or <strong>Not started</strong>, about how many working days it takes, an expected
+              date (an estimate) and <strong>Late</strong> when it is past that date. You get an email when each stage starts.
+            </p>
+            <p>
+              <strong>Final amounts.</strong> The operator works out the allocation in Goten and reads its result back into the site.
+              <strong>Final amounts</strong> then shows, for each person still in the deal, what they invest (and their shares, for equity), their own fee,
+              their share of the platform fee, the refund from the allocation and the <strong>refund due in all</strong> (which also counts anything paid above
+              what was due). Anyone the allocation leaves out is marked, with the reason and the refund due in all. Below are the
+              <strong>Share price</strong> for equity, <strong>Invested in all</strong>, the <strong>Platform fee</strong> and
+              <strong>To be paid to the company</strong>. Check them, tick <strong>I have checked these amounts</strong> and click
+              <strong>Confirm the final amounts</strong>. If something stops you from confirming, the card says what instead of showing the button. Two of these
+              need a decision from you: when the company pays the platform fee and the fee takes all the money invested, so the company would be paid nothing
+              (cancel the deal, or have it returned to live and change who pays the fee); and, for equity, when the share price is so high that someone&#39;s
+              investment buys less than one millionth of a share, so no certificate could be issued for them (the card names them: exclude them and refund, have
+              the deal returned to live and change the price, or cancel). While a payout is being sorted out, returning to live and cancelling wait until a
+              reviewer has recorded the money coming back from the company, and only someone still to be decided for can be excluded; the card says so.
+            </p>
+            <p>
+              Confirming sets each person&#39;s final investment. It ends every payment instruction for the deal, and investors who still had payment details
+              are emailed not to send more money. Anyone the allocation leaves out is excluded, and what they paid is refunded. If something changes before you
+              confirm, for example money is reversed, the result no longer counts: the card says what changed, and the operator exports and reads back again.
+              After you confirm, the card shows the confirmed figures for each person. If something changes after that while the deal is closing, your
+              confirmation ends: the task list goes back to stage 1, you are emailed, the operator works the allocation out again, and you confirm the new
+              amounts.
+            </p>
+            <p>
+              While the deal is closing, a reviewer can send it back to <strong>Live</strong> with a reason, which you are told. Links then take commitments
+              again, the decisions and the task list end, and any final amounts you confirmed no longer count. Anyone your confirmation left out because of
+              Goten&#39;s result comes back into the deal unless their refund has gone out, and you get a separate mail saying how many; when you ask to close
+              again, you decide again for anyone who has not paid in full.
+            </p>
+            <h2 id="13-after-the-payout">13. After the payout<a class="docs__anchor" href="#13-after-the-payout" aria-label="Link to this section">#</a></h2>
+            <p>
+              When the operator records a payout to the company that matches the approved release sheet (or a second person accepts one that did not), the
+              deal&#39;s status becomes <strong>Company paid</strong> and you get an email. The card <strong>The company is paid</strong> (and later
+              <strong>The deal is closed</strong>) shows each investor&#39;s <strong>Received</strong>, <strong>Final fees</strong>,
+              <strong>Final investment</strong> and <strong>Carry</strong>, the totals, and the company&#39;s signed agreement once the operator adds it. No
+              more invitations can be sent.
+            </p>
+            <p>
+              The operator then sends each investor their documents and closes the deal, and you get an email. From then on you write to investors only through
+              company updates (section 8).
+            </p>
+            <h2 id="14-cancel-the-deal">14. Cancel the deal<a class="docs__anchor" href="#14-cancel-the-deal" aria-label="Link to this section">#</a></h2>
+            <p>
+              <strong>Ask to cancel the deal</strong>, on the <strong>Closing and cancelling</strong> card, works from <strong>Live</strong> to
+              <strong>Closing</strong>. It shows what happens and any note from the operator on fees. Add a reason if you like and click
+              <strong>Send the request to cancel</strong>. A reviewer must confirm it. Then every commitment ends, payment details stop being valid, investors
+              are told not to pay, and money already received is refunded by the operator.
+            </p>
+            <p>Recording money, refunds and the payout to the company is the operator&#39;s job, not the lead&#39;s.</p>
           </div>
         </div>
       </div>

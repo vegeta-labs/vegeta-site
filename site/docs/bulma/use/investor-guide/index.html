@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Investor guide: from an invitation to payment instructions | Vegeta</title>
+    <title>Investor guide: from an invitation to your investment documents | Vegeta</title>
     <meta
       name="description"
       content="You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page."
     />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Investor guide: from an invitation to payment instructions | Vegeta" />
+    <meta property="og:title" content="Investor guide: from an invitation to your investment documents | Vegeta" />
     <meta
       property="og:description"
       content="You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page."
@@ -22,7 +22,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Investor guide: from an invitation to payment instructions | Vegeta" />
+    <meta name="twitter:title" content="Investor guide: from an invitation to your investment documents | Vegeta" />
     <meta
       name="twitter:description"
       content="You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page."
@@ -151,8 +151,8 @@
             </nav>
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
-          <h1 class="docs__title">Investor guide: from an invitation to payment instructions</h1>
-          <p class="docs__version">v0.2.0</p>
+          <h1 class="docs__title">Investor guide: from an invitation to your investment documents</h1>
+          <p class="docs__version">v0.3.0</p>
           <div class="docs__body">
             <p>
               You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs
@@ -321,7 +321,11 @@
                     <td>The lead proposed a new amount.</td>
                   </tr>
                   <tr>
-                    <td><strong>Removed</strong> / <strong>Withdrawn</strong> / <strong>Cancelled</strong></td>
+                    <td><strong>Invested</strong></td>
+                    <td>The deal is closed and you are in it. Your final investment shows from the moment the final amounts are confirmed.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Removed</strong> / <strong>Withdrawn</strong> / <strong>Cancelled</strong> / <strong>Excluded at close</strong></td>
                     <td>Your commitment has ended.</td>
                   </tr>
                   <tr>
@@ -370,11 +374,39 @@
               A deal can also be cancelled. Then every commitment ends and money received is refunded. A person at the operator sends refunds from the bank,
               normally to the account the money came from, and a second person approves each one. The app does not show a refund&#39;s progress.
             </p>
+            <h2 id="when-the-deal-closes">When the deal closes<a class="docs__anchor" href="#when-the-deal-closes" aria-label="Link to this section">#</a></h2>
+            <p>
+              Once the lead asks to close, nobody can commit any more. If you have not paid in full by then, or cannot go into the allocation yet (for example
+              because your identity check has not passed), the lead decides for you: wait for your money, go ahead with what you have paid, or exclude you and
+              refund what you paid. If you are excluded, you are emailed that your commitment has ended.
+            </p>
+            <p>
+              The operator then works out the final amounts and the lead confirms them. From that moment no payment details for the deal are valid any more. If
+              you still had some, you get a mail titled <strong>Do not send money: the final amounts are set</strong>. Your deal page shows
+              <strong>Your investment</strong> with <strong>Your final investment</strong>. For equity, your shares and the share price appear once the company
+              has been paid. Anything you paid that the allocation does not use is refunded, normally to the account it came from.
+            </p>
+            <p>
+              <strong>Your documents.</strong> After the company is paid, the operator sends each investor their documents, and you get an email to sign in and
+              download them. Under <strong>Your investment</strong> on the deal page, <strong>Your documents</strong> holds your
+              <strong>Investment certificate</strong>, your <strong>Signed deal sheet</strong>, <strong>The company&#39;s signed agreement</strong> once the
+              operator adds it, and your tax document. A tax document (for example an SEIS3 or EIS3 certificate) shows <strong>not yet</strong>,
+              <strong>expected on</strong> a date, or a link once it has arrived, and you get an email when it arrives.
+              <strong>Download all your documents for this investment</strong> gets them in one file. If one of the files cannot be read just then, it says
+              which one and puts nothing together: try again later, or download each file on its own. This service is not a permanent store: download your
+              documents and keep your own copy. They stay available to you even if your statement has since expired.
+            </p>
+            <p>The investment certificate and any tax document also appear on <strong>Home</strong> under <strong>Your documents</strong>.</p>
+            <p>
+              Once the deal is closed, the lead can send company updates. They reach only the people who hold an investment in the deal, and you read them under
+              <strong>Messages from leads</strong> on <strong>Home</strong>.
+            </p>
             <h2 id="mail-you-get">Mail you get<a class="docs__anchor" href="#mail-you-get" aria-label="Link to this section">#</a></h2>
             <p>
               In the sandbox no mail is sent. On a real instance you get short emails when something needs you or has happened: your commitment was recorded,
-              money was received, your identity check passed or needs more, payment and reconfirmation reminders, a new message, a changed deal, or a proposed
-              new amount. They hold no details of the deal: sign in to see them.
+              money was received, your identity check passed or needs more, payment and reconfirmation reminders, a new message, a changed deal, a proposed new
+              amount, your commitment ended or is back on, your investment documents are ready, or a tax document has arrived. They hold no details of the deal:
+              sign in to see them.
             </p>
             <p>
               A mail whose title starts with <strong>Do not send money</strong> or <strong>Do not pay</strong> is urgent: do not pay with the details you have.
@@ -386,8 +418,6 @@
               On <strong>Home</strong>, <strong>Complaints</strong> shows where a complaint can go. Click <strong>Make a complaint</strong>, write it and click
               <strong>Send the complaint</strong>. The page says by when it will be acknowledged.
             </p>
-            <h2 id="not-available-yet">Not available yet<a class="docs__anchor" href="#not-available-yet" aria-label="Link to this section">#</a></h2>
-            <p>Closing a deal is not built yet.</p>
           </div>
         </div>
       </div>
