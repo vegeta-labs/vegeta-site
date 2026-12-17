@@ -29,7 +29,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -99,7 +99,18 @@
           <p class="docs__group">Run and build</p>
           <ul>
             <li><a href="/docs/goten/build/">Overview</a></li>
-            <li><a href="/docs/goten/build/run-and-deploy/" aria-current="page">Run locally and deploy</a></li>
+            <li>
+              <a href="/docs/goten/build/run-and-deploy/" aria-current="page">Run locally and deploy</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#run-locally">Run locally</a></li>
+                <li><a href="#build-and-preview">Build and preview</a></li>
+                <li><a href="#deploy">Deploy</a></li>
+                <li><a href="#check-your-copy">Check your copy</a></li>
+                <li><a href="#before-you-use-it-for-real-deals">Before you use it for real deals</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
             <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
             <li><a href="/docs/goten/build/verification/">Verification</a></li>
@@ -109,8 +120,19 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#run-locally">Run locally</a></li>
+            <li><a href="#build-and-preview">Build and preview</a></li>
+            <li><a href="#deploy">Deploy</a></li>
+            <li><a href="#check-your-copy">Check your copy</a></li>
+            <li><a href="#before-you-use-it-for-real-deals">Before you use it for real deals</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -128,7 +150,18 @@
               <p class="docs__group">Run and build</p>
               <ul>
                 <li><a href="/docs/goten/build/">Overview</a></li>
-                <li><a href="/docs/goten/build/run-and-deploy/" aria-current="page">Run locally and deploy</a></li>
+                <li>
+                  <a href="/docs/goten/build/run-and-deploy/" aria-current="page">Run locally and deploy</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#run-locally">Run locally</a></li>
+                    <li><a href="#build-and-preview">Build and preview</a></li>
+                    <li><a href="#deploy">Deploy</a></li>
+                    <li><a href="#check-your-copy">Check your copy</a></li>
+                    <li><a href="#before-you-use-it-for-real-deals">Before you use it for real deals</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
                 <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
                 <li><a href="/docs/goten/build/verification/">Verification</a></li>
@@ -142,7 +175,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Run locally and deploy your own copy</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <h2 id="what-you-need">What you need<a class="docs__anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
             <ul>
               <li>Node.js 22, the version CI uses.</li>
@@ -232,6 +265,9 @@ npm run preview</code></pre>
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/build/csv-reference/">Next: CSV reference <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

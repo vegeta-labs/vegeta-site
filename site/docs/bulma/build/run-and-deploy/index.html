@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -103,7 +103,18 @@
           <p class="docs__group">Run and build</p>
           <ul>
             <li><a href="/docs/bulma/build/">Overview</a></li>
-            <li><a href="/docs/bulma/build/run-and-deploy/" aria-current="page">Run locally and deploy</a></li>
+            <li>
+              <a href="/docs/bulma/build/run-and-deploy/" aria-current="page">Run locally and deploy</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#start-an-instance">Start an instance</a></li>
+                <li><a href="#develop">Develop</a></li>
+                <li><a href="#build">Build</a></li>
+                <li><a href="#deploy-your-own-copy">Deploy your own copy</a></li>
+                <li><a href="#check-your-copy">Check your copy</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
             <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
@@ -119,8 +130,19 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#start-an-instance">Start an instance</a></li>
+            <li><a href="#develop">Develop</a></li>
+            <li><a href="#build">Build</a></li>
+            <li><a href="#deploy-your-own-copy">Deploy your own copy</a></li>
+            <li><a href="#check-your-copy">Check your copy</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -133,7 +155,18 @@
               <p class="docs__group">Run and build</p>
               <ul>
                 <li><a href="/docs/bulma/build/">Overview</a></li>
-                <li><a href="/docs/bulma/build/run-and-deploy/" aria-current="page">Run locally and deploy</a></li>
+                <li>
+                  <a href="/docs/bulma/build/run-and-deploy/" aria-current="page">Run locally and deploy</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#start-an-instance">Start an instance</a></li>
+                    <li><a href="#develop">Develop</a></li>
+                    <li><a href="#build">Build</a></li>
+                    <li><a href="#deploy-your-own-copy">Deploy your own copy</a></li>
+                    <li><a href="#check-your-copy">Check your copy</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
                 <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
@@ -153,7 +186,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Run locally and deploy your own copy</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               This page starts a Bulma instance with Docker Compose, sets up a machine for development, and explains how to deploy and check your own copy. A
               new instance is always a sandbox, with fictional data and no email leaving it.
@@ -381,6 +414,9 @@ docker compose run --rm -T app audit verify</code></pre>
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/configuration/">Next: Configuration reference <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

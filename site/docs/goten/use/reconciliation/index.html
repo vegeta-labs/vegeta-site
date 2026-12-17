@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -98,7 +98,20 @@
             <li><a href="/docs/goten/">Overview</a></li>
             <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
             <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
-            <li><a href="/docs/goten/use/reconciliation/" aria-current="page">Reconciliation</a></li>
+            <li>
+              <a href="/docs/goten/use/reconciliation/" aria-current="page">Reconciliation</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#how-receipts-get-booked">How receipts get booked</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#asking-who-sent-a-payment">Asking who sent a payment</a></li>
+                <li><a href="#chasing-investors">Chasing investors</a></li>
+                <li><a href="#what-you-should-see">What you should see</a></li>
+                <li><a href="#refunds-already-made-and-refund-only-investors">Refunds already made, and refund-only investors</a></li>
+                <li><a href="#the-hand-off">The hand-off</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
             <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
             <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
@@ -118,8 +131,21 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#how-receipts-get-booked">How receipts get booked</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#asking-who-sent-a-payment">Asking who sent a payment</a></li>
+            <li><a href="#chasing-investors">Chasing investors</a></li>
+            <li><a href="#what-you-should-see">What you should see</a></li>
+            <li><a href="#refunds-already-made-and-refund-only-investors">Refunds already made, and refund-only investors</a></li>
+            <li><a href="#the-hand-off">The hand-off</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -127,7 +153,20 @@
                 <li><a href="/docs/goten/">Overview</a></li>
                 <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
                 <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
-                <li><a href="/docs/goten/use/reconciliation/" aria-current="page">Reconciliation</a></li>
+                <li>
+                  <a href="/docs/goten/use/reconciliation/" aria-current="page">Reconciliation</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#how-receipts-get-booked">How receipts get booked</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#asking-who-sent-a-payment">Asking who sent a payment</a></li>
+                    <li><a href="#chasing-investors">Chasing investors</a></li>
+                    <li><a href="#what-you-should-see">What you should see</a></li>
+                    <li><a href="#refunds-already-made-and-refund-only-investors">Refunds already made, and refund-only investors</a></li>
+                    <li><a href="#the-hand-off">The hand-off</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
                 <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
                 <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
@@ -151,7 +190,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Reconciliation: match receipts and chase the rest</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Reconciliation compares your bank statement with your investor list, so you know who has paid, who is short and which receipts are not part of the
               deal.
@@ -366,6 +405,9 @@
               <a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawing an investor and changing who pays a fee</a>.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/use/closing-allocation/">Next: Closing allocation <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

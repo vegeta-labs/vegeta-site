@@ -44,7 +44,7 @@ The account fields then do not count as a change of bank details."
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -117,7 +117,13 @@ The account fields then do not count as a change of bank details."
             <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
             <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
             <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
-            <li><a href="/docs/trunks/build/payment-messages/" aria-current="page">Accounts in payment messages</a></li>
+            <li>
+              <a href="/docs/trunks/build/payment-messages/" aria-current="page">Accounts in payment messages</a>
+              <ul class="docs__sub">
+                <li><a href="#rules-that-only-raise-the-risk">Rules that only raise the risk</a></li>
+                <li><a href="#known-limits">Known limits</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
             <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
@@ -130,8 +136,14 @@ The account fields then do not count as a change of bank details."
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#rules-that-only-raise-the-risk">Rules that only raise the risk</a></li>
+            <li><a href="#known-limits">Known limits</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -152,7 +164,13 @@ The account fields then do not count as a change of bank details."
                 <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
                 <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
                 <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
-                <li><a href="/docs/trunks/build/payment-messages/" aria-current="page">Accounts in payment messages</a></li>
+                <li>
+                  <a href="/docs/trunks/build/payment-messages/" aria-current="page">Accounts in payment messages</a>
+                  <ul class="docs__sub">
+                    <li><a href="#rules-that-only-raise-the-risk">Rules that only raise the risk</a></li>
+                    <li><a href="#known-limits">Known limits</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
                 <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
@@ -169,7 +187,7 @@ The account fields then do not count as a change of bank details."
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Accounts in payment messages</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               An IBAN or UK account in an attachment normally adds the <code>bank_details</code> label: the reply is limited to <code>safe_ack</code>, and a
               verification task opens. A structurally valid MT103 or pacs.008 is the exception, when every condition below holds. The account fields then do not
@@ -233,6 +251,9 @@ The account fields then do not count as a change of bank details."
             </p>
             <p>The account position rule applies to mail parsed after the upgrade. Older Cases keep the masking they were processed with.</p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/configuration/">Next: Configuration reference <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

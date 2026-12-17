@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -109,7 +109,15 @@
             <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
             <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
             <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
-            <li><a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a></li>
+            <li>
+              <a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a>
+              <ul class="docs__sub">
+                <li><a href="#before-every-upgrade">Before every upgrade</a></li>
+                <li><a href="#upgrade">Upgrade</a></li>
+                <li><a href="#roll-back">Roll back</a></li>
+                <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
             <li><a href="/docs/bulma/build/verification/">Verification</a></li>
             <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
@@ -119,8 +127,16 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#before-every-upgrade">Before every upgrade</a></li>
+            <li><a href="#upgrade">Upgrade</a></li>
+            <li><a href="#roll-back">Roll back</a></li>
+            <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -139,7 +155,15 @@
                 <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
                 <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
                 <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
-                <li><a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a></li>
+                <li>
+                  <a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a>
+                  <ul class="docs__sub">
+                    <li><a href="#before-every-upgrade">Before every upgrade</a></li>
+                    <li><a href="#upgrade">Upgrade</a></li>
+                    <li><a href="#roll-back">Roll back</a></li>
+                    <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
                 <li><a href="/docs/bulma/build/verification/">Verification</a></li>
                 <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
@@ -153,7 +177,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Upgrades and backups</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Run these from the folder holding <code>.env</code> and <code>secrets</code>. Compose reads <code>.env</code> on every command, so no setting has
               to be exported first. Back up <code>.env</code> too.
@@ -241,6 +265,9 @@ docker compose start maintenance</code></pre>
               backup. Test this before you need it, on a separate machine.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/architecture/">Next: Architecture <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

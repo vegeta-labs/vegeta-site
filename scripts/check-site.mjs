@@ -528,23 +528,66 @@ for (const sheet of ['styles.css', 'docs.css']) {
     for (const i of items.filter((x) => x.route)) {
       const h = html[i.route]
       if (
-        !h.includes(`<p class="docs__version">${p.version}</p>`) ||
         !h.includes(
           `<p class="docs__kicker"><a href="${items.find((x) => x.route).route}"${i.route === items.find((x) => x.route).route ? ' aria-current="page"' : ''}>${p.name}</a></p>`,
         )
       )
-        fail(`${i.route}: does not say ${p.name} ${p.version}`)
+        fail(`${i.route}: the label above the title is not the link to the ${p.name} docs`)
       const whole = /<nav class="docs__side"[\s\S]*?<\/nav>/.exec(h)?.[0] ?? ''
-      // plan 36 §11 F3c: a release notes page lists each release under its item, in the order of the notes
-      const sub = /<ul class="docs__sub">[\s\S]*?<\/ul>/.exec(whole)?.[0] ?? ''
+      const menu = /<details class="docs__menu"[\s\S]*?<\/details>/.exec(h)?.[0] ?? ''
+      const isNotes = i.source === p.source.notes
+      // plan 49: the sections right of the article and in the phone menu, read here from the page's own h2s; on a release notes page its versions,
+      // read from the notes. Not with sectionsOf or releasesOf, which build the lists
+      const h2 = [
+        ...(/<div class="docs__body" id="text" tabindex="-1">[\s\S]*?<\/main>/.exec(h)?.[0] ?? '').matchAll(/<h2\s+id="([^"]+)"\s*>([\s\S]*?)<\/h2\s*>/g),
+      ]
+      const plain = (t) =>
+        t
+          .replace(/<a\s+class="docs__anchor"[\s\S]*?<\/a\s*>/g, '')
+          .replace(/<[^>]+>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+      const notesVersions = isNotes ? [...read(join('vendor/docs', p.id, p.source.notes)).matchAll(/^## (v\d+(?:\.\d+)*)/gm)].map((m) => m[1]) : []
+      const want = h2.map((m) => `${m[1]} ${isNotes ? (/^v\d+(?:\.\d+)*/.exec(plain(m[2]))?.[0] ?? '') : plain(m[2]).replace(/^\d+\. /, '')}`)
+      if (isNotes && (want.map((w) => w.split(' ')[1]).join() !== notesVersions.join() || notesVersions[0] !== p.version))
+        fail(`${i.route}: the headings are not the versions of the release notes`)
+      const listed = (t) => [...t.matchAll(/<a\s+href="#([^"]+)"\s*>([\s\S]*?)<\/a\s*>/g)].map((m) => `${m[1]} ${plain(m[2])}`).join('|')
+      const sub = /<ul class="docs__sub">[\s\S]*?<\/ul>/
       const side = whole.replace(sub, '')
-      if (sidebar.some((s) => !side.includes(s)) || (side.match(/<li>/g) ?? []).length !== items.length)
-        fail(`${i.route}: the sidebar is not the docs.json list`)
-      // counted from the notes and resolved against the page, not with releasesOf, which builds the list
-      const hrefs = [...sub.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
-      const count = i.source === p.source.notes ? (read(join('vendor/docs', p.id, p.source.notes)).match(/^## v\d/gm) ?? []).length : 0
-      if (hrefs.length !== count || hrefs.some((id) => !new RegExp(`<h2\\s+id="${esc(id)}"\\s*>`).test(h)))
-        fail(`${i.route}: the sidebar's releases are not the release notes`)
+      for (const [name, list, sections] of [
+        ['sidebar', whole, want],
+        ['phone menu', menu, isNotes ? [] : want],
+      ]) {
+        const rest = list.replace(sub, '')
+        if (
+          sidebar.some((s) => !rest.includes(s)) ||
+          (rest.match(/<li>/g) ?? []).length !== items.length ||
+          (rest.match(/<a\s/g) ?? []).length !== items.filter((x) => x.route).length
+        )
+          fail(`${i.route}: the ${name} is not the docs.json list`)
+        if (listed(sub.exec(list)?.[0] ?? '') !== (sections.length > 1 ? sections.join('|') : ''))
+          fail(`${i.route}: the ${name} does not list the page's sections`)
+      }
+      const toc = h.match(/<nav class="docs__toc"[\s\S]*?<\/nav>/g) ?? []
+      if (toc.length !== (want.length > 1 ? 1 : 0) || listed(toc.join()) !== (want.length > 1 ? want.join('|') : ''))
+        fail(`${i.route}: the column right of the article does not list the page's sections`)
+      // before the article, so the keyboard reaches it first
+      if (want.length > 1 && !/<\/nav>\s*<nav class="docs__toc" aria-label="On this page">(?:(?!<\/nav>)[\s\S])*<\/nav>\s*<div class="docs__main">/.test(h))
+        fail(`${i.route}: the column right of the article is not between the sidebar and the article`)
+      if (!/<details class="docs__menu" data-menu>/.test(h)) fail(`${i.route}: the folded menu would not close on a click (data-menu)`)
+      if (!h.includes('<a class="skip" href="#text">')) fail(`${i.route}: the skip link does not lead to the text, past both columns`)
+      // under the title the docs' version, and on a release notes page the list of versions that phones show instead
+      const line =
+        /<\/h1>\s*<p class="docs__version">([^<]*)<\/p>\s*(<nav class="docs__versions"[\s\S]*?<\/nav>)?\s*<div class="docs__body" id="text" tabindex="-1">/.exec(
+          h,
+        )
+      if (line?.[1] !== p.version || listed(line[2] ?? '') !== (isNotes ? want.join('|') : '')) fail(`${i.route}: the version under the title is not right`)
+      // at the end, the next page of the same group
+      const same = p.groups.find((g) => g.items.includes(i)).items.filter((x) => x.route)
+      const next = same[same.indexOf(i) + 1]
+      const link = /<p class="docs__next">\s*<a href="([^"]+)"\s*>\s*Next: ([\s\S]*?)\s*<span/.exec(h)
+      if (h.includes('docs__next') !== !!next || link?.[1] !== next?.route || (next && plain(link[2]) !== next.title))
+        fail(`${i.route}: the link to the next page is not right`)
       if (!new RegExp(`<a href="${esc(i.route)}" aria-current="page">`).test(side)) fail(`${i.route}: the sidebar does not mark this page`)
       for (const [, ref] of h.matchAll(/href="(https:\/\/github\.com\/vegeta-labs\/[a-z-]+\/blob\/[^"/]+)\//g))
         if (/<main\b[\s\S]*<\/main>/.exec(h)[0].includes(ref) && ref !== `${p.source.repo}/blob/${p.source.ref}`)

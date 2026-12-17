@@ -158,6 +158,15 @@ for (const [name, path] of DOCS) {
   )
 }
 
+// plan 49: the release notes pages with three columns (1278), two (1024) and one (phone)
+for (const m of ['bulma', 'goten', 'trunks']) {
+  const path = `/docs/${m}/release-notes/`
+  const mid = ['mid', async (p) => p.evaluate(() => scrollTo({ top: 5000, behavior: 'instant' }))]
+  await run(`docs-${m}-notes-1278`, path, { viewport: { width: 1278, height: 728 }, colorScheme: 'dark' }, [hero, mid])
+  await run(`docs-${m}-notes-1024`, path, { viewport: { width: 1024, height: 768 }, colorScheme: 'light' }, [hero, mid])
+  await run(`docs-${m}-notes-phone`, path, PHONE, [hero])
+}
+
 // module pages: once the global nav has scrolled away the page nav shows, and each of its links lands the section's
 // heading below it (plan 14 R10)
 for (const [path, vp] of [

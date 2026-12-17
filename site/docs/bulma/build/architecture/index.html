@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -110,7 +110,22 @@
             <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
             <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
             <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
-            <li><a href="/docs/bulma/build/architecture/" aria-current="page">Architecture</a></li>
+            <li>
+              <a href="/docs/bulma/build/architecture/" aria-current="page">Architecture</a>
+              <ul class="docs__sub">
+                <li><a href="#layout">Layout</a></li>
+                <li><a href="#one-image-several-commands">One image, several commands</a></li>
+                <li><a href="#request-flow">Request flow</a></li>
+                <li><a href="#gates">Gates</a></li>
+                <li><a href="#business-rules">Business rules</a></li>
+                <li><a href="#money">Money</a></li>
+                <li><a href="#database-and-migrations">Database and migrations</a></li>
+                <li><a href="#mail-outbox">Mail outbox</a></li>
+                <li><a href="#sandbox-and-real-adapters">Sandbox and real adapters</a></li>
+                <li><a href="#regime-packs">Regime packs</a></li>
+                <li><a href="#audit-log">Audit log</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/verification/">Verification</a></li>
             <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
           </ul>
@@ -119,8 +134,23 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#layout">Layout</a></li>
+            <li><a href="#one-image-several-commands">One image, several commands</a></li>
+            <li><a href="#request-flow">Request flow</a></li>
+            <li><a href="#gates">Gates</a></li>
+            <li><a href="#business-rules">Business rules</a></li>
+            <li><a href="#money">Money</a></li>
+            <li><a href="#database-and-migrations">Database and migrations</a></li>
+            <li><a href="#mail-outbox">Mail outbox</a></li>
+            <li><a href="#sandbox-and-real-adapters">Sandbox and real adapters</a></li>
+            <li><a href="#regime-packs">Regime packs</a></li>
+            <li><a href="#audit-log">Audit log</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -140,7 +170,22 @@
                 <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
                 <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
                 <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
-                <li><a href="/docs/bulma/build/architecture/" aria-current="page">Architecture</a></li>
+                <li>
+                  <a href="/docs/bulma/build/architecture/" aria-current="page">Architecture</a>
+                  <ul class="docs__sub">
+                    <li><a href="#layout">Layout</a></li>
+                    <li><a href="#one-image-several-commands">One image, several commands</a></li>
+                    <li><a href="#request-flow">Request flow</a></li>
+                    <li><a href="#gates">Gates</a></li>
+                    <li><a href="#business-rules">Business rules</a></li>
+                    <li><a href="#money">Money</a></li>
+                    <li><a href="#database-and-migrations">Database and migrations</a></li>
+                    <li><a href="#mail-outbox">Mail outbox</a></li>
+                    <li><a href="#sandbox-and-real-adapters">Sandbox and real adapters</a></li>
+                    <li><a href="#regime-packs">Regime packs</a></li>
+                    <li><a href="#audit-log">Audit log</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/verification/">Verification</a></li>
                 <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
               </ul>
@@ -153,7 +198,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Architecture</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Bulma is one Node.js and TypeScript application: a Fastify server with a PostgreSQL database, and a React interface built with Vite and served by
               the same process. This page describes how the code is laid out, how a request is handled and where the business rules live.
@@ -396,6 +441,9 @@ deploy/           Compose additions for the real mode</code></pre>
               chain. See <a href="/docs/bulma/build/security-model/#audit-log">the audit log</a> in the security model.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/verification/">Next: Verification <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

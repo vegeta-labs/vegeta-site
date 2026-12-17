@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -95,7 +95,14 @@
         <nav class="docs__side" aria-label="Bulma docs">
           <p class="docs__group">Use it</p>
           <ul>
-            <li><a href="/docs/bulma/" aria-current="page">Overview</a></li>
+            <li>
+              <a href="/docs/bulma/" aria-current="page">Overview</a>
+              <ul class="docs__sub">
+                <li><a href="#start-here">Start here</a></li>
+                <li><a href="#the-sandbox">The sandbox</a></li>
+                <li><a href="#what-bulma-does-not-do">What Bulma does not do</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
             <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
             <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
@@ -119,13 +126,27 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#start-here">Start here</a></li>
+            <li><a href="#the-sandbox">The sandbox</a></li>
+            <li><a href="#what-bulma-does-not-do">What Bulma does not do</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
               <ul>
-                <li><a href="/docs/bulma/" aria-current="page">Overview</a></li>
+                <li>
+                  <a href="/docs/bulma/" aria-current="page">Overview</a>
+                  <ul class="docs__sub">
+                    <li><a href="#start-here">Start here</a></li>
+                    <li><a href="#the-sandbox">The sandbox</a></li>
+                    <li><a href="#what-bulma-does-not-do">What Bulma does not do</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
                 <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
                 <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
@@ -153,7 +174,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/" aria-current="page">Bulma</a></p>
           <h1 class="docs__title">Use Bulma</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Bulma is the SPV Workspace module of Vegeta. A lead sets up an SPV deal, a reviewer at the operator checks it, and investors are invited by link
               or email. Investors confirm their eligibility, commit, pass an identity check, sign a deal sheet and get payment instructions. At closing, the
@@ -203,6 +224,9 @@
               </li>
             </ul>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/use/getting-started/">Next: Walk the sandbox <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

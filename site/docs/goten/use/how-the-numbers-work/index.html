@@ -32,7 +32,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -97,7 +97,17 @@
             <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
             <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
             <li><a href="/docs/goten/use/exports-and-records/">Exports and records</a></li>
-            <li><a href="/docs/goten/use/how-the-numbers-work/" aria-current="page">How the numbers work</a></li>
+            <li>
+              <a href="/docs/goten/use/how-the-numbers-work/" aria-current="page">How the numbers work</a>
+              <ul class="docs__sub">
+                <li><a href="#general-rules">General rules</a></li>
+                <li><a href="#how-receipts-are-matched">How receipts are matched</a></li>
+                <li><a href="#closing-allocation">Closing allocation</a></li>
+                <li><a href="#exit-distribution">Exit distribution</a></li>
+                <li><a href="#changing-who-pays-a-fee">Changing who pays a fee</a></li>
+                <li><a href="#when-a-check-fails">When a check fails</a></li>
+              </ul>
+            </li>
           </ul>
           <p class="docs__group">Run and build</p>
           <ul>
@@ -112,8 +122,18 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#general-rules">General rules</a></li>
+            <li><a href="#how-receipts-are-matched">How receipts are matched</a></li>
+            <li><a href="#closing-allocation">Closing allocation</a></li>
+            <li><a href="#exit-distribution">Exit distribution</a></li>
+            <li><a href="#changing-who-pays-a-fee">Changing who pays a fee</a></li>
+            <li><a href="#when-a-check-fails">When a check fails</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -126,7 +146,17 @@
                 <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
                 <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
                 <li><a href="/docs/goten/use/exports-and-records/">Exports and records</a></li>
-                <li><a href="/docs/goten/use/how-the-numbers-work/" aria-current="page">How the numbers work</a></li>
+                <li>
+                  <a href="/docs/goten/use/how-the-numbers-work/" aria-current="page">How the numbers work</a>
+                  <ul class="docs__sub">
+                    <li><a href="#general-rules">General rules</a></li>
+                    <li><a href="#how-receipts-are-matched">How receipts are matched</a></li>
+                    <li><a href="#closing-allocation">Closing allocation</a></li>
+                    <li><a href="#exit-distribution">Exit distribution</a></li>
+                    <li><a href="#changing-who-pays-a-fee">Changing who pays a fee</a></li>
+                    <li><a href="#when-a-check-fails">When a check fails</a></li>
+                  </ul>
+                </li>
               </ul>
               <p class="docs__group">Run and build</p>
               <ul>
@@ -145,7 +175,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">How the numbers work</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>These are the rules Goten uses, in plain language. The examples come from the built-in Northwind Robotics deal.</p>
             <h2 id="general-rules">General rules<a class="docs__anchor" href="#general-rules" aria-label="Link to this section">#</a></h2>
             <ul>

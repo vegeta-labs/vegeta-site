@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -112,15 +112,45 @@
             <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
             <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
             <li><a href="/docs/bulma/build/verification/">Verification</a></li>
-            <li><a href="/docs/bulma/build/security-model/" aria-current="page">Security model</a></li>
+            <li>
+              <a href="/docs/bulma/build/security-model/" aria-current="page">Security model</a>
+              <ul class="docs__sub">
+                <li><a href="#what-it-never-does">What it never does</a></li>
+                <li><a href="#sign-in-and-sessions">Sign-in and sessions</a></li>
+                <li><a href="#roles-and-access">Roles and access</a></li>
+                <li><a href="#gates">Gates</a></li>
+                <li><a href="#browser-protections">Browser protections</a></li>
+                <li><a href="#what-is-stored">What is stored</a></li>
+                <li><a href="#database-roles-and-containers">Database roles and containers</a></li>
+                <li><a href="#audit-log">Audit log</a></li>
+                <li><a href="#outbound-requests">Outbound requests</a></li>
+                <li><a href="#sandbox-by-default">Sandbox by default</a></li>
+                <li><a href="#what-the-operator-is-responsible-for">What the operator is responsible for</a></li>
+              </ul>
+            </li>
           </ul>
           <p class="docs__group">Releases</p>
           <ul>
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-it-never-does">What it never does</a></li>
+            <li><a href="#sign-in-and-sessions">Sign-in and sessions</a></li>
+            <li><a href="#roles-and-access">Roles and access</a></li>
+            <li><a href="#gates">Gates</a></li>
+            <li><a href="#browser-protections">Browser protections</a></li>
+            <li><a href="#what-is-stored">What is stored</a></li>
+            <li><a href="#database-roles-and-containers">Database roles and containers</a></li>
+            <li><a href="#audit-log">Audit log</a></li>
+            <li><a href="#outbound-requests">Outbound requests</a></li>
+            <li><a href="#sandbox-by-default">Sandbox by default</a></li>
+            <li><a href="#what-the-operator-is-responsible-for">What the operator is responsible for</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -142,7 +172,22 @@
                 <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
                 <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
                 <li><a href="/docs/bulma/build/verification/">Verification</a></li>
-                <li><a href="/docs/bulma/build/security-model/" aria-current="page">Security model</a></li>
+                <li>
+                  <a href="/docs/bulma/build/security-model/" aria-current="page">Security model</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-it-never-does">What it never does</a></li>
+                    <li><a href="#sign-in-and-sessions">Sign-in and sessions</a></li>
+                    <li><a href="#roles-and-access">Roles and access</a></li>
+                    <li><a href="#gates">Gates</a></li>
+                    <li><a href="#browser-protections">Browser protections</a></li>
+                    <li><a href="#what-is-stored">What is stored</a></li>
+                    <li><a href="#database-roles-and-containers">Database roles and containers</a></li>
+                    <li><a href="#audit-log">Audit log</a></li>
+                    <li><a href="#outbound-requests">Outbound requests</a></li>
+                    <li><a href="#sandbox-by-default">Sandbox by default</a></li>
+                    <li><a href="#what-the-operator-is-responsible-for">What the operator is responsible for</a></li>
+                  </ul>
+                </li>
               </ul>
               <p class="docs__group">Releases</p>
               <ul>
@@ -153,7 +198,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Security model</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               This page describes what Bulma does to limit harm, and where its limits are. It does not replace your own security assessment, and nothing in it
               means an instance meets the operator&#39;s legal duties or is safe by itself.

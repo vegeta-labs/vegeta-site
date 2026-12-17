@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -96,7 +96,16 @@
           <p class="docs__group">Use it</p>
           <ul>
             <li><a href="/docs/bulma/">Overview</a></li>
-            <li><a href="/docs/bulma/use/getting-started/" aria-current="page">Walk the sandbox</a></li>
+            <li>
+              <a href="/docs/bulma/use/getting-started/" aria-current="page">Walk the sandbox</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#when-you-are-finished">When you are finished</a></li>
+                <li><a href="#a-ready-made-demo-deal">A ready-made demo deal</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
             <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
           </ul>
@@ -119,14 +128,32 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#when-you-are-finished">When you are finished</a></li>
+            <li><a href="#a-ready-made-demo-deal">A ready-made demo deal</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/bulma/">Overview</a></li>
-                <li><a href="/docs/bulma/use/getting-started/" aria-current="page">Walk the sandbox</a></li>
+                <li>
+                  <a href="/docs/bulma/use/getting-started/" aria-current="page">Walk the sandbox</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#when-you-are-finished">When you are finished</a></li>
+                    <li><a href="#a-ready-made-demo-deal">A ready-made demo deal</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
                 <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
               </ul>
@@ -153,7 +180,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Walk the sandbox</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Take one fictional deal from a new instance to payment instructions, playing the operator, the lead and an investor in turn. Everything stays in
               the sandbox: no email leaves, no money moves and the payment details are a fixed fictional account.
@@ -481,6 +508,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/use/lead-guide/">Next: Lead guide <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

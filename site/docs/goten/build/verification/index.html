@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -111,15 +111,39 @@
             <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
             <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
             <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
-            <li><a href="/docs/goten/build/verification/" aria-current="page">Verification</a></li>
+            <li>
+              <a href="/docs/goten/build/verification/" aria-current="page">Verification</a>
+              <ul class="docs__sub">
+                <li><a href="#quick-checks">Quick checks</a></li>
+                <li><a href="#unit-tests">Unit tests</a></li>
+                <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+                <li><a href="#the-independent-oracle">The independent oracle</a></li>
+                <li><a href="#end-to-end-tests">End-to-end tests</a></li>
+                <li><a href="#mutation-tests">Mutation tests</a></li>
+                <li><a href="#benchmarks">Benchmarks</a></li>
+                <li><a href="#checking-a-change">Checking a change</a></li>
+              </ul>
+            </li>
           </ul>
           <p class="docs__group">Releases</p>
           <ul>
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#quick-checks">Quick checks</a></li>
+            <li><a href="#unit-tests">Unit tests</a></li>
+            <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+            <li><a href="#the-independent-oracle">The independent oracle</a></li>
+            <li><a href="#end-to-end-tests">End-to-end tests</a></li>
+            <li><a href="#mutation-tests">Mutation tests</a></li>
+            <li><a href="#benchmarks">Benchmarks</a></li>
+            <li><a href="#checking-a-change">Checking a change</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -140,7 +164,19 @@
                 <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
                 <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
                 <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
-                <li><a href="/docs/goten/build/verification/" aria-current="page">Verification</a></li>
+                <li>
+                  <a href="/docs/goten/build/verification/" aria-current="page">Verification</a>
+                  <ul class="docs__sub">
+                    <li><a href="#quick-checks">Quick checks</a></li>
+                    <li><a href="#unit-tests">Unit tests</a></li>
+                    <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+                    <li><a href="#the-independent-oracle">The independent oracle</a></li>
+                    <li><a href="#end-to-end-tests">End-to-end tests</a></li>
+                    <li><a href="#mutation-tests">Mutation tests</a></li>
+                    <li><a href="#benchmarks">Benchmarks</a></li>
+                    <li><a href="#checking-a-change">Checking a change</a></li>
+                  </ul>
+                </li>
               </ul>
               <p class="docs__group">Releases</p>
               <ul>
@@ -151,7 +187,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Verification</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Goten&#39;s calculations are checked in several independent ways. All the commands below run from the repository root after
               <code>npm install</code>. CI on the public repository runs everything except the benchmarks on every pull request and on every push to

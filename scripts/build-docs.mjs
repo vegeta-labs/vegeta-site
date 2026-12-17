@@ -50,7 +50,7 @@ function page({ header, footer }, title, summary, path, body, markdown) {
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#${body.includes('id="text"') ? 'text' : 'main'}">Skip to content</a>
 
     ${header}
 
@@ -200,11 +200,37 @@ export function releasesOf(notes) {
   return out
 }
 
-// plan 36 §11 F3c: on a release notes page, the current item lists each release, linked to its heading
-function sidebar(product, current, releases = []) {
-  const sub = releases.length
-    ? `<ul class="docs__sub">\n${releases.map((r) => `              <li><a href="#${r.id}">${esc(r.version)} <span>${esc(r.date)}</span></a></li>`).join('\n')}\n            </ul>`
+// plan 49: on a release notes page, phones show every release under the title, in place of the version
+const versionList = (releases) =>
+  releases.length
+    ? `
+          <nav class="docs__versions" aria-label="Versions">
+            <ul>
+${releases.map((r) => `              <li><a href="#${r.id}">${esc(r.version)}</a></li>`).join('\n')}
+            </ul>
+          </nav>`
     : ''
+
+// plan 49: the sections of a page, [id, label] with the label already escaped; a release notes page lists its versions
+const sectionsOf = (html) =>
+  [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<a class="docs__anchor"/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').replace(/^\d+\. /, '')])
+
+// the column right of the article, on every page with sections; before the article, so the keyboard reaches it first
+const onThisPage = (sections) =>
+  sections.length > 1
+    ? `<nav class="docs__toc" aria-label="On this page">
+          <ul>
+${sections.map(([id, label]) => `            <li><a href="#${id}">${label}</a></li>`).join('\n')}
+          </ul>
+        </nav>`
+    : ''
+
+// the module's pages; where there is no right column the current one opens to its sections, when it has more than one
+function sidebar(product, current, sections) {
+  const sub =
+    sections.length > 1
+      ? `<ul class="docs__sub">\n${sections.map(([id, label]) => `              <li><a href="#${id}">${label}</a></li>`).join('\n')}\n            </ul>`
+      : ''
   return product.groups
     .map(
       (g) => `<p class="docs__group">${esc(g.label)}</p>
@@ -253,7 +279,11 @@ export function renderDocs() {
       const { title, summary, html } = render(source, item.source, routes, product, dir, outside, pageAnchors, mdLinks)
       markdown.push([markdownPath(item.route), markdownOf(source, mdLinks, product, item.source)])
       idsByRoute.set(item.route, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])))
-      const links = sidebar(product, item.route, item.source === product.source.notes ? releasesOf(source) : [])
+      const releases = item.source === product.source.notes ? releasesOf(source) : []
+      const sections = releases.length ? releases.map((r) => [r.id, esc(r.version)]) : sectionsOf(html)
+      // the next page of the same group: a group is written for one reader
+      const group = product.groups.find((g) => g.items.includes(item)).items.filter((i) => i.route)
+      const next = group[group.indexOf(item) + 1]
       const label = esc(`${product.name} docs`)
       write(
         item.route,
@@ -264,21 +294,22 @@ export function renderDocs() {
           item.route,
           `      <div class="docs">
         <nav class="docs__side" aria-label="${label}">
-          ${links}
+          ${sidebar(product, item.route, sections)}
         </nav>
+        ${onThisPage(sections)}
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>${label}</summary>
             <nav aria-label="${label}">
-          ${links}
+          ${sidebar(product, item.route, releases.length ? [] : sections)}
             </nav>
           </details>
           <p class="docs__kicker"><a href="${items[0].route}"${item === items[0] ? ' aria-current="page"' : ''}>${esc(product.name)}</a></p>
           <h1 class="docs__title">${esc(title)}</h1>
-          <p class="docs__version">${esc(product.version)}</p>
-          <div class="docs__body">
+          <p class="docs__version">${esc(product.version)}</p>${versionList(releases)}
+          <div class="docs__body" id="text" tabindex="-1">
 ${html}
-          </div>
+          </div>${next ? `\n          <p class="docs__next"><a href="${next.route}">Next: ${esc(next.title)} <span class="arrow" aria-hidden="true">→</span></a></p>` : ''}
         </div>
       </div>`,
           markdownPath(item.route),

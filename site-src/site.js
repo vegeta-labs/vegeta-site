@@ -348,16 +348,16 @@ function faqOpen() {
 /** The live site's native scroll-linked deck. Playback is handled separately below. */
 function scrollEffects() {
   const deck = doc.querySelector('[data-deck]')
-  const cards = deck ? [...deck.querySelectorAll('[data-card]')] : []
-  const cardsBox = deck && deck.querySelector('.deck__cards')
-  const links = deck ? [...deck.querySelectorAll('[data-deck-link]')] : []
+  if (!deck) return
+  const cards = [...deck.querySelectorAll('[data-card]')]
+  const cardsBox = deck.querySelector('.deck__cards')
+  const links = [...deck.querySelectorAll('[data-deck-link]')]
   let active = -1
   let queued = false
   const pinned = () => wide.matches && motion.matches
 
   function frame() {
     queued = false
-    if (!deck) return
     if (!pinned()) {
       for (const c of cards) for (const k of ['--ty', '--s', '--dim']) c.style.removeProperty(k)
       return
@@ -378,11 +378,7 @@ function scrollEffects() {
     const now = clamp(Math.round(p), 0, cards.length - 1)
     links.forEach((a, i) => a.querySelector('.deck__bar > span').style.setProperty('--fill', clamp(p - i + 1, 0, 1).toFixed(3)))
     // aria-current only changes when the step does, so screen readers are not told on every frame
-    if (now !== active)
-      links.forEach((a, i) => {
-        if (i === now) a.setAttribute('aria-current', 'step')
-        else a.removeAttribute('aria-current')
-      })
+    if (now !== active) links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')))
     active = now
   }
 
@@ -759,24 +755,33 @@ function reel() {
   new ResizeObserver(size).observe(frame)
 }
 
-/** Plan 36 §11 F3b, F3c: the docs sidebar scrolls on its own, so bring the current page into it on arrival; on a release
- *  notes page, mark the release being read as the page scrolls and keep it in the sidebar's view. The sidebar is sticky
- *  and on screen, so "nearest" moves only the sidebar. */
+/** Plan 49: the docs sidebar scrolls once, on arrival, if the current page is out of its view. Right of the article, the section
+ *  being read is marked and kept in view. Not with scrollIntoView: that also stops the page's own smooth scroll. */
 function docsSide() {
-  const side = doc.querySelector('.docs__side')
-  if (!side) return
-  const go = (a) => a?.scrollIntoView({ block: 'nearest' })
-  const links = [...side.querySelectorAll('.docs__sub a')]
-  go(side.querySelector('[aria-current]'))
-  if (!links.length) return
+  const page = doc.querySelector('.docs__side [aria-current]')
+  if (!page) return
+  const top = (el) => el.getBoundingClientRect().top
+  // brings a link into the view of its own column
+  const go = (a) => {
+    const box = a.closest('nav')
+    const up = top(a) - top(box) - 30
+    box.scrollTop += clamp(up + 130 - box.offsetHeight, 0, up) // 130: the link, three lines at most, and 30 at each end
+  }
+  go(page)
+  const links = [...doc.querySelectorAll('.docs__toc a')]
+  const at = (l) => top(doc.getElementById(l.hash.slice(1)))
   let cur
   const mark = () => {
-    const a = links.findLast((l) => doc.querySelector(l.hash).getBoundingClientRect().top < 160) ?? links[0]
+    // at the page's end the last sections cannot reach the top: there the one just asked for counts, or else the last
+    const end = innerHeight + scrollY > doc.body.offsetHeight - 2
+    const a = (end && links.find((l) => l.hash === location.hash && at(l) > 90)) || links.findLast((l) => end || at(l) < 160) || links[0]
     if (a == cur) return
     cur?.removeAttribute('aria-current')
     a.setAttribute('aria-current', 'location')
     go((cur = a))
   }
-  addEventListener('scroll', mark) // scroll events cannot be cancelled, so passive changes nothing
+  addEventListener('scroll', mark)
+  addEventListener('resize', mark)
+  addEventListener('hashchange', mark)
   mark()
 }

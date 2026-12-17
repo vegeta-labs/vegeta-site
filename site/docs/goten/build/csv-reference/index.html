@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -109,7 +109,16 @@
           <ul>
             <li><a href="/docs/goten/build/">Overview</a></li>
             <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
-            <li><a href="/docs/goten/build/csv-reference/" aria-current="page">CSV reference</a></li>
+            <li>
+              <a href="/docs/goten/build/csv-reference/" aria-current="page">CSV reference</a>
+              <ul class="docs__sub">
+                <li><a href="#file-rules">File rules</a></li>
+                <li><a href="#column-matching">Column matching</a></li>
+                <li><a href="#value-formats">Value formats</a></li>
+                <li><a href="#currency-rules">Currency rules</a></li>
+                <li><a href="#exports">Exports</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
             <li><a href="/docs/goten/build/verification/">Verification</a></li>
           </ul>
@@ -118,8 +127,17 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#file-rules">File rules</a></li>
+            <li><a href="#column-matching">Column matching</a></li>
+            <li><a href="#value-formats">Value formats</a></li>
+            <li><a href="#currency-rules">Currency rules</a></li>
+            <li><a href="#exports">Exports</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -138,7 +156,16 @@
               <ul>
                 <li><a href="/docs/goten/build/">Overview</a></li>
                 <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
-                <li><a href="/docs/goten/build/csv-reference/" aria-current="page">CSV reference</a></li>
+                <li>
+                  <a href="/docs/goten/build/csv-reference/" aria-current="page">CSV reference</a>
+                  <ul class="docs__sub">
+                    <li><a href="#file-rules">File rules</a></li>
+                    <li><a href="#column-matching">Column matching</a></li>
+                    <li><a href="#value-formats">Value formats</a></li>
+                    <li><a href="#currency-rules">Currency rules</a></li>
+                    <li><a href="#exports">Exports</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
                 <li><a href="/docs/goten/build/verification/">Verification</a></li>
               </ul>
@@ -151,7 +178,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">CSV reference</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Everything here comes from <code>src/lib/csv.ts</code>, <code>src/lib/money.ts</code>, <code>src/lib/validate.ts</code>,
               <code>src/lib/reconcile.ts</code> and <code>src/lib/exports.ts</code>. Sample files for each import are in <code>fixtures/</code>. For operations
@@ -641,6 +668,9 @@
               apostrophe, so exported text comes back unchanged. Only the four formats at the top of this page can be imported.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/build/architecture/">Next: Architecture <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

@@ -29,7 +29,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -108,15 +108,33 @@
             <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
             <li><a href="/docs/trunks/build/lia-template/">LIA template</a></li>
             <li><a href="/docs/trunks/build/retention/">Retention</a></li>
-            <li><a href="/docs/trunks/build/backup-and-upgrade/" aria-current="page">Backup and upgrade</a></li>
+            <li>
+              <a href="/docs/trunks/build/backup-and-upgrade/" aria-current="page">Backup and upgrade</a>
+              <ul class="docs__sub">
+                <li><a href="#what-to-back-up">What to back up</a></li>
+                <li><a href="#making-a-backup">Making a backup</a></li>
+                <li><a href="#restoring-into-a-fresh-compose-project">Restoring into a fresh Compose project</a></li>
+                <li><a href="#upgrades">Upgrades</a></li>
+                <li><a href="#key-rotation">Key rotation</a></li>
+              </ul>
+            </li>
           </ul>
           <p class="docs__group">Releases</p>
           <ul>
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-to-back-up">What to back up</a></li>
+            <li><a href="#making-a-backup">Making a backup</a></li>
+            <li><a href="#restoring-into-a-fresh-compose-project">Restoring into a fresh Compose project</a></li>
+            <li><a href="#upgrades">Upgrades</a></li>
+            <li><a href="#key-rotation">Key rotation</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -143,7 +161,16 @@
                 <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
                 <li><a href="/docs/trunks/build/lia-template/">LIA template</a></li>
                 <li><a href="/docs/trunks/build/retention/">Retention</a></li>
-                <li><a href="/docs/trunks/build/backup-and-upgrade/" aria-current="page">Backup and upgrade</a></li>
+                <li>
+                  <a href="/docs/trunks/build/backup-and-upgrade/" aria-current="page">Backup and upgrade</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-to-back-up">What to back up</a></li>
+                    <li><a href="#making-a-backup">Making a backup</a></li>
+                    <li><a href="#restoring-into-a-fresh-compose-project">Restoring into a fresh Compose project</a></li>
+                    <li><a href="#upgrades">Upgrades</a></li>
+                    <li><a href="#key-rotation">Key rotation</a></li>
+                  </ul>
+                </li>
               </ul>
               <p class="docs__group">Releases</p>
               <ul>
@@ -154,7 +181,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Backup and upgrade</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <h2 id="what-to-back-up">What to back up<a class="docs__anchor" href="#what-to-back-up" aria-label="Link to this section">#</a></h2>
             <div class="docs__table" tabindex="0">
               <table>

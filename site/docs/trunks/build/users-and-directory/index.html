@@ -44,7 +44,7 @@ Compose test exactly as written here (test plan TC-OPS-08)."
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -114,7 +114,15 @@ Compose test exactly as written here (test plan TC-OPS-08)."
             <li><a href="/docs/trunks/build/">Overview</a></li>
             <li><a href="/docs/trunks/build/quickstart/">Quick start</a></li>
             <li><a href="/docs/trunks/build/deploy-with-ai/">Deploy with an AI coding assistant</a></li>
-            <li><a href="/docs/trunks/build/users-and-directory/" aria-current="page">Users and directory</a></li>
+            <li>
+              <a href="/docs/trunks/build/users-and-directory/" aria-current="page">Users and directory</a>
+              <ul class="docs__sub">
+                <li><a href="#1-sign-in-from-the-terminal">Sign in from the terminal</a></li>
+                <li><a href="#2-users">Users</a></li>
+                <li><a href="#3-directory">Directory</a></li>
+                <li><a href="#4-sign-out">Sign out</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
             <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
             <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
@@ -130,8 +138,16 @@ Compose test exactly as written here (test plan TC-OPS-08)."
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#1-sign-in-from-the-terminal">Sign in from the terminal</a></li>
+            <li><a href="#2-users">Users</a></li>
+            <li><a href="#3-directory">Directory</a></li>
+            <li><a href="#4-sign-out">Sign out</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -149,7 +165,15 @@ Compose test exactly as written here (test plan TC-OPS-08)."
                 <li><a href="/docs/trunks/build/">Overview</a></li>
                 <li><a href="/docs/trunks/build/quickstart/">Quick start</a></li>
                 <li><a href="/docs/trunks/build/deploy-with-ai/">Deploy with an AI coding assistant</a></li>
-                <li><a href="/docs/trunks/build/users-and-directory/" aria-current="page">Users and directory</a></li>
+                <li>
+                  <a href="/docs/trunks/build/users-and-directory/" aria-current="page">Users and directory</a>
+                  <ul class="docs__sub">
+                    <li><a href="#1-sign-in-from-the-terminal">Sign in from the terminal</a></li>
+                    <li><a href="#2-users">Users</a></li>
+                    <li><a href="#3-directory">Directory</a></li>
+                    <li><a href="#4-sign-out">Sign out</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
                 <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
                 <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
@@ -169,7 +193,7 @@ Compose test exactly as written here (test plan TC-OPS-08)."
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Users and directory</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               <strong>This version has no screen for users or for the directory.</strong> An admin manages both through the app&#39;s HTTP API with
               <code>curl</code>, from a terminal on any machine that can reach the app. The commands on this page are run by the Compose test exactly as written
@@ -490,6 +514,9 @@ imp --url-query &quot;deal=$DEAL&quot; --url-query clear=yes --data-binary @empt
 rm trunks-cookies.txt</code></pre>
             <p>Every step is recorded in the audit chain with the admin who made it (<code>user.created</code>, <code>directory.imported</code>, …).</p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/mailboxes/">Next: Mailboxes <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -97,7 +97,16 @@
           <ul>
             <li><a href="/docs/goten/">Overview</a></li>
             <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
-            <li><a href="/docs/goten/use/import-csv/" aria-current="page">Prepare and import CSV files</a></li>
+            <li>
+              <a href="/docs/goten/use/import-csv/" aria-current="page">Prepare and import CSV files</a>
+              <ul class="docs__sub">
+                <li><a href="#before-you-import">Before you import</a></li>
+                <li><a href="#prepare-the-files">Prepare the files</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#what-you-should-see">What you should see</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
             <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
             <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
@@ -118,15 +127,33 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#before-you-import">Before you import</a></li>
+            <li><a href="#prepare-the-files">Prepare the files</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#what-you-should-see">What you should see</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/goten/">Overview</a></li>
                 <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
-                <li><a href="/docs/goten/use/import-csv/" aria-current="page">Prepare and import CSV files</a></li>
+                <li>
+                  <a href="/docs/goten/use/import-csv/" aria-current="page">Prepare and import CSV files</a>
+                  <ul class="docs__sub">
+                    <li><a href="#before-you-import">Before you import</a></li>
+                    <li><a href="#prepare-the-files">Prepare the files</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#what-you-should-see">What you should see</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
                 <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
                 <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
@@ -151,7 +178,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Prepare and import your CSV files</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>Goten takes four kinds of CSV file. Most deals need only the first two: the rest of the data carries over from step to step.</p>
             <div class="docs__table" tabindex="0">
               <table>
@@ -576,6 +603,9 @@
             </div>
             <p>If the deal is too big, Goten says so: up to 500 investors, 2,000 bank lines and 500 holdings per deal.</p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/use/reconciliation/">Next: Reconciliation <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

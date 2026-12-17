@@ -29,7 +29,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -101,7 +101,15 @@
             <li><a href="/docs/trunks/build/deploy-with-ai/">Deploy with an AI coding assistant</a></li>
             <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
             <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
-            <li><a href="/docs/trunks/build/models-and-data-protection/" aria-current="page">Models and data protection</a></li>
+            <li>
+              <a href="/docs/trunks/build/models-and-data-protection/" aria-current="page">Models and data protection</a>
+              <ul class="docs__sub">
+                <li><a href="#providers">Providers</a></li>
+                <li><a href="#start-up-checks-the-model-policy">Start-up checks (the model policy)</a></li>
+                <li><a href="#what-is-sent-to-a-model">What is sent to a model</a></li>
+                <li><a href="#what-the-model-never-does">What the model never does</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
             <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
@@ -115,8 +123,16 @@
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#providers">Providers</a></li>
+            <li><a href="#start-up-checks-the-model-policy">Start-up checks (the model policy)</a></li>
+            <li><a href="#what-is-sent-to-a-model">What is sent to a model</a></li>
+            <li><a href="#what-the-model-never-does">What the model never does</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -136,7 +152,15 @@
                 <li><a href="/docs/trunks/build/deploy-with-ai/">Deploy with an AI coding assistant</a></li>
                 <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
                 <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
-                <li><a href="/docs/trunks/build/models-and-data-protection/" aria-current="page">Models and data protection</a></li>
+                <li>
+                  <a href="/docs/trunks/build/models-and-data-protection/" aria-current="page">Models and data protection</a>
+                  <ul class="docs__sub">
+                    <li><a href="#providers">Providers</a></li>
+                    <li><a href="#start-up-checks-the-model-policy">Start-up checks (the model policy)</a></li>
+                    <li><a href="#what-is-sent-to-a-model">What is sent to a model</a></li>
+                    <li><a href="#what-the-model-never-does">What the model never does</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
                 <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
@@ -154,7 +178,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Models and data protection</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>A language model does two jobs only:</p>
             <ul>
               <li>it <strong>classifies</strong> an email into the categories of <code>cases.yaml</code></li>
@@ -468,6 +492,9 @@
               </li>
             </ul>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/payment-messages/">Next: Accounts in payment messages <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

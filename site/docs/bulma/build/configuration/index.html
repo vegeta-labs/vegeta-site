@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -104,7 +104,18 @@
           <ul>
             <li><a href="/docs/bulma/build/">Overview</a></li>
             <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
-            <li><a href="/docs/bulma/build/configuration/" aria-current="page">Configuration reference</a></li>
+            <li>
+              <a href="/docs/bulma/build/configuration/" aria-current="page">Configuration reference</a>
+              <ul class="docs__sub">
+                <li><a href="#settings-for-compose">Settings for Compose</a></li>
+                <li><a href="#database">Database</a></li>
+                <li><a href="#keys">Keys</a></li>
+                <li><a href="#the-app">The app</a></li>
+                <li><a href="#outside-services-real-mode">Outside services (real mode)</a></li>
+                <li><a href="#regime-packs">Regime packs</a></li>
+                <li><a href="#commands">Commands</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
             <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
             <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
@@ -119,8 +130,19 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#settings-for-compose">Settings for Compose</a></li>
+            <li><a href="#database">Database</a></li>
+            <li><a href="#keys">Keys</a></li>
+            <li><a href="#the-app">The app</a></li>
+            <li><a href="#outside-services-real-mode">Outside services (real mode)</a></li>
+            <li><a href="#regime-packs">Regime packs</a></li>
+            <li><a href="#commands">Commands</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -134,7 +156,18 @@
               <ul>
                 <li><a href="/docs/bulma/build/">Overview</a></li>
                 <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
-                <li><a href="/docs/bulma/build/configuration/" aria-current="page">Configuration reference</a></li>
+                <li>
+                  <a href="/docs/bulma/build/configuration/" aria-current="page">Configuration reference</a>
+                  <ul class="docs__sub">
+                    <li><a href="#settings-for-compose">Settings for Compose</a></li>
+                    <li><a href="#database">Database</a></li>
+                    <li><a href="#keys">Keys</a></li>
+                    <li><a href="#the-app">The app</a></li>
+                    <li><a href="#outside-services-real-mode">Outside services (real mode)</a></li>
+                    <li><a href="#regime-packs">Regime packs</a></li>
+                    <li><a href="#commands">Commands</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
                 <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
                 <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
@@ -153,7 +186,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Configuration reference</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Bulma is configured by environment variables, secret files and a few JSON files. Most settings are made in the app by an admin; this page covers
               what the server reads when it starts.
@@ -546,6 +579,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/operator-guide/">Next: Operator guide <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

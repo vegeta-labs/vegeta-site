@@ -47,7 +47,7 @@ everything that concerns access, keys, data and the network, and is responsible 
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -116,7 +116,14 @@ everything that concerns access, keys, data and the network, and is responsible 
           <ul>
             <li><a href="/docs/trunks/build/">Overview</a></li>
             <li><a href="/docs/trunks/build/quickstart/">Quick start</a></li>
-            <li><a href="/docs/trunks/build/deploy-with-ai/" aria-current="page">Deploy with an AI coding assistant</a></li>
+            <li>
+              <a href="/docs/trunks/build/deploy-with-ai/" aria-current="page">Deploy with an AI coding assistant</a>
+              <ul class="docs__sub">
+                <li><a href="#two-rules">Two rules</a></li>
+                <li><a href="#the-demo">The demo</a></li>
+                <li><a href="#a-real-deployment">A real deployment</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
             <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
             <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
@@ -133,8 +140,15 @@ everything that concerns access, keys, data and the network, and is responsible 
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#two-rules">Two rules</a></li>
+            <li><a href="#the-demo">The demo</a></li>
+            <li><a href="#a-real-deployment">A real deployment</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -151,7 +165,14 @@ everything that concerns access, keys, data and the network, and is responsible 
               <ul>
                 <li><a href="/docs/trunks/build/">Overview</a></li>
                 <li><a href="/docs/trunks/build/quickstart/">Quick start</a></li>
-                <li><a href="/docs/trunks/build/deploy-with-ai/" aria-current="page">Deploy with an AI coding assistant</a></li>
+                <li>
+                  <a href="/docs/trunks/build/deploy-with-ai/" aria-current="page">Deploy with an AI coding assistant</a>
+                  <ul class="docs__sub">
+                    <li><a href="#two-rules">Two rules</a></li>
+                    <li><a href="#the-demo">The demo</a></li>
+                    <li><a href="#a-real-deployment">A real deployment</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/users-and-directory/">Users and directory</a></li>
                 <li><a href="/docs/trunks/build/mailboxes/">Mailboxes</a></li>
                 <li><a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a></li>
@@ -172,7 +193,7 @@ everything that concerns access, keys, data and the network, and is responsible 
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Deploy with an AI coding assistant</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               An AI coding assistant (one that can run commands on your machine) can deploy the Trunks demo from these documents: a fresh assistant did so in a
               test, with the prompt below. For a real deployment it can run the commands while a person does the steps in the table below; that has not been
@@ -293,6 +314,9 @@ When the demo is running, tell me the address and the demo account to sign in wi
               For changing the code, the repository&#39;s <code>AGENTS.md</code> tells the assistant how to build and test, and which rules it must not change.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/users-and-directory/">Next: Users and directory <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

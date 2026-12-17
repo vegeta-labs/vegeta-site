@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -96,7 +96,15 @@
           <p class="docs__group">Use it</p>
           <ul>
             <li><a href="/docs/trunks/">Overview</a></li>
-            <li><a href="/docs/trunks/use/getting-started/" aria-current="page">Walk the demo</a></li>
+            <li>
+              <a href="/docs/trunks/use/getting-started/" aria-current="page">Walk the demo</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#when-you-are-finished">When you are finished</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
             <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
             <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
@@ -124,14 +132,30 @@
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#when-you-are-finished">When you are finished</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/trunks/">Overview</a></li>
-                <li><a href="/docs/trunks/use/getting-started/" aria-current="page">Walk the demo</a></li>
+                <li>
+                  <a href="/docs/trunks/use/getting-started/" aria-current="page">Walk the demo</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#when-you-are-finished">When you are finished</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
                 <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
                 <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
@@ -163,7 +187,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Walk the demo</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Sign in to the Trunks demo, read the inbox, deal with one case from start to finish and see how a bank details request is checked. The demo holds
               31 emails, most of them about the Northwind Robotics deal.
@@ -409,6 +433,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/use/reading-a-case/">Next: Read a case <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

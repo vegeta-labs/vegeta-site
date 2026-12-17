@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -98,7 +98,16 @@
             <li><a href="/docs/trunks/">Overview</a></li>
             <li><a href="/docs/trunks/use/getting-started/">Walk the demo</a></li>
             <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
-            <li><a href="/docs/trunks/use/checking-a-reply/" aria-current="page">Check and send a reply</a></li>
+            <li>
+              <a href="/docs/trunks/use/checking-a-reply/" aria-current="page">Check and send a reply</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#check-the-recipient">Check the recipient</a></li>
+                <li><a href="#when-a-reply-goes-out-of-date">When a reply goes out of date</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
             <li><a href="/docs/trunks/use/roles/">Roles</a></li>
             <li><a href="/docs/trunks/use/limits-and-help/">Limits and help</a></li>
@@ -124,8 +133,17 @@
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#check-the-recipient">Check the recipient</a></li>
+            <li><a href="#when-a-reply-goes-out-of-date">When a reply goes out of date</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -133,7 +151,16 @@
                 <li><a href="/docs/trunks/">Overview</a></li>
                 <li><a href="/docs/trunks/use/getting-started/">Walk the demo</a></li>
                 <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
-                <li><a href="/docs/trunks/use/checking-a-reply/" aria-current="page">Check and send a reply</a></li>
+                <li>
+                  <a href="/docs/trunks/use/checking-a-reply/" aria-current="page">Check and send a reply</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#check-the-recipient">Check the recipient</a></li>
+                    <li><a href="#when-a-reply-goes-out-of-date">When a reply goes out of date</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
                 <li><a href="/docs/trunks/use/roles/">Roles</a></li>
                 <li><a href="/docs/trunks/use/limits-and-help/">Limits and help</a></li>
@@ -163,7 +190,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Check and send a reply</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Trunks prepares a reply from a fixed template. You check it, approve it, copy it and send it from your own mail client. Trunks never sends email.
             </p>
@@ -442,6 +469,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/use/risk-and-verification/">Next: Risk and verification <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

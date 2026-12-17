@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -100,7 +100,18 @@
             <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
             <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
             <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
-            <li><a href="/docs/trunks/use/roles/" aria-current="page">Roles</a></li>
+            <li>
+              <a href="/docs/trunks/use/roles/" aria-current="page">Roles</a>
+              <ul class="docs__sub">
+                <li><a href="#what-each-role-can-do">What each role can do</a></li>
+                <li><a href="#two-meanings-of-approve">Two meanings of &quot;approve&quot;</a></li>
+                <li><a href="#reviewer">Reviewer</a></li>
+                <li><a href="#approver">Approver</a></li>
+                <li><a href="#admin">Admin</a></li>
+                <li><a href="#get-an-account">Get an account</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/use/limits-and-help/">Limits and help</a></li>
           </ul>
           <p class="docs__group">Run and build</p>
@@ -124,8 +135,19 @@
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-each-role-can-do">What each role can do</a></li>
+            <li><a href="#two-meanings-of-approve">Two meanings of &quot;approve&quot;</a></li>
+            <li><a href="#reviewer">Reviewer</a></li>
+            <li><a href="#approver">Approver</a></li>
+            <li><a href="#admin">Admin</a></li>
+            <li><a href="#get-an-account">Get an account</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -135,7 +157,18 @@
                 <li><a href="/docs/trunks/use/reading-a-case/">Read a case</a></li>
                 <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
                 <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
-                <li><a href="/docs/trunks/use/roles/" aria-current="page">Roles</a></li>
+                <li>
+                  <a href="/docs/trunks/use/roles/" aria-current="page">Roles</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-each-role-can-do">What each role can do</a></li>
+                    <li><a href="#two-meanings-of-approve">Two meanings of &quot;approve&quot;</a></li>
+                    <li><a href="#reviewer">Reviewer</a></li>
+                    <li><a href="#approver">Approver</a></li>
+                    <li><a href="#admin">Admin</a></li>
+                    <li><a href="#get-an-account">Get an account</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/use/limits-and-help/">Limits and help</a></li>
               </ul>
               <p class="docs__group">Run and build</p>
@@ -163,7 +196,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Roles</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Trunks has three roles. Each one can do everything the role before it can. Your role is shown next to your username at the top of the page, for
               example <strong>demo-reviewer (reviewer)</strong>.
@@ -378,6 +411,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/use/limits-and-help/">Next: Limits and help <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

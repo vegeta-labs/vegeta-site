@@ -41,7 +41,7 @@ DPIA steps."
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -117,7 +117,20 @@ DPIA steps."
             <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
             <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
-            <li><a href="/docs/trunks/build/dpia-template/" aria-current="page">DPIA template</a></li>
+            <li>
+              <a href="/docs/trunks/build/dpia-template/" aria-current="page">DPIA template</a>
+              <ul class="docs__sub">
+                <li><a href="#1-identifying-the-need-for-a-dpia">Identifying the need for a DPIA</a></li>
+                <li><a href="#2-description-of-the-processing">Description of the processing</a></li>
+                <li><a href="#3-processors-and-outbound-connections">Processors and outbound connections</a></li>
+                <li><a href="#4-retention">Retention</a></li>
+                <li><a href="#5-consultation">Consultation</a></li>
+                <li><a href="#6-necessity-and-proportionality">Necessity and proportionality</a></li>
+                <li><a href="#7-risks">Risks</a></li>
+                <li><a href="#8-measures-to-reduce-risk">Measures to reduce risk</a></li>
+                <li><a href="#9-sign-off">Sign-off</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/lia-template/">LIA template</a></li>
             <li><a href="/docs/trunks/build/retention/">Retention</a></li>
             <li><a href="/docs/trunks/build/backup-and-upgrade/">Backup and upgrade</a></li>
@@ -127,8 +140,21 @@ DPIA steps."
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#1-identifying-the-need-for-a-dpia">Identifying the need for a DPIA</a></li>
+            <li><a href="#2-description-of-the-processing">Description of the processing</a></li>
+            <li><a href="#3-processors-and-outbound-connections">Processors and outbound connections</a></li>
+            <li><a href="#4-retention">Retention</a></li>
+            <li><a href="#5-consultation">Consultation</a></li>
+            <li><a href="#6-necessity-and-proportionality">Necessity and proportionality</a></li>
+            <li><a href="#7-risks">Risks</a></li>
+            <li><a href="#8-measures-to-reduce-risk">Measures to reduce risk</a></li>
+            <li><a href="#9-sign-off">Sign-off</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -152,7 +178,20 @@ DPIA steps."
                 <li><a href="/docs/trunks/build/payment-messages/">Accounts in payment messages</a></li>
                 <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
-                <li><a href="/docs/trunks/build/dpia-template/" aria-current="page">DPIA template</a></li>
+                <li>
+                  <a href="/docs/trunks/build/dpia-template/" aria-current="page">DPIA template</a>
+                  <ul class="docs__sub">
+                    <li><a href="#1-identifying-the-need-for-a-dpia">Identifying the need for a DPIA</a></li>
+                    <li><a href="#2-description-of-the-processing">Description of the processing</a></li>
+                    <li><a href="#3-processors-and-outbound-connections">Processors and outbound connections</a></li>
+                    <li><a href="#4-retention">Retention</a></li>
+                    <li><a href="#5-consultation">Consultation</a></li>
+                    <li><a href="#6-necessity-and-proportionality">Necessity and proportionality</a></li>
+                    <li><a href="#7-risks">Risks</a></li>
+                    <li><a href="#8-measures-to-reduce-risk">Measures to reduce risk</a></li>
+                    <li><a href="#9-sign-off">Sign-off</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/lia-template/">LIA template</a></li>
                 <li><a href="/docs/trunks/build/retention/">Retention</a></li>
                 <li><a href="/docs/trunks/build/backup-and-upgrade/">Backup and upgrade</a></li>
@@ -166,7 +205,7 @@ DPIA steps."
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Data protection impact assessment (DPIA): template</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p><strong>For the organisation that deploys Trunks</strong> (the controller). The structure follows the usual UK GDPR DPIA steps.</p>
             <ul>
               <li>Facts about the <strong>software</strong> are filled in. They describe what the software does, as built.</li>
@@ -903,6 +942,9 @@ DPIA steps."
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/lia-template/">Next: LIA template <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

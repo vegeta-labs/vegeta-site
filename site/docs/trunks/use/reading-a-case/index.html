@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -97,7 +97,21 @@
           <ul>
             <li><a href="/docs/trunks/">Overview</a></li>
             <li><a href="/docs/trunks/use/getting-started/">Walk the demo</a></li>
-            <li><a href="/docs/trunks/use/reading-a-case/" aria-current="page">Read a case</a></li>
+            <li>
+              <a href="/docs/trunks/use/reading-a-case/" aria-current="page">Read a case</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#how-the-page-is-laid-out">How the page is laid out</a></li>
+                <li><a href="#1-read-the-email-itself">Read the email itself</a></li>
+                <li><a href="#2-check-the-email-type">Check the email type</a></li>
+                <li><a href="#3-check-the-key-details">Check the key details</a></li>
+                <li><a href="#4-check-the-related-records">Check the related records</a></li>
+                <li><a href="#5-read-the-risk">Read the risk</a></li>
+                <li><a href="#6-use-the-suggested-next-step">Use the suggested next step</a></li>
+                <li><a href="#queue-owner-and-due-time">Queue, owner and due time</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
             <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
             <li><a href="/docs/trunks/use/roles/">Roles</a></li>
@@ -124,15 +138,43 @@
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#how-the-page-is-laid-out">How the page is laid out</a></li>
+            <li><a href="#1-read-the-email-itself">Read the email itself</a></li>
+            <li><a href="#2-check-the-email-type">Check the email type</a></li>
+            <li><a href="#3-check-the-key-details">Check the key details</a></li>
+            <li><a href="#4-check-the-related-records">Check the related records</a></li>
+            <li><a href="#5-read-the-risk">Read the risk</a></li>
+            <li><a href="#6-use-the-suggested-next-step">Use the suggested next step</a></li>
+            <li><a href="#queue-owner-and-due-time">Queue, owner and due time</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/trunks/">Overview</a></li>
                 <li><a href="/docs/trunks/use/getting-started/">Walk the demo</a></li>
-                <li><a href="/docs/trunks/use/reading-a-case/" aria-current="page">Read a case</a></li>
+                <li>
+                  <a href="/docs/trunks/use/reading-a-case/" aria-current="page">Read a case</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#how-the-page-is-laid-out">How the page is laid out</a></li>
+                    <li><a href="#1-read-the-email-itself">Read the email itself</a></li>
+                    <li><a href="#2-check-the-email-type">Check the email type</a></li>
+                    <li><a href="#3-check-the-key-details">Check the key details</a></li>
+                    <li><a href="#4-check-the-related-records">Check the related records</a></li>
+                    <li><a href="#5-read-the-risk">Read the risk</a></li>
+                    <li><a href="#6-use-the-suggested-next-step">Use the suggested next step</a></li>
+                    <li><a href="#queue-owner-and-due-time">Queue, owner and due time</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/use/checking-a-reply/">Check and send a reply</a></li>
                 <li><a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a></li>
                 <li><a href="/docs/trunks/use/roles/">Roles</a></li>
@@ -163,7 +205,7 @@
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Read a case</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Each inbound email becomes one case. Read it in this order: what the email says, what kind of email Trunks thinks it is, the facts it pulled out,
               who and what it linked it to, and why it rated the risk as it did.
@@ -665,6 +707,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/use/checking-a-reply/">Next: Check and send a reply <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

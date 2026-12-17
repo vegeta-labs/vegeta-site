@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -97,7 +97,26 @@
           <ul>
             <li><a href="/docs/bulma/">Overview</a></li>
             <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
-            <li><a href="/docs/bulma/use/lead-guide/" aria-current="page">Lead guide</a></li>
+            <li>
+              <a href="/docs/bulma/use/lead-guide/" aria-current="page">Lead guide</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#1-create-a-syndicate">Create a syndicate</a></li>
+                <li><a href="#2-set-up-the-deal">Set up the deal</a></li>
+                <li><a href="#3-the-company-check">The company check</a></li>
+                <li><a href="#4-review-and-going-live">Review and going live</a></li>
+                <li><a href="#5-invite-investors">Invite investors</a></li>
+                <li><a href="#6-follow-up">Follow up</a></li>
+                <li><a href="#7-the-investor-list">The investor list</a></li>
+                <li><a href="#8-messages-to-investors">Messages to investors</a></li>
+                <li><a href="#9-change-a-live-deal">Change a live deal</a></li>
+                <li><a href="#10-the-people-who-own-or-control-the-company">The people who own or control the company</a></li>
+                <li><a href="#11-ask-to-close">Ask to close</a></li>
+                <li><a href="#12-closing">Closing</a></li>
+                <li><a href="#13-after-the-payout">After the payout</a></li>
+                <li><a href="#14-cancel-the-deal">Cancel the deal</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
           </ul>
           <p class="docs__group">Run and build</p>
@@ -119,15 +138,53 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#1-create-a-syndicate">Create a syndicate</a></li>
+            <li><a href="#2-set-up-the-deal">Set up the deal</a></li>
+            <li><a href="#3-the-company-check">The company check</a></li>
+            <li><a href="#4-review-and-going-live">Review and going live</a></li>
+            <li><a href="#5-invite-investors">Invite investors</a></li>
+            <li><a href="#6-follow-up">Follow up</a></li>
+            <li><a href="#7-the-investor-list">The investor list</a></li>
+            <li><a href="#8-messages-to-investors">Messages to investors</a></li>
+            <li><a href="#9-change-a-live-deal">Change a live deal</a></li>
+            <li><a href="#10-the-people-who-own-or-control-the-company">The people who own or control the company</a></li>
+            <li><a href="#11-ask-to-close">Ask to close</a></li>
+            <li><a href="#12-closing">Closing</a></li>
+            <li><a href="#13-after-the-payout">After the payout</a></li>
+            <li><a href="#14-cancel-the-deal">Cancel the deal</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/bulma/">Overview</a></li>
                 <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
-                <li><a href="/docs/bulma/use/lead-guide/" aria-current="page">Lead guide</a></li>
+                <li>
+                  <a href="/docs/bulma/use/lead-guide/" aria-current="page">Lead guide</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#1-create-a-syndicate">Create a syndicate</a></li>
+                    <li><a href="#2-set-up-the-deal">Set up the deal</a></li>
+                    <li><a href="#3-the-company-check">The company check</a></li>
+                    <li><a href="#4-review-and-going-live">Review and going live</a></li>
+                    <li><a href="#5-invite-investors">Invite investors</a></li>
+                    <li><a href="#6-follow-up">Follow up</a></li>
+                    <li><a href="#7-the-investor-list">The investor list</a></li>
+                    <li><a href="#8-messages-to-investors">Messages to investors</a></li>
+                    <li><a href="#9-change-a-live-deal">Change a live deal</a></li>
+                    <li><a href="#10-the-people-who-own-or-control-the-company">The people who own or control the company</a></li>
+                    <li><a href="#11-ask-to-close">Ask to close</a></li>
+                    <li><a href="#12-closing">Closing</a></li>
+                    <li><a href="#13-after-the-payout">After the payout</a></li>
+                    <li><a href="#14-cancel-the-deal">Cancel the deal</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
               </ul>
               <p class="docs__group">Run and build</p>
@@ -153,7 +210,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Lead guide: set up a deal, invite investors, follow up, close</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator&#39;s
               reviewer checks every deal before it goes live.
@@ -621,6 +678,9 @@
             </p>
             <p>Recording money, refunds and the payout to the company is the operator&#39;s job, not the lead&#39;s.</p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/use/investor-guide/">Next: Investor guide <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

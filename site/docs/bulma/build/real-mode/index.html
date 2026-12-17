@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -106,7 +106,13 @@
             <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
             <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
-            <li><a href="/docs/bulma/build/real-mode/" aria-current="page">What the real mode asks for</a></li>
+            <li>
+              <a href="/docs/bulma/build/real-mode/" aria-current="page">What the real mode asks for</a>
+              <ul class="docs__sub">
+                <li><a href="#sending-mail">Sending mail</a></li>
+                <li><a href="#the-payment-instructions-file">The payment instructions file</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
             <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
             <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
@@ -119,8 +125,14 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#sending-mail">Sending mail</a></li>
+            <li><a href="#the-payment-instructions-file">The payment instructions file</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -136,7 +148,13 @@
                 <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
                 <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
-                <li><a href="/docs/bulma/build/real-mode/" aria-current="page">What the real mode asks for</a></li>
+                <li>
+                  <a href="/docs/bulma/build/real-mode/" aria-current="page">What the real mode asks for</a>
+                  <ul class="docs__sub">
+                    <li><a href="#sending-mail">Sending mail</a></li>
+                    <li><a href="#the-payment-instructions-file">The payment instructions file</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
                 <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
                 <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
@@ -153,7 +171,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">What the real mode asks for</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               The instance stays a sandbox until all of this is in place. The switch page lists what is still missing. A second admin approves the switch, and
               there is no way back to the sandbox. Everything done in the sandbox stops counting at that moment: statements, assessments, warnings, waiting
@@ -257,6 +275,9 @@ secrets:
               machine.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/responsibilities/">Next: Who does what <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

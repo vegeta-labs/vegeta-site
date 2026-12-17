@@ -41,7 +41,7 @@ inbound email it:"
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -127,8 +127,9 @@ inbound email it:"
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -166,7 +167,7 @@ inbound email it:"
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Trunks — Operations Inbox: run and build (administrator documentation)</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Trunks is the Operations Inbox product in Vegeta, software for SPV and syndicate operations teams. It is an open-source, self-hosted,
               <strong>read-only</strong> email agent for investment-operations inboxes. For each inbound email it:
@@ -241,6 +242,9 @@ inbound email it:"
             </div>
             <p>All examples use fictional data and <code>.example</code> domains.</p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/quickstart/">Next: Quick start <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

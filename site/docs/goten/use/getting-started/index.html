@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -96,7 +96,16 @@
           <p class="docs__group">Use it</p>
           <ul>
             <li><a href="/docs/goten/">Overview</a></li>
-            <li><a href="/docs/goten/use/getting-started/" aria-current="page">Walk the sample deal</a></li>
+            <li>
+              <a href="/docs/goten/use/getting-started/" aria-current="page">Walk the sample deal</a>
+              <ul class="docs__sub">
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#steps">Steps</a></li>
+                <li><a href="#the-guided-tour">The guided tour</a></li>
+                <li><a href="#when-you-are-finished">When you are finished</a></li>
+                <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
             <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
             <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
@@ -118,14 +127,32 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#what-you-need">What you need</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#the-guided-tour">The guided tour</a></li>
+            <li><a href="#when-you-are-finished">When you are finished</a></li>
+            <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
               <ul>
                 <li><a href="/docs/goten/">Overview</a></li>
-                <li><a href="/docs/goten/use/getting-started/" aria-current="page">Walk the sample deal</a></li>
+                <li>
+                  <a href="/docs/goten/use/getting-started/" aria-current="page">Walk the sample deal</a>
+                  <ul class="docs__sub">
+                    <li><a href="#what-you-need">What you need</a></li>
+                    <li><a href="#steps">Steps</a></li>
+                    <li><a href="#the-guided-tour">The guided tour</a></li>
+                    <li><a href="#when-you-are-finished">When you are finished</a></li>
+                    <li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
                 <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
                 <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
@@ -151,7 +178,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Walk the sample deal</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>Go through all three steps with the built-in Northwind Robotics seed round. It has 12 investors and 16 bank lines, in pounds.</p>
             <h2 id="what-you-need">What you need<a class="docs__anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
             <ul>
@@ -399,6 +426,9 @@
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/use/import-csv/">Next: Prepare and import CSV files <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

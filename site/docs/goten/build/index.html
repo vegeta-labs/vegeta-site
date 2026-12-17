@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -107,7 +107,13 @@
           </ul>
           <p class="docs__group">Run and build</p>
           <ul>
-            <li><a href="/docs/goten/build/" aria-current="page">Overview</a></li>
+            <li>
+              <a href="/docs/goten/build/" aria-current="page">Overview</a>
+              <ul class="docs__sub">
+                <li><a href="#deal-data-stays-in-the-browser">Deal data stays in the browser</a></li>
+                <li><a href="#real-investor-data-and-ai-tools">Real investor data and AI tools</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
             <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
             <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
@@ -118,8 +124,14 @@
             <li><a href="/docs/goten/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#deal-data-stays-in-the-browser">Deal data stays in the browser</a></li>
+            <li><a href="#real-investor-data-and-ai-tools">Real investor data and AI tools</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
               <p class="docs__group">Use it</p>
@@ -136,7 +148,13 @@
               </ul>
               <p class="docs__group">Run and build</p>
               <ul>
-                <li><a href="/docs/goten/build/" aria-current="page">Overview</a></li>
+                <li>
+                  <a href="/docs/goten/build/" aria-current="page">Overview</a>
+                  <ul class="docs__sub">
+                    <li><a href="#deal-data-stays-in-the-browser">Deal data stays in the browser</a></li>
+                    <li><a href="#real-investor-data-and-ai-tools">Real investor data and AI tools</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
                 <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
                 <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
@@ -151,7 +169,7 @@
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Run and build Goten</h1>
           <p class="docs__version">v1.5.1</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Goten is a static single-page app with no server: React 19, TypeScript and Vite. Everything is calculated in the browser. These pages are for
               developers and for anyone working with an AI coding agent.
@@ -213,6 +231,9 @@
               list. What each release contains is in the <a href="/docs/goten/release-notes/">release notes</a>.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/goten/build/run-and-deploy/">Next: Run locally and deploy <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

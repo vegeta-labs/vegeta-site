@@ -38,7 +38,7 @@
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -111,7 +111,21 @@
             <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
             <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
             <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
-            <li><a href="/docs/bulma/build/verification/" aria-current="page">Verification</a></li>
+            <li>
+              <a href="/docs/bulma/build/verification/" aria-current="page">Verification</a>
+              <ul class="docs__sub">
+                <li><a href="#set-up">Set up</a></li>
+                <li><a href="#test-names">Test names</a></li>
+                <li><a href="#quick-checks">Quick checks</a></li>
+                <li><a href="#unit-and-database-tests">Unit and database tests</a></li>
+                <li><a href="#browser-tests">Browser tests</a></li>
+                <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+                <li><a href="#the-independent-oracle">The independent oracle</a></li>
+                <li><a href="#mutation-check">Mutation check</a></li>
+                <li><a href="#source-checks">Source checks</a></li>
+                <li><a href="#continuous-integration">Continuous integration</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
           </ul>
           <p class="docs__group">Releases</p>
@@ -119,8 +133,22 @@
             <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#set-up">Set up</a></li>
+            <li><a href="#test-names">Test names</a></li>
+            <li><a href="#quick-checks">Quick checks</a></li>
+            <li><a href="#unit-and-database-tests">Unit and database tests</a></li>
+            <li><a href="#browser-tests">Browser tests</a></li>
+            <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+            <li><a href="#the-independent-oracle">The independent oracle</a></li>
+            <li><a href="#mutation-check">Mutation check</a></li>
+            <li><a href="#source-checks">Source checks</a></li>
+            <li><a href="#continuous-integration">Continuous integration</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
               <p class="docs__group">Use it</p>
@@ -141,7 +169,21 @@
                 <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
                 <li><a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a></li>
                 <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
-                <li><a href="/docs/bulma/build/verification/" aria-current="page">Verification</a></li>
+                <li>
+                  <a href="/docs/bulma/build/verification/" aria-current="page">Verification</a>
+                  <ul class="docs__sub">
+                    <li><a href="#set-up">Set up</a></li>
+                    <li><a href="#test-names">Test names</a></li>
+                    <li><a href="#quick-checks">Quick checks</a></li>
+                    <li><a href="#unit-and-database-tests">Unit and database tests</a></li>
+                    <li><a href="#browser-tests">Browser tests</a></li>
+                    <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+                    <li><a href="#the-independent-oracle">The independent oracle</a></li>
+                    <li><a href="#mutation-check">Mutation check</a></li>
+                    <li><a href="#source-checks">Source checks</a></li>
+                    <li><a href="#continuous-integration">Continuous integration</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
               </ul>
               <p class="docs__group">Releases</p>
@@ -153,7 +195,7 @@
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Verification</h1>
           <p class="docs__version">v0.4.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               Bulma is checked in several independent ways: unit and database tests, browser tests, an independent Python oracle for the money rules, deliberate
               code breakages, and a set of source checks. This page says what each one does and how to run it.
@@ -338,6 +380,9 @@ npm run lint        # oxlint on src, scripts and e2e; warnings fail</code></pre>
               builds the image and starts it with the steps in the README. It does not run the mutation check, which is run by hand.
             </p>
           </div>
+          <p class="docs__next">
+            <a href="/docs/bulma/build/security-model/">Next: Security model <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>

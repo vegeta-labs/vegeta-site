@@ -41,7 +41,7 @@ for some or all of the processing. The structure follows the three-part test: pu
     <script src="/site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#text">Skip to content</a>
 
     <header class="nav" data-nav>
       <a class="nav__brand glass" href="/"
@@ -118,7 +118,18 @@ for some or all of the processing. The structure follows the three-part test: pu
             <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
             <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
             <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
-            <li><a href="/docs/trunks/build/lia-template/" aria-current="page">LIA template</a></li>
+            <li>
+              <a href="/docs/trunks/build/lia-template/" aria-current="page">LIA template</a>
+              <ul class="docs__sub">
+                <li><a href="#0-details">Details</a></li>
+                <li><a href="#1-purpose-test-is-there-a-legitimate-interest">Purpose test: is there a legitimate interest?</a></li>
+                <li><a href="#2-necessity-test-is-the-processing-needed-for-that-purpose">Necessity test: is the processing needed for that purpose?</a></li>
+                <li>
+                  <a href="#3-balancing-test-do-the-individuals-interests-override-yours">Balancing test: do the individuals&#39; interests override yours?</a>
+                </li>
+                <li><a href="#4-outcome">Outcome</a></li>
+              </ul>
+            </li>
             <li><a href="/docs/trunks/build/retention/">Retention</a></li>
             <li><a href="/docs/trunks/build/backup-and-upgrade/">Backup and upgrade</a></li>
           </ul>
@@ -127,8 +138,19 @@ for some or all of the processing. The structure follows the three-part test: pu
             <li><a href="/docs/trunks/release-notes/">Release notes</a></li>
           </ul>
         </nav>
+        <nav class="docs__toc" aria-label="On this page">
+          <ul>
+            <li><a href="#0-details">Details</a></li>
+            <li><a href="#1-purpose-test-is-there-a-legitimate-interest">Purpose test: is there a legitimate interest?</a></li>
+            <li><a href="#2-necessity-test-is-the-processing-needed-for-that-purpose">Necessity test: is the processing needed for that purpose?</a></li>
+            <li>
+              <a href="#3-balancing-test-do-the-individuals-interests-override-yours">Balancing test: do the individuals&#39; interests override yours?</a>
+            </li>
+            <li><a href="#4-outcome">Outcome</a></li>
+          </ul>
+        </nav>
         <div class="docs__main">
-          <details class="docs__menu">
+          <details class="docs__menu" data-menu>
             <summary>Trunks docs</summary>
             <nav aria-label="Trunks docs">
               <p class="docs__group">Use it</p>
@@ -153,7 +175,22 @@ for some or all of the processing. The structure follows the three-part test: pu
                 <li><a href="/docs/trunks/build/configuration/">Configuration reference</a></li>
                 <li><a href="/docs/trunks/build/security-model/">Security model</a></li>
                 <li><a href="/docs/trunks/build/dpia-template/">DPIA template</a></li>
-                <li><a href="/docs/trunks/build/lia-template/" aria-current="page">LIA template</a></li>
+                <li>
+                  <a href="/docs/trunks/build/lia-template/" aria-current="page">LIA template</a>
+                  <ul class="docs__sub">
+                    <li><a href="#0-details">Details</a></li>
+                    <li><a href="#1-purpose-test-is-there-a-legitimate-interest">Purpose test: is there a legitimate interest?</a></li>
+                    <li>
+                      <a href="#2-necessity-test-is-the-processing-needed-for-that-purpose">Necessity test: is the processing needed for that purpose?</a>
+                    </li>
+                    <li>
+                      <a href="#3-balancing-test-do-the-individuals-interests-override-yours"
+                        >Balancing test: do the individuals&#39; interests override yours?</a
+                      >
+                    </li>
+                    <li><a href="#4-outcome">Outcome</a></li>
+                  </ul>
+                </li>
                 <li><a href="/docs/trunks/build/retention/">Retention</a></li>
                 <li><a href="/docs/trunks/build/backup-and-upgrade/">Backup and upgrade</a></li>
               </ul>
@@ -166,7 +203,7 @@ for some or all of the processing. The structure follows the three-part test: pu
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Legitimate interests assessment (LIA): template</h1>
           <p class="docs__version">v0.5.0</p>
-          <div class="docs__body">
+          <div class="docs__body" id="text" tabindex="-1">
             <p>
               <strong>For the organisation that deploys Trunks</strong>, if it relies on legitimate interests (UK GDPR Article 6(1)(f)) for some or all of the
               processing. The structure follows the three-part test: purpose, necessity and balancing.
@@ -588,6 +625,9 @@ for some or all of the processing. The structure follows the three-part test: pu
               </table>
             </div>
           </div>
+          <p class="docs__next">
+            <a href="/docs/trunks/build/retention/">Next: Retention <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </main>
