@@ -68,7 +68,7 @@
       "id": "setup",
       "nav": "Set up",
       "title": "Set up a deal in six parts",
-      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Dragon Radar round]], then [[Kame House round]].",
+      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Deals]], then [[Dragon Radar round]] or [[Kame House round]].",
       "scenes": [
         {
           "id": "A4",
@@ -118,7 +118,7 @@
             ["A deal moves from Draft to With the reviewer, then Approved and Live, and History keeps each event.", "B1 B6"],
             ["Once approved, the lead confirms it goes live; a change during review goes back to the reviewer.", "B2"]
           ],
-          "alt": "Kame House round, with the reviewer, reference GEJB4E; a reviewer usually reads a deal within 5 days; Withdraw from review; history: submitted for review on 28/10/2026, 10:00:01."
+          "alt": "Kame House round, with the reviewer, reference M8S3GT; a reviewer usually reads a deal within 5 days; Withdraw from review; history: submitted for review on 28/10/2026, 10:00:00."
         }
       ]
     },
@@ -126,7 +126,7 @@
       "id": "checks",
       "nav": "Checks",
       "title": "Collect company documents and review the deal",
-      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Kame House round]]; in the reviewer view, open it from [[Deals waiting for review]].",
+      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Deals]], then [[Kame House round]]; in the reviewer view, open it from [[Deal review]].",
       "scenes": [
         {
           "id": "B5",
@@ -175,7 +175,7 @@
       "id": "invite",
       "nav": "Invite",
       "title": "Invite investors on their own terms",
-      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Senzu Labs round]] and go to [[Links]]; then switch to the [[Investor (Son Goku)]] view.",
+      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Deals]], then [[Senzu Labs round]], and go to [[Links]]; then switch to the [[Investor (Son Goku)]] view.",
       "scenes": [
         {
           "id": "C1",
@@ -219,7 +219,7 @@
             ["The invitation shows a reference and the steps, and the deal appears only after an account and the eligibility steps.", "F1 F4"],
             ["Those are a statement, an assessment and the risk warning, as the operator's rules set.", "F5 F6 F7"]
           ],
-          "alt": "You have been invited: invitation reference UK2FE6; the details are shown once you have an account and have completed a few checks; 8 steps in all, roughly 35 minutes, then up to 2 days for the operator's checks."
+          "alt": "You have been invited: invitation reference VQJPXU; the details are shown once you have an account and have completed a few checks; 8 steps in all, roughly 35 minutes, then up to 2 days for the operator's checks."
         }
       ]
     },
@@ -300,7 +300,7 @@
             ["I have paid tells the lead; the operator records the money when it arrives.", "H8"],
             ["A wrong reference can be reported here.", "H9"]
           ],
-          "alt": "Still to pay £10,200.00: amount to pay in total £10,200.00, received so far £0.00, payment reference BU-WGB2SQ; made up of investment £10,000.00 and lead fee £200.00; the software does not receive money; type the details from this page, pay from the investor's own account in GBP; I have paid."
+          "alt": "Still to pay £10,200.00: amount to pay in total £10,200.00, received so far £0.00, payment reference BU-HFMGTC; made up of investment £10,000.00 and lead fee £200.00; the software does not receive money; type the details from this page, pay from the investor's own account in GBP; I have paid."
         }
       ]
     },
@@ -308,7 +308,7 @@
       "id": "follow",
       "nav": "Follow",
       "title": "Follow every investor",
-      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Senzu Labs round]] and go to [[Investor list]].",
+      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Deals]], then [[Senzu Labs round]], and go to [[Investor list]].",
       "scenes": [
         {
           "id": "D1",
@@ -357,7 +357,7 @@
       "id": "close",
       "nav": "Close",
       "title": "Close a deal, or cancel it",
-      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Senzu Labs round]] and go to [[Closing and cancelling]]. The live demo stops before closing.",
+      "path": "In the [[Lead (Bulma Briefs)]] view, open [[Deals]], then [[Senzu Labs round]], and go to [[Closing and cancelling]]. For a closed deal, open [[Snake Way Logistics round]] in the same list.",
       "scenes": [
         {
           "id": "E6",
@@ -365,21 +365,21 @@
           "head": {
             "extracted": true
           },
-          "rows": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12],
+          "rows": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11],
           "focus": {
             "row": 8
           },
           "covers": {
             "1": "E6",
             "8": "E7",
-            "12": "E8"
+            "11": "E8"
           },
           "copy": [
             ["Closing lists what is still missing before the lead can ask to close; asking stops new commitments.", "E6 E7"],
             ["Anyone who controls the company, or owns more than the set share, sends documents through their own link.", "M1"],
             ["A cancellation, once a reviewer confirms it, ends every commitment.", "E8"]
           ],
-          "alt": "Closing: committed so far £55,000.00, SPV allocation £250,000.00, received £15,300.00, lead fees £300.00, estimated investment before the platform fee £15,000.00; before asking to close, the company has not confirmed the deal, and neither the people who control the company nor the lead has passed identity checks; Ask to cancel the deal."
+          "alt": "Closing: committed so far £55,000.00, SPV allocation £250,000.00, received £15,300.00, lead fees £300.00, estimated investment before the platform fee £15,000.00; before asking to close, the company has not confirmed the deal, and the people who control the company have not passed identity checks; Ask to cancel the deal."
         },
         {
           "id": "M2",

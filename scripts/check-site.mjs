@@ -1655,10 +1655,10 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
 
   // Bulma (plan 39 S5): the story deal from set-up to payment instructions; the test figures are the release notes' own
   const bulmaTests = [
-    ['1,521', 'unit and real-database tests', bulmaVersion],
-    ['52', 'browser tests', bulmaVersion],
+    ['1,534', 'unit and real-database tests', bulmaVersion],
+    ['53', 'browser tests', bulmaVersion],
     ['239', 'test-plan cases', bulmaVersion],
-    // not run again for v0.3.1: the article says which release they belong to
+    // not run again since v0.3.0: the article says which release they belong to
     ['2,801', 'deliberate code breakages, full run', bulmaMeasuredVersion],
     ['50,084', 'random and boundary cases', bulmaMeasuredVersion],
   ]
@@ -1690,7 +1690,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'A lead cannot mark a payment as received',
       'Bulma does not move money, hold shares or run a wallet',
       "It does not take on the operator's regulatory duties",
-      'Checked on the release branch, run locally: 1,521 of 1,521 unit and real-database tests and 52 of 52 browser tests passed, and all 239 test-plan cases due in this release',
+      'Checked on the release branch, run locally: 1,534 of 1,534 unit and real-database tests and 53 of 53 browser tests passed, and all 239 test-plan cases due in this release',
       `On v${bulmaMeasuredVersion}, a full mutation run broke the code on purpose 2,801 times`,
       `50,084 of 50,084 random and boundary cases in the same release`,
       `Bulma v${bulmaVersion} runs on the operator's own server with Docker`,
@@ -1748,7 +1748,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       title: 'Close your deal, with a certificate for each investor',
       summary:
         'Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.',
-      numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,521', '52', bulmaVersion],
+      numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,534', '53', bulmaVersion],
       figures: {
         'close-tasks':
           "Bulma closing tasks for Senzu Labs. Done: fees and final amounts, the company's agreement, reviewing and signing it. Now: paying the company. Not started: documents to investors, then closed.",

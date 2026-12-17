@@ -1,5 +1,5 @@
 // Demos page (plan 47): extract the text of the Bulma scenes after "Ask to close" from the real app at bulma.ref. The static
-// demo pack stops before closing, so this runs Bulma itself: a copy of vendor/bulma's HEAD in a temp dir, a Postgres
+// demo pack shows its closed deal only once it is over, not these steps, so this runs Bulma itself: a copy of vendor/bulma's HEAD in a temp dir, a Postgres
 // container of its own, Bulma's own demo seed (the same Senzu Labs deal, lead and four investors as the pack), then the deal
 // is closed through the screens, with the allocation worked out by the Goten engine Bulma pins.
 // What is set directly in the database, because no scene shows it: the company's, its controller's, the lead's and Krillin's
@@ -76,7 +76,7 @@ try {
   const { seedDemo } = await load('src/server/demoSeed.ts')
   const { codeAt, stepOf } = await load('src/lib/totp.ts')
   const { controllerListHash } = await load('src/lib/controllers.ts')
-  const { realGoten } = await load('src/testing/gotenEngine.ts')
+  const { realGoten } = await load('src/demo/gotenEngine.ts')
 
   const ownerUrl = `postgres://postgres:${dbPassword}@127.0.0.1:${dbPort}/postgres`
   const passwords = Object.fromEntries(ROLES.map((r) => [r, randomBytes(12).toString('hex')]))

@@ -136,7 +136,7 @@ export function readInputs(root = '.') {
   return {
     products: PRODUCTS.map((id) => {
       const data = JSON.parse(read(`site-src/demos-${id}.json`))
-      // Bulma's scenes after "Ask to close" come from the app itself: the static demo stops before them (plan 47)
+      // Bulma's scenes after "Ask to close" come from the app itself: the static demo does not show these steps (plan 47)
       if (id === 'bulma') {
         data.closing = JSON.parse(read('site-src/demos-bulma-close.json'))
         data.packScenes = data.scenes

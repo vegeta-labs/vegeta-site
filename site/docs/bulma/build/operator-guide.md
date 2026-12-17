@@ -1,6 +1,6 @@
 # Operator guide
 
-> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/operator-guide.md
+> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/operator-guide.md
 
 The operator runs a Bulma instance: it deploys it, configures it and reviews what leads and investors do in it. This page lists the guides and the review work in the app. Leads and investors have their own guides: see [Use Bulma](https://vegeta-ops.vercel.app/docs/bulma.md).
 
@@ -129,7 +129,7 @@ On the deal's operations page, **Refunds after the final amounts** lists what th
 
 ### The release sheet and the payout
 
-At the payout stage, once the company's account is checked, **Release sheet** shows what the system draws up: the deal, the payee, the account with its version, the amount, the day the lead confirmed the final amounts, a fingerprint, and how many payments were recorded by hand without a matching bank line. Click **Prepare the release sheet**. Someone else then clicks **Approve the release sheet**; if they cannot, the reason shows instead. Anything that changes after that, such as a reversal, a new account or a hold, voids the sheet and emails both of them. The draft then shows again.
+At the payout stage, once the company's account is checked, **Release sheet** shows what the system draws up: the deal, the payee, the account with its version, the amount, the day the lead confirmed the final amounts, a fingerprint, and how many payments were recorded by hand without a matching bank line. Click **Prepare the release sheet**. Someone else then clicks **Approve the release sheet**; if they cannot, the reason shows instead. Anything that changes after that, such as a reversal, a new account or a hold, voids the sheet and emails both of them. The draft then shows again. Once the company is paid, the review page keeps the approved sheet, read only, also after the deal is closed: it says what was approved, and the payout record on the same page says what was paid.
 
 Pay the company from your bank. Then, under **Payout to the company**, give **Paid on**, **Amount** and **How you know it went** (the bank's reference or statement line), and click **Record the payout**.
 

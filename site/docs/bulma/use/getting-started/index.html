@@ -152,7 +152,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Walk the sandbox</h1>
-          <p class="docs__version">v0.3.1</p>
+          <p class="docs__version">v0.4.0</p>
           <div class="docs__body">
             <p>
               Take one fictional deal from a new instance to payment instructions, playing the operator, the lead and an investor in turn. Everything stays in
@@ -162,7 +162,7 @@
             <ul>
               <li>
                 A running instance in the sandbox, the mode every new instance starts in. To start one, follow
-                <a href="https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/README.md#try-it">Try it</a>. On the computer that
+                <a href="https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/README.md#try-it">Try it</a>. On the computer that
                 runs it, the address is http://127.0.0.1:8080.
               </li>
               <li>The first admin&#39;s email and the password in <code>secrets/initial_admin_password</code>.</li>
@@ -423,8 +423,24 @@
               emails and passwords. <strong>These passwords are shown only now</strong>: copy them before you leave the page.
             </p>
             <p>
-              Sign in as any of them. The lead has three deals: one live, one waiting for review and one draft. On the live deal the four investors are at
-              different steps: one still verifying, one to sign, one to pay and one funded. Everything in it is made up and uses sample legal text.
+              Sign in as any of them. The lead has four deals: one closed, one live, one waiting for review and one draft. Everything in them is made up and
+              uses sample legal text.
+            </p>
+            <ul>
+              <li>
+                <strong>The live deal, Senzu Labs Ltd.</strong> The four investors are at different steps: one still verifying, one to sign, one to pay and one
+                funded.
+              </li>
+              <li>
+                <strong>The closed deal, Snake Way Logistics Ltd.</strong> Three of the investors (Son Goku, Yamcha and Tien) are in it. As the lead, open it to
+                see the final amounts and the finished closing tasks. As one of the three, open it to see <strong>Your investment</strong>, with the shares, and
+                to download the certificate. As the admin, with the <strong>reviewer</strong> role, open its review page to see the approved release sheet and
+                the payout.
+              </li>
+            </ul>
+            <p>
+              If you added the demo deal in a version before 0.4.0, the closed deal is not in it, and upgrading does not add it. To see it, set up a new sandbox
+              and add the demo deal there.
             </p>
             <p>
               The demo deal exists only in the sandbox, and it can be added once. When the instance switches to the real mode, its accounts stop working and its

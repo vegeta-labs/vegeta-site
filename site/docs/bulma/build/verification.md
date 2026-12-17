@@ -1,6 +1,6 @@
 # Verification
 
-> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/verification.md
+> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/verification.md
 
 Bulma is checked in several independent ways: unit and database tests, browser tests, an independent Python oracle for the money rules, deliberate code breakages, and a set of source checks. This page says what each one does and how to run it.
 

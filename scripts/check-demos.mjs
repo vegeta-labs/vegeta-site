@@ -171,7 +171,8 @@ export function checkDemos({ pages, goten, trunks, bulma, fail }) {
   // loose by design: any whole string literal of the demo's script counts (its labels and headings live there), so a
   // name the demo shows on another page also passes; the reviewer and the Bulma session read the paths
   const inScript = (name) => ['"', "'", '`'].some((q) => bulmaScript.includes(q + name + q))
-  // the demo stops before closing: a path never sends a reader to a heading or button that only the closing scenes show
+  // the demo has a closed deal but not the steps that close one: a path names that deal, never a heading or button that only the
+  // closing scenes show
   const closingOnly = new Set([
     ...Object.values(closing.scenes).map((x) => x.head),
     ...[...JSON.stringify(closing.scenes).matchAll(/‹([^›]+)›/g)].map((m) => m[1]),

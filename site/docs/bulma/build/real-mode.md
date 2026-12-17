@@ -1,6 +1,6 @@
 # What the real mode asks for
 
-> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/real-mode.md
+> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/real-mode.md
 
 The instance stays a sandbox until all of this is in place. The switch page lists what is still missing. A second admin approves the switch, and there is no way back to the sandbox. Everything done in the sandbox stops counting at that moment: statements, assessments, warnings, waiting periods, identity checks, investing entities and their files. People without a role confirm their address again. The rows stay until retention removes them. This software does not take on the operator's regulatory duties: get your own legal advice first.
 

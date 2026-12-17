@@ -8,16 +8,16 @@
     "Each text is given in full with two hashes: the one recorded when it was shown and the one of the text kept today. When they differ, the text kept today is not the one shown.",
     "Answers to the assessment questions are not included, only the results."
   ],
-  "generated_at": "2026-11-02T10:01:00.139Z",
-  "software_version": "0.3.1",
+  "generated_at": "2026-11-02T10:01:07.303Z",
+  "software_version": "0.4.0",
   "person": {
-    "id": "d606fa52-25c6-49f3-a416-158e12a8e792",
-    "name": "Tien",
-    "email": "tien@run-6b5f26d8.demo.invalid"
+    "id": "df3bb15c-8ee4-4396-ab0d-94ffd8e75e0b",
+    "name": "Yamcha",
+    "email": "yamcha@run-f5ef4cb8.demo.invalid"
   },
   "deal": {
-    "id": "014dc6fe-f459-4880-91f5-49d29ab20b0f",
-    "code": "UK2FE6",
+    "id": "03a71e18-e418-43cd-a7cc-aacc9562139c",
+    "code": "VQJPXU",
     "name": "Senzu Labs round"
   },
   "sections": [
@@ -27,17 +27,17 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-30T09:00:00.016Z",
+          "at": "2026-09-14T10:00:02.221Z",
           "what": "Eligibility statement made",
           "fields": {
             "regime": "uk-fpo",
             "category": "high_net_worth",
             "qualifies": true,
             "answers": "{\"category\":\"high_net_worth\",\"high_net_worth\":{\"income\":{\"yes\":true,\"amount_minor\":\"10000000\"},\"net_assets\":{\"yes\":false}}}",
-            "signed_name": "Tien",
-            "signed_on": "2026-10-30",
-            "expires_at": "2027-10-30T09:00:00.015Z",
-            "statement_sha256": "f9e4616c3edf585595a3f3e65268d60f10b4f39988dbd90e8c1c6b3a41ae5917",
+            "signed_name": "Yamcha",
+            "signed_on": "2026-09-14",
+            "expires_at": "2027-09-14T10:00:02.220Z",
+            "statement_sha256": "9ee85c8d391c71b55b0359e026bf21cfa305f995f2582c3f071f2aa1fdd52eed",
             "sign_in_method": "password",
             "text_key": "statement_high_net_worth",
             "text_version": 1
@@ -58,7 +58,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-30T09:00:00.039Z",
+          "at": "2026-09-14T10:00:02.244Z",
           "what": "Risk warning shown",
           "fields": {
             "choice": "continue",
@@ -88,11 +88,11 @@
       "note": "Results only; the questions asked and the answers given are not included.",
       "items": [
         {
-          "at": "2026-10-30T09:00:00.024Z",
+          "at": "2026-09-14T10:00:02.229Z",
           "what": "Assessment attempt",
           "fields": {
             "result": "passed",
-            "answered_at": "2026-10-30T09:00:00.030Z",
+            "answered_at": "2026-09-14T10:00:02.234Z",
             "next_try_from": null
           }
         }
@@ -104,14 +104,14 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-30T09:00:00.142Z",
+          "at": "2026-09-14T10:00:02.343Z",
           "what": "Identity check of an individual",
           "fields": {
             "details_version": 1,
             "status": "approved",
-            "decided_at": "2026-10-30T09:00:00.177Z",
+            "decided_at": "2026-09-14T10:00:02.348Z",
             "reason_given": null,
-            "valid_until": "2029-10-30",
+            "valid_until": "2029-09-14",
             "biometric_consent_at": null
           }
         }
@@ -123,20 +123,20 @@
       "note": "This is the operator's internal record that the content was approved. It is not the statutory approval of a financial promotion.",
       "items": [
         {
-          "at": "2026-10-30T09:00:00.127Z",
+          "at": "2026-10-29T09:00:00.056Z",
           "what": "Deal page version 2 returned to this account",
           "fields": {
             "version": 2,
             "version_kind": "approved",
-            "version_made": "2026-10-28T10:00:01.252Z",
+            "version_made": "2026-10-28T10:00:00.578Z",
             "times_returned": 1,
-            "last_returned": "2026-10-30T09:00:00.127Z",
+            "last_returned": "2026-10-29T09:00:00.056Z",
             "content_approvals": 0
           },
           "shown": {
             "hashed_as": "sha256 of the value as JSON with keys sorted, no spaces",
-            "sha256_recorded": "ea7ef5d7a00d1d599737554925a96d08a06b40dea9aefd42ee96373048bef056",
-            "sha256_now": "ea7ef5d7a00d1d599737554925a96d08a06b40dea9aefd42ee96373048bef056",
+            "sha256_recorded": "4b73db3a6a367e0ff64f1c625164afe39f749824b2b39deab93cf0344f3676b8",
+            "sha256_now": "4b73db3a6a367e0ff64f1c625164afe39f749824b2b39deab93cf0344f3676b8",
             "matches": true,
             "value": {
               "files": {
@@ -163,7 +163,7 @@
                 "deal_type": "primary",
                 "structure": "uk_bare_trust",
                 "syndicate": {
-                  "id": "e9530d6c-5e34-47cb-9110-f7f86d221c91",
+                  "id": "3e21c6fc-7875-43d8-83ec-71b62d7e12de",
                   "mode": "existing"
                 }
               },
@@ -171,8 +171,8 @@
                 "address": "1 Sample Street, Fictional Town",
                 "legal_name": "Senzu Labs Ltd",
                 "jurisdiction": "England and Wales",
-                "contact_version": "cd49ebd8-df09-4456-b82b-540cd9f2a35d",
-                "registration_number": "SAMPLE-00000000"
+                "contact_version": "1a634978-8d4f-4c47-a690-b38f30cefd0a",
+                "registration_number": "SAMPLE-00000001"
               },
               "economics": {
                 "fee_payer": "lead",
@@ -180,7 +180,7 @@
                   {
                     "kind": "person",
                     "share_bps": 10000,
-                    "person_version": "1186408e-469f-444e-83da-be1648bd781c"
+                    "person_version": "f0b2b418-c819-4e27-b1d1-d762af2f1fab"
                   }
                 ],
                 "default_carry_bps": 2000
@@ -203,7 +203,7 @@
       "note": null,
       "items": [
         {
-          "at": "2026-10-28T10:00:01.545Z",
+          "at": "2026-10-28T10:00:00.780Z",
           "what": "Invitation through a link",
           "fields": {
             "state": "active",
@@ -216,8 +216,8 @@
             "lead_fee_minor": null,
             "lead_fee_mode": "on_top",
             "terms_approved_at": null,
-            "terms_fixed_at": "2026-10-30T09:00:00.109Z",
-            "terms_fixed": "{\"fee_bps\":200,\"link_id\":\"b3148faa-dfdb-4292-bd5a-83815167e77a\",\"fee_kind\":\"percent\",\"fee_mode\":\"on_top\",\"carry_bps\":2000,\"fee_minor\":null}"
+            "terms_fixed_at": "2026-10-29T09:00:00.036Z",
+            "terms_fixed": "{\"fee_bps\":200,\"link_id\":\"44cf6b47-57d9-4888-9b11-06f02da8cd7c\",\"fee_kind\":\"percent\",\"fee_mode\":\"on_top\",\"carry_bps\":2000,\"fee_minor\":null}"
           }
         }
       ]
@@ -226,60 +226,13 @@
       "key": "instructions",
       "title": "Payment instructions issued and confirmed",
       "note": null,
-      "items": [
-        {
-          "at": "2026-10-30T09:00:00.225Z",
-          "what": "Payment instruction issued",
-          "fields": {
-            "reference": "BU-QU49JV",
-            "amount_due_minor": "1530000",
-            "currency": null,
-            "instruction_version": "sandbox example",
-            "account_holder": null,
-            "holder_capacity": null,
-            "holder_frn": null,
-            "holder_says_client_money": null,
-            "refund_days": null,
-            "account_details_sha256": "4b8bdf03b9495b8771a8c4bdeb3e3b613c19bac0326381d5bf72ae70ff141121",
-            "terms_version": 1,
-            "deal_version": 2,
-            "voided_at": null,
-            "void_reason": null
-          }
-        }
-      ]
+      "items": []
     },
     {
       "key": "signatures",
       "title": "Signatures",
       "note": null,
-      "items": [
-        {
-          "at": "2026-10-30T09:00:00.211Z",
-          "what": "Deal sheet signed",
-          "fields": {
-            "reference": "BU-QU49JV",
-            "signature": "f69bfa03-6615-45d7-8b27-31a505bc4baa",
-            "signed_name": "Tien",
-            "method": "click",
-            "sign_in_method": "password",
-            "ip": "127.0.44.13",
-            "deed_status": null,
-            "document_date": null,
-            "template_version": 1,
-            "terms_version": 1,
-            "details_version": 1,
-            "replaced_at": null
-          },
-          "shown": {
-            "hashed_as": "sha256 of the text as UTF-8",
-            "sha256_recorded": "ed76975e83915f15c2e91628310182c90ab096b912310e613d7961fc85b563cc",
-            "sha256_now": "ed76975e83915f15c2e91628310182c90ab096b912310e613d7961fc85b563cc",
-            "matches": true,
-            "text": "Sample warning for the demo deal. Not legal text: the operator and its lawyers write the real one.\nSent by: Sample sender for the demo deal. Not legal text.\n\nPLACEHOLDER DEAL SHEET. The operator replaces this text before real use.\n\nDeal: UK2FE6\nCompany: Senzu Labs Ltd\nInstrument: equity\nInvestor: Tien\nInvesting as: Tien\nFee terms: 2.00% added on top of the commitment\nInvestment part (before the platform fee): £15,000.00\nLead fee: £300.00\nTotal commitment: the amount to pay: £15,300.00\nCarry: 20.00%\nPayment reference: BU-QU49JV\nDate: 2026-10-30"
-          }
-        }
-      ]
+      "items": []
     },
     {
       "key": "reconfirmations",
@@ -299,17 +252,7 @@
       "note": "The site keeps the subject and when each email was sent, not its text, except for messages from the lead above.",
       "items": [
         {
-          "at": "2026-10-30T09:00:00.115Z",
-          "what": "Email sent: Your commitment has been recorded (deal UK2FE6)",
-          "fields": {
-            "kind": "account",
-            "wording": "fixed wording",
-            "mode": "sandbox",
-            "about_this_deal": true
-          }
-        },
-        {
-          "at": "2026-10-30T09:00:00.182Z",
+          "at": "2026-09-14T10:00:02.364Z",
           "what": "Email sent: Identity check passed",
           "fields": {
             "kind": "account",
@@ -319,8 +262,8 @@
           }
         },
         {
-          "at": "2026-10-30T09:00:00.247Z",
-          "what": "Email sent: Money received (deal UK2FE6)",
+          "at": "2026-10-29T09:00:00.040Z",
+          "what": "Email sent: Your commitment has been recorded (deal VQJPXU)",
           "fields": {
             "kind": "account",
             "wording": "fixed wording",
@@ -344,10 +287,10 @@
           }
         },
         {
-          "at": "2026-10-28T10:00:01.531Z",
-          "what": "Software version 0.3.1 in use for this person's actions",
+          "at": "2026-09-14T10:00:01.934Z",
+          "what": "Software version 0.4.0 in use for this person's actions",
           "fields": {
-            "until": "2026-10-30T09:00:00.227Z"
+            "until": "2026-10-29T09:00:00.035Z"
           }
         }
       ]

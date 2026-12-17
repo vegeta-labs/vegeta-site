@@ -1,12 +1,12 @@
 # Walk the sandbox
 
-> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/use/getting-started.md
+> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/use/getting-started.md
 
 Take one fictional deal from a new instance to payment instructions, playing the operator, the lead and an investor in turn. Everything stays in the sandbox: no email leaves, no money moves and the payment details are a fixed fictional account.
 
 ## What you need
 
-- A running instance in the sandbox, the mode every new instance starts in. To start one, follow [Try it](https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/README.md#try-it). On the computer that runs it, the address is http://127.0.0.1:8080.
+- A running instance in the sandbox, the mode every new instance starts in. To start one, follow [Try it](https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/README.md#try-it). On the computer that runs it, the address is http://127.0.0.1:8080.
 - The first admin's email and the password in `secrets/initial_admin_password`.
 - An authenticator app on your phone. Staff roles need two-step sign-in.
 - Three small PDF, PNG or JPEG files of your own for the investor's proof documents, and one PDF for the deal's legal documents. Any content will do: use nothing real.
@@ -126,7 +126,12 @@ Click **I have paid**. The page now says **You said you have paid. The operator 
 
 To look around without doing every step yourself, add the demo deal. Sign in as the admin and, on **Home**, click **Add demo deal** under **Demo deal**. After a few seconds the page lists a fictional lead and four investors with their emails and passwords. **These passwords are shown only now**: copy them before you leave the page.
 
-Sign in as any of them. The lead has three deals: one live, one waiting for review and one draft. On the live deal the four investors are at different steps: one still verifying, one to sign, one to pay and one funded. Everything in it is made up and uses sample legal text.
+Sign in as any of them. The lead has four deals: one closed, one live, one waiting for review and one draft. Everything in them is made up and uses sample legal text.
+
+- **The live deal, Senzu Labs Ltd.** The four investors are at different steps: one still verifying, one to sign, one to pay and one funded.
+- **The closed deal, Snake Way Logistics Ltd.** Three of the investors (Son Goku, Yamcha and Tien) are in it. As the lead, open it to see the final amounts and the finished closing tasks. As one of the three, open it to see **Your investment**, with the shares, and to download the certificate. As the admin, with the **reviewer** role, open its review page to see the approved release sheet and the payout.
+
+If you added the demo deal in a version before 0.4.0, the closed deal is not in it, and upgrading does not add it. To see it, set up a new sandbox and add the demo deal there.
 
 The demo deal exists only in the sandbox, and it can be added once. When the instance switches to the real mode, its accounts stop working and its deals and people are hidden. To add it when the app starts instead, see `BULMA_DEMO_DEAL` in [Configuration](https://vegeta-ops.vercel.app/docs/bulma/build/configuration.md#the-app).
 

@@ -1,6 +1,6 @@
 # Who does what
 
-> Bulma v0.3.1. Source: https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/responsibilities.md
+> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/responsibilities.md
 
 This software leaves most compliance work with the operator. "Nobody" means this version has no control for it at all. If you run this for real, that gap is yours to fill.
 

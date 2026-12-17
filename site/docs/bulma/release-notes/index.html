@@ -111,6 +111,11 @@
               <a href="/docs/bulma/release-notes/" aria-current="page">Release notes</a>
               <ul class="docs__sub">
                 <li>
+                  <a href="#v040-2026-12-17-a-closed-deal-in-the-demo-and-the-approved-release-sheet-stays-on-the-review-page-after-closing"
+                    >v0.4.0 <span>2026-12-17</span></a
+                  >
+                </li>
+                <li>
                   <a
                     href="#v031-2026-12-16-fixes-for-reviewers-links-to-the-review-page-that-open-a-to-do-list-without-items-nobody-can-act-on-and-a-release-sheet-that-keeps-its-message"
                     >v0.3.1 <span>2026-12-16</span></a
@@ -167,6 +172,11 @@
                   <a href="/docs/bulma/release-notes/" aria-current="page">Release notes</a>
                   <ul class="docs__sub">
                     <li>
+                      <a href="#v040-2026-12-17-a-closed-deal-in-the-demo-and-the-approved-release-sheet-stays-on-the-review-page-after-closing"
+                        >v0.4.0 <span>2026-12-17</span></a
+                      >
+                    </li>
+                    <li>
                       <a
                         href="#v031-2026-12-16-fixes-for-reviewers-links-to-the-review-page-that-open-a-to-do-list-without-items-nobody-can-act-on-and-a-release-sheet-that-keeps-its-message"
                         >v0.3.1 <span>2026-12-16</span></a
@@ -195,14 +205,87 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Bulma — SPV Workspace — release notes</h1>
-          <p class="docs__version">v0.3.1</p>
+          <p class="docs__version">v0.4.0</p>
           <div class="docs__body">
             <p>
               Only what is built, tested and in the tagged version is listed. Format:
-              <a href="https://github.com/vegeta-labs/bulma/blob/3411152f6cabb83c85946e84d35fe8ad64909a4f/docs/en/release-notes-template.md"
+              <a href="https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/release-notes-template.md"
                 >release notes template</a
               >.
             </p>
+            <h2 id="v040-2026-12-17-a-closed-deal-in-the-demo-and-the-approved-release-sheet-stays-on-the-review-page-after-closing">
+              v0.4.0 (2026-12-17): A closed deal in the demo, and the approved release sheet stays on the review page after closing<a
+                class="docs__anchor"
+                href="#v040-2026-12-17-a-closed-deal-in-the-demo-and-the-approved-release-sheet-stays-on-the-review-page-after-closing"
+                aria-label="Link to this section"
+                >#</a
+              >
+            </h2>
+            <p>
+              The demo used to stop before closing. It now has a fourth deal, Snake Way Logistics Ltd, taken all the way from launch to closed: three investors,
+              £52,500.00 paid to the company, and an investment certificate for each of them. Like the rest of the demo, the company, the people and the money
+              are made up.
+            </p>
+            <ul>
+              <li>
+                <strong>Demo deal in the sandbox.</strong> <strong>Add demo deal</strong> (or <code>BULMA_DEMO_DEAL=1</code>) now adds four deals. The closed
+                one goes through the same steps as a real one, including the allocation worked out with Goten and a release sheet prepared by one reviewer and
+                approved by another. The other three deals are as before. See
+                <a href="/docs/bulma/use/getting-started/#a-ready-made-demo-deal">Walk the sandbox</a>.
+              </li>
+              <li>
+                <strong>A sandbox that already has the demo does not get the fourth deal.</strong> The demo can be added only once, and upgrading does not
+                change it. To see the closed deal, set up a new sandbox.
+              </li>
+              <li>
+                <strong>Static demo pack.</strong> <code>bulma-demo-v0.4.0.tar.gz</code> has three more pages: the closed deal as the lead, the reviewer and an
+                investor see it. The documents open one by one; <strong>Download all your documents for this investment</strong> is not in the pack and says so.
+              </li>
+              <li>
+                <strong>Release sheet after the payout.</strong> On every deal, the review page now keeps the approved release sheet once the company is paid
+                and after the deal is closed. Before, it disappeared on closing, and until then it still said that the company could be paid. It is read only
+                and says only what was approved; the payout record on the same page says what was paid.
+              </li>
+            </ul>
+            <h3 id="gates">Gates<a class="docs__anchor" href="#gates" aria-label="Link to this section">#</a></h3>
+            <ul>
+              <li>Who can see or do what on ordinary deals is unchanged.</li>
+              <li>
+                Adding the demo deal is now also refused, before anything is made, when the platform fee settings are outside what Goten can calculate, when the
+                deal sheet must be signed as a deed outside the site, or when a compliance hold covers the whole instance. The page says which one it is.
+              </li>
+              <li>
+                The demo now uses two reviewers of its own. Both are retired as soon as the demo is added, even if an admin has taken their role away meanwhile.
+              </li>
+              <li>When the demo is removed, the links sent to the people who control a demo company stop working too.</li>
+            </ul>
+            <h3 id="warnings">Warnings<a class="docs__anchor" href="#warnings" aria-label="Link to this section">#</a></h3>
+            <p>No change. The certificates in the demo use the instance&#39;s current wording; the one shipped is placeholder text.</p>
+            <h3 id="calculations">Calculations<a class="docs__anchor" href="#calculations" aria-label="Link to this section">#</a></h3>
+            <p>No change.</p>
+            <h3 id="other-changes">Other changes<a class="docs__anchor" href="#other-changes" aria-label="Link to this section">#</a></h3>
+            <ul>
+              <li>Upgrading from 0.3.1 changes nothing in the database, the settings or the regime packs.</li>
+              <li>
+                To-do list: a release sheet that nobody approved leaves the list as soon as a payout on the deal has to be sorted out, and does not come back
+                once that payout is accepted. Before, it stayed there although nobody could approve it any more.
+              </li>
+            </ul>
+            <p>Checked on the release branch on 2026-12-17, run locally:</p>
+            <ul>
+              <li>Unit and real-database tests: 1,534 of 1,534 pass.</li>
+              <li>Browser tests: 53 of 53 pass, and 7 of 7 on the static demo pack.</li>
+              <li>Test-plan cases due by this version: 239 of 239 have a passing test.</li>
+              <li>
+                Deliberate code breakages: the 536 that the changes since 0.3.1 could affect were run and all are caught, two of them only after their tests
+                were made stricter. The last full run was on 2026-12-14, before 0.3.0: 2,801 of 2,801 caught.
+              </li>
+              <li>
+                Upgrade: a 0.3.1 database filled by that version&#39;s browser tests and its three-deal demo was started on this version; its 140 accounts
+                stayed signed in, every page request was answered with the same status as before, and the audit log verified. This was done before the last
+                review fixes, none of which touches the database layout.
+              </li>
+            </ul>
             <h2
               id="v031-2026-12-16-fixes-for-reviewers-links-to-the-review-page-that-open-a-to-do-list-without-items-nobody-can-act-on-and-a-release-sheet-that-keeps-its-message"
             >
@@ -231,13 +314,13 @@
                 itself was saved and the status was right. The line now stays.
               </li>
             </ul>
-            <h3 id="gates">Gates<a class="docs__anchor" href="#gates" aria-label="Link to this section">#</a></h3>
+            <h3 id="gates-1">Gates<a class="docs__anchor" href="#gates-1" aria-label="Link to this section">#</a></h3>
             <p>No change.</p>
-            <h3 id="warnings">Warnings<a class="docs__anchor" href="#warnings" aria-label="Link to this section">#</a></h3>
+            <h3 id="warnings-1">Warnings<a class="docs__anchor" href="#warnings-1" aria-label="Link to this section">#</a></h3>
             <p>No change.</p>
-            <h3 id="calculations">Calculations<a class="docs__anchor" href="#calculations" aria-label="Link to this section">#</a></h3>
+            <h3 id="calculations-1">Calculations<a class="docs__anchor" href="#calculations-1" aria-label="Link to this section">#</a></h3>
             <p>No change.</p>
-            <h3 id="other-changes">Other changes<a class="docs__anchor" href="#other-changes" aria-label="Link to this section">#</a></h3>
+            <h3 id="other-changes-1">Other changes<a class="docs__anchor" href="#other-changes-1" aria-label="Link to this section">#</a></h3>
             <ul>
               <li>Upgrading from 0.3.0 changes nothing in the database, the settings or the regime packs.</li>
               <li>The static demo pack <code>bulma-demo-v0.3.1.tar.gz</code> shows the same scenario as before.</li>
@@ -304,7 +387,7 @@
               See the <a href="/docs/bulma/use/lead-guide/">Lead guide</a>, the <a href="/docs/bulma/use/investor-guide/">Investor guide</a> and the
               <a href="/docs/bulma/build/operator-guide/#closing-a-deal">Operator guide</a>.
             </p>
-            <h3 id="gates-1">Gates<a class="docs__anchor" href="#gates-1" aria-label="Link to this section">#</a></h3>
+            <h3 id="gates-2">Gates<a class="docs__anchor" href="#gates-2" aria-label="Link to this section">#</a></h3>
             <ul>
               <li>
                 <strong>Asking to close now also needs the people who own or control the company</strong> to be listed, checked and confirmed by a reviewer.
@@ -324,12 +407,12 @@
               </li>
               <li>When an instance switches to the real mode, the closing records and files of the demo deal are hidden or deleted like its other records.</li>
             </ul>
-            <h3 id="warnings-1">Warnings<a class="docs__anchor" href="#warnings-1" aria-label="Link to this section">#</a></h3>
+            <h3 id="warnings-2">Warnings<a class="docs__anchor" href="#warnings-2" aria-label="Link to this section">#</a></h3>
             <p>
               No change to the warnings investors see before they commit. A certificate has its own wording: the one shipped is placeholder text, and the real
               mode uses a wording only once an approver has approved it.
             </p>
-            <h3 id="calculations-1">Calculations<a class="docs__anchor" href="#calculations-1" aria-label="Link to this section">#</a></h3>
+            <h3 id="calculations-2">Calculations<a class="docs__anchor" href="#calculations-2" aria-label="Link to this section">#</a></h3>
             <ul>
               <li>
                 Final investment amounts, fees, shares and refunds now exist. Goten works them out, and Bulma checks the file it reads back before it takes it.
@@ -338,7 +421,7 @@
               <li>The share price of an equity deal can be at most 1,000,000 a share, the highest Goten takes.</li>
               <li>The amount to pay is worked out as before.</li>
             </ul>
-            <h3 id="other-changes-1">Other changes<a class="docs__anchor" href="#other-changes-1" aria-label="Link to this section">#</a></h3>
+            <h3 id="other-changes-2">Other changes<a class="docs__anchor" href="#other-changes-2" aria-label="Link to this section">#</a></h3>
             <ul>
               <li>Upgrading adds new tables to the database. Back up first: see <a href="/docs/bulma/build/upgrade-and-backup/">Upgrades and backups</a>.</li>
               <li>
@@ -404,7 +487,7 @@
                 say that this is a demo.
               </li>
             </ul>
-            <h3 id="gates-2">Gates<a class="docs__anchor" href="#gates-2" aria-label="Link to this section">#</a></h3>
+            <h3 id="gates-3">Gates<a class="docs__anchor" href="#gates-3" aria-label="Link to this section">#</a></h3>
             <ul>
               <li>
                 The reminder about how many people a deal has reached now also counts people who have passed it or whose invitation was withdrawn: they have
@@ -417,11 +500,11 @@
               </li>
               <li>Only an admin can add the demo deal, only in the sandbox and only once. Who can see or do what on ordinary deals is unchanged.</li>
             </ul>
-            <h3 id="warnings-2">Warnings<a class="docs__anchor" href="#warnings-2" aria-label="Link to this section">#</a></h3>
+            <h3 id="warnings-3">Warnings<a class="docs__anchor" href="#warnings-3" aria-label="Link to this section">#</a></h3>
             <p>No change for ordinary deals. The demo deal uses its own demo regime pack, whose warnings are sample text that says it is not legal text.</p>
-            <h3 id="calculations-2">Calculations<a class="docs__anchor" href="#calculations-2" aria-label="Link to this section">#</a></h3>
+            <h3 id="calculations-3">Calculations<a class="docs__anchor" href="#calculations-3" aria-label="Link to this section">#</a></h3>
             <p>No change. If no platform fee has been set when the demo deal is added, it sets a sample one so the demo can run.</p>
-            <h3 id="other-changes-2">Other changes<a class="docs__anchor" href="#other-changes-2" aria-label="Link to this section">#</a></h3>
+            <h3 id="other-changes-3">Other changes<a class="docs__anchor" href="#other-changes-3" aria-label="Link to this section">#</a></h3>
             <p>Checked on the release branch on 2026-11-27, run locally:</p>
             <ul>
               <li>Unit and real-database tests: 1,246 of 1,246 pass.</li>
@@ -474,22 +557,22 @@
               handed to Goten yet. Only reconciliation is handed over: the roster goes to Goten and Goten&#39;s ledger is read back. Bulma&#39;s matching is its
               own code, not Goten&#39;s; the differences are listed in the <a href="/docs/bulma/build/operator-guide/">Operator guide</a>.
             </p>
-            <h3 id="gates-3">Gates<a class="docs__anchor" href="#gates-3" aria-label="Link to this section">#</a></h3>
+            <h3 id="gates-4">Gates<a class="docs__anchor" href="#gates-4" aria-label="Link to this section">#</a></h3>
             <p>
               First version: who can see or do what is described in the <a href="/docs/bulma/use/lead-guide/">Lead guide</a>, the
               <a href="/docs/bulma/use/investor-guide/">Investor guide</a> and the <a href="/docs/bulma/build/operator-guide/">Operator guide</a>.
             </p>
-            <h3 id="warnings-3">Warnings<a class="docs__anchor" href="#warnings-3" aria-label="Link to this section">#</a></h3>
+            <h3 id="warnings-4">Warnings<a class="docs__anchor" href="#warnings-4" aria-label="Link to this section">#</a></h3>
             <p>
               First version: warning texts come from the operator&#39;s regime pack. The packs shipped with the software hold placeholder text, and the real
               mode refuses placeholders.
             </p>
-            <h3 id="calculations-3">Calculations<a class="docs__anchor" href="#calculations-3" aria-label="Link to this section">#</a></h3>
+            <h3 id="calculations-4">Calculations<a class="docs__anchor" href="#calculations-4" aria-label="Link to this section">#</a></h3>
             <p>
               First version: amounts are integer minor units and rates are basis points. Only the amount to pay is exact; investment amounts and fees are shown
               as estimates, because they are settled at closing, which this version does not do.
             </p>
-            <h3 id="other-changes-3">Other changes<a class="docs__anchor" href="#other-changes-3" aria-label="Link to this section">#</a></h3>
+            <h3 id="other-changes-4">Other changes<a class="docs__anchor" href="#other-changes-4" aria-label="Link to this section">#</a></h3>
             <p>Checked on the release branch on 2026-11-20, run locally:</p>
             <ul>
               <li>Unit and real-database tests: 1,130 of 1,130 pass.</li>
