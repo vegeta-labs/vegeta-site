@@ -1375,6 +1375,7 @@ const ALLOWED_CLIPS = [
   join('media', 'goten-film.mp4'),
   join('media', 'trunks-film.mp4'),
   join('media', 'bulma-film.mp4'),
+  join('media', 'bulma-closing-film.mp4'),
   join('media', 'vegeta-film-wide.mp4'),
   join('media', 'vegeta-film.mp4'),
   join('media', 'vegeta-loop.mp4'),
@@ -1791,6 +1792,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       title: 'Close your deal, with a certificate for each investor',
       summary:
         'Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.',
+      film: 'bulma-closing',
       numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,534', '53', bulmaVersion],
       figures: {
         'close-tasks':
@@ -1908,11 +1910,13 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   // the films and their captions: real files, in order, inside the film, placed clear of the film's own text, and scanned like a page.
   // Every block is read, so a malformed one fails instead of dropping out of the count. line:3% is the top of the picture: the film's text sits low
   // An iPhone plays them inline only from a file that starts with its index (faststart), in H.264 at level 4.0 or lower, like the home reel.
-  // The Bulma film is 70 seconds, so it gets more room at the same bit rate. Its first caption is the invitation that opens it (plan v4)
+  // The Bulma film is 70 seconds, so it gets more room at the same bit rate. Its first caption is the invitation that opens it (plan v4).
+  // The Bulma closing film (59 s, design repo BULMA_CLOSING_FILM_PLAN, owner 2026-12-20) heads /blog/close-your-deal/ at the same bit rate
   for (const [film, seconds, count, mb] of [
     ['goten', 36, 9, 8],
     ['trunks', 40, 15, 8],
     ['bulma', 71, 17, 12.5],
+    ['bulma-closing', 60, 14, 10.5],
   ]) {
     const file = join(SITE, 'media', `${film}-film.mp4`)
     if (statSync(file).size > mb * 1e6) fail(`blog: the ${film} film is over ${mb} MB`)
@@ -2036,7 +2040,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
     .trim()
     .split(/\n\s*\n/)
     .slice(1)
-  if (!vtt.startsWith('WEBVTT\n') || cues.length !== 31) fail("reel: the captions are not the film's 31 narration lines (Cut 17)")
+  if (!vtt.startsWith('WEBVTT\n') || cues.length !== 41) fail("reel: the captions are not the film's 41 narration lines (Cut 18)")
   let last = 0
   cues.forEach((cue, i) => {
     const [number, timing, ...words] = cue.split('\n')

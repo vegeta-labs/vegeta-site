@@ -1,5 +1,5 @@
 {
-  "film": "Vegeta Cut 17 (wide web cut: same words; design repo d03eec0, line 4 re-take)",
+  "film": "Vegeta Cut 18 (Cut 17 plus Bulma closing; wide web cut: same words; design repo vegeta-design docs/bulma-closing-film, films/cut_18)",
   "goten": "ad7873e61594d4b77b9974d3076a0f2cc9b7057d",
   "trunks": "f8a0d5530947606ecf8fc1a99305490fe63fb85a",
   "claims": [
@@ -47,6 +47,26 @@
       "says": "The lead sees each investor's status and who it waits on",
       "module": "bulma",
       "evidence": "vendor/bulma/src/web/LeadPanel.tsx:343"
+    },
+    {
+      "says": "At closing the lead checks and confirms the final amounts that Goten worked out (the film: 'She checks every amount, and confirms.')",
+      "module": "bulma",
+      "evidence": "vendor/bulma/docs/en/operator-guide.md:122; vendor/bulma/docs/en/use/investor-guide.md:119"
+    },
+    {
+      "says": "After the company's agreement is signed, one person prepares the release sheet and someone else approves it ('Approved: the company can be paid')",
+      "module": "bulma",
+      "evidence": "vendor/bulma/docs/en/operator-guide.md:112 (the agreement stages come before paying the company); vendor/bulma/docs/en/operator-guide.md:130; window text vendor/bulma/src/web/Release.tsx:122"
+    },
+    {
+      "says": "The operator pays the company from its own bank; Bulma never moves money",
+      "module": "bulma",
+      "evidence": "vendor/bulma/docs/en/responsibilities.md:12"
+    },
+    {
+      "says": "Once the company is paid, the investor sees the final investment and shares and downloads the investment certificate",
+      "module": "bulma",
+      "evidence": "vendor/bulma/docs/en/use/investor-guide.md:119 (shares once the company is paid); vendor/bulma/docs/en/use/investor-guide.md:121 (certificate)"
     },
     {
       "says": "The team imports the investor list into Goten (a person does it; nothing is handed over automatically)",
