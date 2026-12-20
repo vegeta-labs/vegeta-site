@@ -1,6 +1,6 @@
 # Risk and verification
 
-> Trunks v0.5.0. Source: https://github.com/vegeta-labs/trunks/blob/9f80db3c131c38e1f418336b839a23583456d220/docs/en/use/risk-and-verification.md
+> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/use/risk-and-verification.md
 
 Trunks rates every email and, for bank details and identity changes, sets you a checklist that two people must complete. The rating and the checklist help you. They do not make the decision.
 

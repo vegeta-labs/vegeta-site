@@ -3,6 +3,7 @@
   "sha256": "dab87b502fc81848a7d519a34b0b28074263def7883260eed0fd0caf8e2b146a",
   "version": "0.4.0",
   "commit": "dbaf90b1f31331e61eefaa42bed476577df66063",
+  "kept": "plan 50: the Senzu Labs story uses this pack's references (BU-HFMGTC, BU-GTBER3, BU-V68WUZ, BU-QUEKC7), frozen in Goten and Trunks; later packs make new ones",
   "built_at": "2026-12-17T08:02:20.000Z",
   "manifest_sha256": "a9068f159f242fd25c3012c4fada15e2aa3b1fe3bec29ceb921f02342395d5b0",
   "files": {

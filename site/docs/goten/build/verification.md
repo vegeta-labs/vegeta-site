@@ -1,12 +1,12 @@
 # Verification
 
-> Goten v1.5.1. Source: https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/build/verification.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/build/verification.md
 
 Goten's calculations are checked in several independent ways. All the commands below run from the repository root after `npm install`. CI on the public repository runs everything except the benchmarks on every pull request and on every push to `main` and `release`; the full mutation run is a separate weekly job.
 
 The counts each check reports grow as tests are added. The figures for the current release are at the end of its entry in the [release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md); the output of each command should match them on that release's own commit; later commits may have more.
 
-The [test plan](https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/04_TEST_PLAN.md) lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.
+The [test plan](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/04_TEST_PLAN.md) lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.
 
 ## Quick checks
 
@@ -36,7 +36,7 @@ Runs the unit tests and then `scripts/check-coverage.mjs`, which reads the JSON 
 
 ## The independent oracle
 
-`scripts/oracle/` is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in [SCHEMA](https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/scripts/oracle/SCHEMA.md).
+`scripts/oracle/` is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in [SCHEMA](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/scripts/oracle/SCHEMA.md).
 
 ```bash
 npm run oracle:selfcheck
@@ -90,7 +90,7 @@ Times the engines at the size limits and writes the results to `docs/perf.md`, s
 
 1. `npm run typecheck`, `npm run lint`, `npm run coverage:check` and `npm run oracle:selfcheck`.
 2. `npm run e2e:check` if a screen changed.
-3. Walk the [sample deal](https://vegeta-ops.vercel.app/docs/goten/use/getting-started.md) by hand if a figure could have changed: £114,840.00 of receipts, £100,395.00 invested, £57,021.00 of carry and £328,479.00 to investors.
+3. Walk the [sample deal](https://vegeta-ops.vercel.app/docs/goten/use/getting-started.md) by hand if a figure could have changed: £52,240.00 of receipts in scope, £45,900.00 booked, £45,000.00 invested, £26,700.00 of carry and £151,800.00 to investors.
 4. `npm run mutation -- --files=<changed files>` for a calculation change, and the full run before you rely on it.
 
-If a rule changes, update the requirements first, then the code, the tests and, separately, the oracle. The oracle's files are in `scripts/oracle/` (`oracle.py`, `batch.py`, `selfcheck.py` and `SCHEMA.md`); whoever changes them should work from the new rule wording, the test plan and `SCHEMA.md` only. The expected figures for the sample deal are frozen in `src/lib/sample.expected.json`: if a rule change moves them, regenerate the file with `FREEZE=1 npx vitest run src/lib/sample.test.ts` only after every changed figure has been checked by hand and approved.
+If a rule changes, update the requirements first, then the code, the tests and, separately, the oracle. The oracle's files are in `scripts/oracle/` (`oracle.py`, `batch.py`, `selfcheck.py` and `SCHEMA.md`); whoever changes them should work from the new rule wording, the test plan and `SCHEMA.md` only. The expected figures for the sample deal, the Senzu Labs round, are frozen in `src/lib/sample.expected.json`, and those of test deal N (Northwind, the sample up to v1.5.x, now used only in tests) in `src/lib/northwind.expected.json`: if a rule change moves them, regenerate the file with `FREEZE=1 npx vitest run src/lib/sample.test.ts` (or `src/lib/northwind.test.ts`) only after every changed figure has been checked by hand and approved.

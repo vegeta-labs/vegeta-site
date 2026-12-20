@@ -5,17 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Upgrades and backups | Vegeta</title>
-    <meta
-      name="description"
-      content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first. Back up .env too."
-    />
+    <meta name="description" content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first." />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Upgrades and backups | Vegeta" />
-    <meta
-      property="og:description"
-      content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first. Back up .env too."
-    />
+    <meta property="og:description" content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first." />
     <meta property="og:url" content="https://vegeta-ops.vercel.app/docs/bulma/build/upgrade-and-backup/" />
     <meta property="og:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -23,10 +17,7 @@
     <meta property="og:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Upgrades and backups | Vegeta" />
-    <meta
-      name="twitter:description"
-      content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first. Back up .env too."
-    />
+    <meta name="twitter:description" content="Run these from the folder holding .env and secrets. Compose reads .env on every command, so no setting has to be exported first." />
     <meta name="twitter:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta name="twitter:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <link rel="canonical" href="https://vegeta-ops.vercel.app/docs/bulma/build/upgrade-and-backup/" />
@@ -109,15 +100,13 @@
             <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
             <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
             <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
-            <li>
-              <a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a>
-              <ul class="docs__sub">
-                <li><a href="#before-every-upgrade">Before every upgrade</a></li>
-                <li><a href="#upgrade">Upgrade</a></li>
-                <li><a href="#roll-back">Roll back</a></li>
-                <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
-              </ul>
-            </li>
+            <li><a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a><ul class="docs__sub">
+              <li><a href="#what-to-back-up">What to back up</a></li>
+              <li><a href="#before-every-upgrade">Before every upgrade</a></li>
+              <li><a href="#upgrade">Upgrade</a></li>
+              <li><a href="#roll-back">Roll back</a></li>
+              <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
+            </ul></li>
             <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
             <li><a href="/docs/bulma/build/verification/">Verification</a></li>
             <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
@@ -129,6 +118,7 @@
         </nav>
         <nav class="docs__toc" aria-label="On this page">
           <ul>
+            <li><a href="#what-to-back-up">What to back up</a></li>
             <li><a href="#before-every-upgrade">Before every upgrade</a></li>
             <li><a href="#upgrade">Upgrade</a></li>
             <li><a href="#roll-back">Roll back</a></li>
@@ -139,135 +129,150 @@
           <details class="docs__menu" data-menu>
             <summary>Bulma docs</summary>
             <nav aria-label="Bulma docs">
-              <p class="docs__group">Use it</p>
-              <ul>
-                <li><a href="/docs/bulma/">Overview</a></li>
-                <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
-                <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
-                <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
-              </ul>
-              <p class="docs__group">Run and build</p>
-              <ul>
-                <li><a href="/docs/bulma/build/">Overview</a></li>
-                <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
-                <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
-                <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
-                <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
-                <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
-                <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
-                <li>
-                  <a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a>
-                  <ul class="docs__sub">
-                    <li><a href="#before-every-upgrade">Before every upgrade</a></li>
-                    <li><a href="#upgrade">Upgrade</a></li>
-                    <li><a href="#roll-back">Roll back</a></li>
-                    <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
-                  </ul>
-                </li>
-                <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
-                <li><a href="/docs/bulma/build/verification/">Verification</a></li>
-                <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
-              </ul>
-              <p class="docs__group">Releases</p>
-              <ul>
-                <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
-              </ul>
+          <p class="docs__group">Use it</p>
+          <ul>
+            <li><a href="/docs/bulma/">Overview</a></li>
+            <li><a href="/docs/bulma/use/getting-started/">Walk the sandbox</a></li>
+            <li><a href="/docs/bulma/use/lead-guide/">Lead guide</a></li>
+            <li><a href="/docs/bulma/use/investor-guide/">Investor guide</a></li>
+          </ul>
+          <p class="docs__group">Run and build</p>
+          <ul>
+            <li><a href="/docs/bulma/build/">Overview</a></li>
+            <li><a href="/docs/bulma/build/run-and-deploy/">Run locally and deploy</a></li>
+            <li><a href="/docs/bulma/build/configuration/">Configuration reference</a></li>
+            <li><a href="/docs/bulma/build/operator-guide/">Operator guide</a></li>
+            <li><a href="/docs/bulma/build/real-mode/">What the real mode asks for</a></li>
+            <li><a href="/docs/bulma/build/responsibilities/">Who does what</a></li>
+            <li><a href="/docs/bulma/build/due-diligence/">Due-diligence note</a></li>
+            <li><a href="/docs/bulma/build/upgrade-and-backup/" aria-current="page">Upgrades and backups</a><ul class="docs__sub">
+              <li><a href="#what-to-back-up">What to back up</a></li>
+              <li><a href="#before-every-upgrade">Before every upgrade</a></li>
+              <li><a href="#upgrade">Upgrade</a></li>
+              <li><a href="#roll-back">Roll back</a></li>
+              <li><a href="#restore-on-a-fresh-machine">Restore on a fresh machine</a></li>
+            </ul></li>
+            <li><a href="/docs/bulma/build/architecture/">Architecture</a></li>
+            <li><a href="/docs/bulma/build/verification/">Verification</a></li>
+            <li><a href="/docs/bulma/build/security-model/">Security model</a></li>
+          </ul>
+          <p class="docs__group">Releases</p>
+          <ul>
+            <li><a href="/docs/bulma/release-notes/">Release notes</a></li>
+          </ul>
             </nav>
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Upgrades and backups</h1>
-          <p class="docs__version">v0.4.0</p>
+          <p class="docs__version">v0.4.1</p>
           <div class="docs__body" id="text" tabindex="-1">
-            <p>
-              Run these from the folder holding <code>.env</code> and <code>secrets</code>. Compose reads <code>.env</code> on every command, so no setting has
-              to be exported first. Back up <code>.env</code> too.
-            </p>
-            <h2 id="before-every-upgrade">Before every upgrade<a class="docs__anchor" href="#before-every-upgrade" aria-label="Link to this section">#</a></h2>
-            <ol>
-              <li>
-                <strong>Back up</strong> the database, the <code>files</code> volume (both with the expiry job stopped, see the end of this page) and the
-                <code>secrets</code> folder, and keep them apart:
-                <code
-                  >mkdir -p -m 700 ~/bulma-backups &amp;&amp; docker compose exec -T db pg_dump -U postgres -Fc bulma &gt; ~/bulma-backups/bulma-$(date
-                  +%F).dump</code
-                >
-                Check it reads back: <code>docker compose exec -T db pg_restore --list &lt; ~/bulma-backups/bulma-$(date +%F).dump | tail -1</code> A dump holds
-                accounts, password hashes and any payment details, so keep it out of this folder and out of Git.
-              </li>
-              <li>
-                <strong>Export the audit head</strong> and keep it elsewhere: <code>docker compose run --rm -T app audit head</code>. Later,
-                <code>audit check-head &lt;seq&gt; &lt;hash&gt;</code> compares the database with it. <code>audit export</code> writes the whole log to standard
-                output.
-              </li>
-              <li>
-                <strong>Check deals in progress.</strong> Read the release notes for changes to gates, warnings and calculations, and decide what they mean for
-                those deals. A live deal keeps the pack version it went live with.
-              </li>
-            </ol>
-            <h2 id="upgrade">Upgrade<a class="docs__anchor" href="#upgrade" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>git pull
+<p>Run these from the folder holding <code>.env</code> and <code>secrets</code>. Compose reads <code>.env</code> on every command, so no setting has to be exported first.</p>
+<h2 id="what-to-back-up">What to back up<a class="docs__anchor" href="#what-to-back-up" aria-label="Link to this section">#</a></h2>
+<div class="docs__table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The database</td>
+<td>Accounts, deals, payments and the audit log.</td>
+</tr>
+<tr>
+<td>The <code>files</code> volume</td>
+<td>Identity documents and deal files, encrypted. They are not in the database.</td>
+</tr>
+<tr>
+<td><code>secrets</code></td>
+<td>The keys. Without them the files and the audit log cannot be read or checked.</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>The settings.</td>
+</tr>
+<tr>
+<td><code>config/local</code></td>
+<td>The payment instructions file, if you have one. The app does not start without it once <code>deploy/compose.real.yml</code> is in use.</td>
+</tr>
+<tr>
+<td><code>deploy/compose.local.yml</code></td>
+<td>Your own Compose entries, if you have them. The app does not start without them.</td>
+</tr>
+</tbody></table></div>
+<p>Stop the expiry job while you copy, or it can delete a file between the two:</p>
+<pre tabindex="0"><code>mkdir -p -m 700 ~/bulma-backups &amp;&amp;
+STAMP=$(date +%F-%H%M%S) &amp;&amp;
+docker compose stop maintenance &amp;&amp;
+docker compose exec -T db pg_dump -U postgres -Fc bulma &gt; ~/bulma-backups/bulma-$STAMP.dump &amp;&amp;
+docker compose run --rm --no-deps -T --entrypoint tar app czf - -C /var/lib/bulma/files . &gt; ~/bulma-backups/files-$STAMP.tgz &amp;&amp;
+docker compose exec -T db pg_restore -f /dev/null &lt; ~/bulma-backups/bulma-$STAMP.dump &amp;&amp;
+tar tzf ~/bulma-backups/files-$STAMP.tgz &gt; /dev/null &amp;&amp;
+[ -f .env ] &amp;&amp; [ -f secrets/master_keys ] &amp;&amp;
+(umask 077 &amp;&amp; tar czhf ~/bulma-backups/settings-$STAMP.tgz $(ls -d .env secrets config/local deploy/compose.local.yml 2&gt;/dev/null)) &amp;&amp;
+echo &quot;The backup is made: $STAMP&quot;
+docker compose start maintenance</code></pre>
+<p>The backup is whole only if it says <code>The backup is made:</code> with its name. It has three files: the database dump, the files archive and the settings archive, with <code>.env</code>, <code>secrets</code> and, if you have them, <code>config/local</code> and <code>deploy/compose.local.yml</code>; a link among them is stored as the file it points to. The last line starts the expiry job again either way. The files are read through the app&#39;s own image, as the user the app runs as.</p>
+<p>A sandbox keeps uploaded files in memory only, so they are not in the backup and go whenever the app stops.</p>
+<p>Before it says so, it reads the dump and the files archive back. Move the settings archive somewhere else: whoever has it and the other two can read everything. A dump holds accounts, password hashes and any payment details, so keep it out of this folder and out of Git.</p>
+<h2 id="before-every-upgrade">Before every upgrade<a class="docs__anchor" href="#before-every-upgrade" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Look for files you edited</strong>: <code>git status --short</code> should show nothing. Move port changes to <code>BULMA_PORT</code> in <code>.env</code> and other entries to <a href="/docs/bulma/build/real-mode/#your-own-compose-file">your own Compose file</a>, then put the originals back with <code>git checkout -- &lt;file&gt;</code>. Otherwise Git refuses to change version, and your entries are not in the backup. Coming from 0.4.0 or earlier, do the <a href="#from-040-or-earlier">two extra steps</a> instead.</li>
+<li><strong>Back up</strong>, as above.</li>
+<li><strong>Export the audit head</strong> and keep it elsewhere: <code>docker compose run --rm -T app audit head</code>. Later, <code>audit check-head &lt;seq&gt; &lt;hash&gt;</code> compares the database with it. <code>audit export</code> writes the whole log to standard output.</li>
+<li><strong>Check deals in progress.</strong> Read the release notes for changes to gates, warnings and calculations, and decide what they mean for those deals. A live deal keeps the pack version it went live with.</li>
+</ol>
+<h2 id="upgrade">Upgrade<a class="docs__anchor" href="#upgrade" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>git fetch --tags
+git checkout v0.4.1
+docker compose config -q
 docker compose build
-docker compose up -d</code></pre>
-            <p>Migrations run on start and only go forward. Afterwards run <code>docker compose run --rm -T app audit verify</code>.</p>
-            <h2 id="roll-back">Roll back<a class="docs__anchor" href="#roll-back" aria-label="Link to this section">#</a></h2>
-            <p>
-              Migrations do not reverse. To roll back, stop the app, replace the database with the backup and start the earlier version. Restoring over the
-              newer database would leave its new tables behind:
-            </p>
-            <pre tabindex="0"><code>docker compose stop app maintenance
-docker compose exec -T db dropdb -U postgres --force bulma
-docker compose exec -T db createdb -U postgres bulma
-docker compose exec -T db pg_restore -U postgres --exit-on-error -d bulma &lt; ~/bulma-backups/bulma-YYYY-MM-DD.dump
-docker run --rm -e OWNER=&quot;$(id -u):$(id -g)&quot; -v bulma_files:/data -v ~/bulma-backups:/backup alpine sh -c 'find /data -mindepth 1 -delete &amp;&amp; tar xzf /backup/files-YYYY-MM-DD.tgz -C /data &amp;&amp; chown -R &quot;$OWNER&quot; /data'
-git checkout &lt;earlier tag&gt;
-docker compose build &amp;&amp; docker compose up -d</code></pre>
-            <p>
-              Use the database dump and the files archive from the same backup: the database says which documents exist, the volume holds them. The files must
-              belong to <code>BULMA_UID:BULMA_GID</code>; the command assumes that is you, so if <code>.env</code> says otherwise, use those values for
-              <code>OWNER</code>.
-            </p>
-            <p>
-              Anything recorded after the backup is lost, so compare against the exported audit head and re-enter it. Then open a document on an entity, and
-              <code>docker compose run --rm -T app audit verify</code>: the audit check does not look at the files.
-            </p>
-            <h2 id="restore-on-a-fresh-machine">
-              Restore on a fresh machine<a class="docs__anchor" href="#restore-on-a-fresh-machine" aria-label="Link to this section">#</a>
-            </h2>
-            <p>
-              A dump holds the grants but not the database roles they name, so create the roles first. Use the same <code>secrets</code> and <code>.env</code>,
-              with <code>BULMA_UID</code> and <code>BULMA_GID</code> set to your user on this machine.
-            </p>
-            <pre tabindex="0"><code>docker compose up -d db
-docker compose run --rm -T migrate migrate --roles-only
-docker compose exec -T db pg_restore -U postgres --exit-on-error -d bulma &lt; ~/bulma-backups/bulma-YYYY-MM-DD.dump
-docker run --rm -e OWNER=&quot;$(id -u):$(id -g)&quot; -v bulma_files:/data -v ~/bulma-backups:/backup alpine sh -c 'tar xzf /backup/files-YYYY-MM-DD.tgz -C /data &amp;&amp; chown -R &quot;$OWNER&quot; /data'
 docker compose up -d
 docker compose run --rm -T app audit verify</code></pre>
-            <p>
-              The archive keeps the owner from the old machine, and the app and the expiry job cannot write to or delete files they do not own, hence the
-              <code>chown</code>. Afterwards open a document on an entity and upload one: the audit check does not look at the files.
-            </p>
-            <p>
-              Identity documents are in the <code>files</code> volume, not the database, so a backup is both. Stop the expiry job while you take it, or it can
-              delete a file between the two:
-            </p>
-            <pre tabindex="0"><code>docker compose stop maintenance
-docker compose exec -T db pg_dump -U postgres -Fc bulma &gt; ~/bulma-backups/bulma-YYYY-MM-DD.dump
-docker run --rm -v bulma_files:/data -v ~/bulma-backups:/backup alpine tar czf /backup/files-YYYY-MM-DD.tgz -C /data .
-docker compose start maintenance</code></pre>
-            <p>
-              The volume is <code>bulma_files</code> because the compose file names the project <code>bulma</code>, whatever the folder is called. If you start
-              it under another project name (<code>-p</code> or <code>COMPOSE_PROJECT_NAME</code>), use that name instead of <code>bulma</code>;
-              <code>docker volume ls</code> shows it. The files are encrypted, so they need the same keys.
-            </p>
-            <p>
-              The master keys and HMAC key in <code>secrets</code> are needed to verify the log and read encrypted data, so a backup without them is not a full
-              backup. Test this before you need it, on a separate machine.
-            </p>
+<p>Use the tag of the version you want. <code>docker compose config -q</code> prints nothing when Compose can read your settings and Compose files. It does not check that the files in <code>secrets</code> and <code>config/local</code> are there. Migrations run on start and only go forward. If you use a proxy, <a href="/docs/bulma/build/run-and-deploy/#the-address-of-your-proxy">compare its address</a> with <code>TRUST_PROXY</code>.</p>
+<h3 id="from-040-or-earlier">From 0.4.0 or earlier<a class="docs__anchor" href="#from-040-or-earlier" aria-label="Link to this section">#</a></h3>
+<p>Do these before the backup, in this order. Do not run <code>docker compose up</code> until you have the new version: 0.4.0 does not know <code>BULMA_PORT</code>. The backup commands are safe.</p>
+<ol>
+<li><strong>If <code>COMPOSE_FILE</code> in <code>.env</code> has <code>deploy/compose.real.yml</code></strong>, run <code>ls -ld config/local/payment-instructions.json</code>.<ul>
+<li>A file: go on.</li>
+<li>A folder (the line starts with <code>d</code>): Docker made it because the file was missing. Remove it with <code>rmdir</code> (on Linux it may belong to root: <code>sudo rmdir</code>) and put the real file there.</li>
+<li>Nothing there: put the file back. If the instance is still a sandbox and you have no file yet, take <code>deploy/compose.real.yml</code> out of <code>COMPOSE_FILE</code> until you do.</li>
+</ul>
+</li>
+<li><strong>If <code>git status --short</code> lists files</strong>, move your changes out of them:<ul>
+<li>a port you changed in <code>docker-compose.yml</code> goes to <code>.env</code>, for example <code>BULMA_PORT=8090</code>;</li>
+<li>entries you added to <code>deploy/compose.real.yml</code> go to <code>deploy/compose.local.yml</code>, and that file goes at the end of <code>COMPOSE_FILE</code>. See <a href="/docs/bulma/build/real-mode/#your-own-compose-file">your own Compose file</a>.</li>
+<li>Then <code>git checkout -- docker-compose.yml deploy/compose.real.yml</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Pages that were open during the upgrade ask to be reloaded when you send the operator profile from them.</p>
+<h2 id="roll-back">Roll back<a class="docs__anchor" href="#roll-back" aria-label="Link to this section">#</a></h2>
+<p>Migrations do not reverse. To roll back, restore the backup made before the upgrade on another machine, at the earlier version, as <a href="#restore-on-a-fresh-machine">below</a>, using the tag of that version. Nothing on the machine in use is changed, so it is still there if anything goes wrong.</p>
+<ol>
+<li>Stop the instance in use: <code>docker compose stop</code> on its machine. Its database, files and settings stay as they are. Stop it first, so the two never both send mail or run the expiry job.</li>
+<li>On the new machine, restore the backup with the earlier version&#39;s tag, and set up HTTPS in front of it as on the old machine (<a href="/docs/bulma/build/run-and-deploy/#a-reverse-proxy">a reverse proxy</a>): the app listens only on that machine&#39;s own address. Check it: the restore ends with <code>audit verify</code>; in the real mode, also open a document on an entity that was there before the backup.</li>
+<li>Point your DNS at the new machine.</li>
+</ol>
+<p>Anything recorded after the backup is not in the restored database: compare against the exported audit head and re-enter it. To go back, stop the new instance, run <code>docker compose start</code> on the old machine and point the DNS back. Remove the old instance only once you are sure.</p>
+<p>Version 0.4.0 does not know <code>BULMA_PORT</code>: it listens on port 8080.</p>
+<h2 id="restore-on-a-fresh-machine">Restore on a fresh machine<a class="docs__anchor" href="#restore-on-a-fresh-machine" aria-label="Link to this section">#</a></h2>
+<p>Get the code at the same version (<a href="/docs/bulma/build/run-and-deploy/#start-an-instance">clone and checkout</a>), and put <code>.env</code>, <code>secrets</code>, <code>config/local</code> and <code>deploy/compose.local.yml</code> from the backup in its folder: <code>tar xzf ~/bulma-backups/settings-YYYY-MM-DD-HHMMSS.tgz</code>. In <code>.env</code>, set <code>BULMA_UID</code> and <code>BULMA_GID</code> to your user on this machine. If <code>.env</code> sets <code>COMPOSE_PROJECT_NAME</code>, write that name in place of <code>bulma</code> in <code>bulma_files</code> below.</p>
+<p><strong>If this is only a rehearsal</strong>, do it on another machine. On the machine that runs the live instance, these commands would act on its containers, its volumes and its data, because both are called <code>bulma</code>. And take both <code>SMTP_SETTINGS_FILE</code> and <code>SMTP_PASSWORD_FILE</code> out of the copy&#39;s <code>.env</code> before you start it. Mail that was waiting when the backup was made would otherwise go out twice. Leaving only the password setting stops the start.</p>
+<p>Build first: nothing below builds the image. A dump holds the grants but not the database roles they name, so the roles are created before it is read.</p>
+<pre tabindex="0"><code>docker compose build app
+docker compose up -d db
+docker compose run --rm -T migrate migrate --roles-only
+docker compose exec -T db pg_restore -U postgres --exit-on-error -d bulma &lt; ~/bulma-backups/bulma-YYYY-MM-DD-HHMMSS.dump
+docker run --rm -e OWNER=&quot;$(id -u):$(id -g)&quot; -v bulma_files:/data -v ~/bulma-backups:/backup alpine sh -c 'tar xzf /backup/files-YYYY-MM-DD-HHMMSS.tgz -C /data &amp;&amp; chown -R &quot;$OWNER&quot; /data'
+docker compose up -d
+docker compose run --rm -T app audit verify</code></pre>
+<p>The archive keeps the owner from the old machine, and the app and the expiry job cannot write to or delete files they do not own, hence the <code>chown</code>. Compose may warn that the volume <code>bulma_files</code> was not created by Compose; that is the line above, and it is harmless.</p>
+<p>Afterwards <a href="/docs/bulma/build/run-and-deploy/#the-address-of-your-proxy">set <code>TRUST_PROXY</code> again</a>, because the network is new. Then open a document on an entity and upload one: the audit check does not look at the files.</p>
+<p>Test this on a separate machine before you need it.</p>
+
           </div>
-          <p class="docs__next">
-            <a href="/docs/bulma/build/architecture/">Next: Architecture <span class="arrow" aria-hidden="true">→</span></a>
-          </p>
+          <p class="docs__next"><a href="/docs/bulma/build/architecture/">Next: Architecture <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </main>

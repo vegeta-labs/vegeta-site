@@ -1,43 +1,21 @@
-// Plan 22: the blogs' worked examples, computed with the pinned public code (vendor/goten, vendor/trunks).
+// Plan 22, plan 50 §3: the blogs' worked example is the Senzu Labs round, computed with the pinned public code
+// (vendor/goten, vendor/trunks) from site-src/senzu.json and the allocation request Bulma exports
+// (site-src/demos-goten-handoff.json), and compared with senzu.json: the code's own results and the agreed figures must match.
 // `node scripts/blog-example.mjs` prints the results as JSON; `--write` saves them to site-src/blog-example.json, which
-// scripts/check-site.mjs recomputes and compares. Nothing here is written by hand except the inputs below.
+// scripts/check-site.mjs recomputes and compares. Nothing here is written by hand except which lines and emails are followed.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 
-export const INPUT = {
-  asOf: '2026-10-16',
-  thresholdDays: 10,
-  feeBasis: 'deducted',
-  feeBps: 300,
-  minimum: 100000,
-  priceMicros: 1000000,
-  // pence; the film's six investors
-  people: [
-    ['sen-1', 'Son Goku', 'SEN-001', 1000000],
-    ['sen-2', 'Krillin', 'SEN-002', 500000],
-    ['sen-3', 'Piccolo', 'SEN-003', 200000],
-    ['sen-4', 'Android 18', 'SEN-004', 300000],
-    ['sen-5', 'Yamcha', 'SEN-005', 100000],
-    ['sen-6', 'Tien', 'SEN-006', 400000],
-  ],
-  // Piccolo's payment carries no reference: the uncertain receipt the article follows
-  bank: [
-    ['t1', 'S GOKU', 'SEN-001', 1000000],
-    ['t2', 'K RILLIN', 'SEN-002', 500000],
-    ['t3', 'PICCOLO', '', 200000],
-    ['t4', 'A18', 'SEN-004', 300000],
-    ['t5', 'YAMCHA', 'SEN-005', 100000],
-    ['t6', 'T SHIN', 'SEN-006', 400000],
-  ],
-  uncertain: { line: 't3', commitment: 'sen-3' },
-  exit: { proceeds: 9000000, exitCosts: 150000, years100: 500, carry: { mode: 'fixed', k: 2000, h: 800, c: 10000 } },
-}
+// the receipt a person confirms, and the two lines a person marks as not part of this deal (Goten's sample review)
+export const FOLLOW = { uncertain: { line: 'b03', commitment: 's01' }, notInDeal: ['b02', 'b04'], exact: 'b01', reply: 'E3002', evidence: 'E3003' }
 
-/** Runs the pinned code on INPUT. toolkit and inbox are the source directories. */
-export function computeExample(toolkit = 'vendor/goten', inbox = 'vendor/trunks') {
+/** Runs the pinned code on the Senzu round. goten and trunks are the source directories. */
+export function computeExample(goten = 'vendor/goten', trunks = 'vendor/trunks') {
+  const senzu = JSON.parse(readFileSync('site-src/senzu.json', 'utf8'))
+  const handoffText = readFileSync('site-src/demos-goten-handoff.json', 'utf8')
   const scratch = mkdtempSync(join(tmpdir(), 'blog-example-'))
   try {
     const lib = (root, file) => JSON.stringify(resolve(root, 'src/lib', file))
@@ -45,19 +23,23 @@ export function computeExample(toolkit = 'vendor/goten', inbox = 'vendor/trunks'
     writeFileSync(
       entry,
       `
-      import {reconcile, decide, handoffToAllocation} from ${lib(toolkit, 'reconcile.ts')};
-      import {allocate} from ${lib(toolkit, 'allocation.ts')};
-      import {distribute} from ${lib(toolkit, 'waterfall.ts')};
-      import {selectTemplate, checkTemplate} from ${lib(inbox, 'draft.ts')};
-      import {computeRisk, hasPressure, PRESSURE_WORDS} from ${lib(inbox, 'risk.ts')};
-      globalThis.engines = {reconcile, decide, handoffToAllocation, allocate, distribute, selectTemplate, checkTemplate, computeRisk, hasPressure, PRESSURE_WORDS};
+      import {reconcile, decide, handoffToAllocation} from ${lib(goten, 'reconcile.ts')};
+      import {allocate} from ${lib(goten, 'allocation.ts')};
+      import {parseRequest} from ${lib(goten, 'handoff.ts')};
+      import {distribute} from ${lib(goten, 'waterfall.ts')};
+      import {selectTemplate, checkTemplate, fill, formatMoney} from ${lib(trunks, 'draft.ts')};
+      import {computeRisk, hasPressure, PRESSURE_WORDS} from ${lib(trunks, 'risk.ts')};
+      globalThis.engines = {reconcile, decide, handoffToAllocation, allocate, parseRequest, distribute, selectTemplate, checkTemplate, fill, formatMoney,
+        computeRisk, hasPressure, PRESSURE_WORDS};
     `,
     )
     const bundle = join(scratch, 'bundle.js')
     execFileSync('npx', ['--no-install', 'rolldown', entry, '-f', 'iife', '-o', bundle], { stdio: 'pipe' })
     const box = {}
     runInNewContext(readFileSync(bundle, 'utf8'), { globalThis: box }, { timeout: 5000 })
-    return run(box.engines, parseTemplates(readFileSync(join(inbox, 'config/default/templates.yaml'), 'utf8')))
+    // the demo pack is built with Trunks' eval configuration: its deployment name signs every reply
+    const deployment = /^\s+name: (.+)$/m.exec(readFileSync(join(trunks, 'eval/config/deployment.yaml'), 'utf8'))?.[1].trim()
+    return run(box.engines, parseTemplates(readFileSync(join(trunks, 'config/default/templates.yaml'), 'utf8')), senzu, handoffText, deployment)
   } finally {
     rmSync(scratch, { recursive: true, force: true })
   }
@@ -82,48 +64,113 @@ function parseTemplates(text) {
     })
 }
 
-function run(
-  { reconcile, decide, handoffToAllocation, allocate, distribute, selectTemplate, checkTemplate, computeRisk, hasPressure, PRESSURE_WORDS },
-  templateDefs,
-) {
-  const i = INPUT
-  const commitments = i.people.map(([id, name, reference, cashDue]) => ({ id, name, email: `${id}@example.test`, reference, cashDue, scheme: 'none' }))
-  const lines = i.bank.map(([id, payer, reference, amount]) => ({ id, txnId: id, date: '2026-10-07', amount, payer, reference }))
-  const rec = (decisions) => reconcile({ commitments, lines, decisions, asOf: i.asOf, thresholdDays: i.thresholdDays }).result
-  const before = rec({})
-  const uncertainLine = lines.find((l) => l.id === i.uncertain.line)
-  const after = rec({
-    [uncertainLine.id]: decide(
-      uncertainLine,
-      commitments.find((c) => c.id === i.uncertain.commitment),
-    ),
-  })
-  const blocked = handoffToAllocation(before)
-  const handoff = handoffToAllocation(after)
-  if (!handoff.ok) throw new Error(handoff.reason)
-  const close = allocate({
-    feeBasis: i.feeBasis,
-    minimum: i.minimum,
-    cap: null,
-    priceMicros: i.priceMicros,
-    fees: [{ id: 'f1', label: 'Investor fee', kind: 'percent', value: i.feeBps, payer: 'investors' }],
-    investors: handoff.value.investors,
-  })
-  if (!close.result) throw new Error('allocation failed: ' + JSON.stringify(close))
-  const holdings = close.result.rows.filter((r) => r.invested > 0).map((r) => ({ id: r.id, name: r.name, capital: r.invested }))
-  const exit = distribute({ holdings, ...i.exit })
-  if (!exit.result) throw new Error('distribution failed: ' + JSON.stringify(exit))
+const shares = (micro) => (micro === null ? null : `${micro / 1000000n}.${String(micro % 1000000n).padStart(6, '0')}`)
 
+function run(e, templateDefs, S, handoffText, deployment) {
+  const problems = []
+  const same = (what, a, b) => {
+    if (JSON.stringify(a) !== JSON.stringify(b)) problems.push(`${what}: the code gives ${JSON.stringify(a)}, senzu.json ${JSON.stringify(b)}`)
+  }
+
+  // ---- reconciliation: the bank lines, then a person's three decisions
+  const commitments = S.investors.map((i) => ({ id: i.id, name: i.name, email: i.email, reference: i.reference, cashDue: i.cashDue, scheme: i.scheme }))
+  const lines = S.bank.map((l) => ({ id: l.id, txnId: l.id, date: l.date, amount: l.amount, payer: l.payer, reference: l.reference }))
+  const rec = (decisions) => e.reconcile({ commitments, lines, decisions, asOf: S.deal.asOf, thresholdDays: S.deal.agedThresholdDays }).result
+  const before = rec({})
+  const at = (id) => lines.find((l) => l.id === id)
+  const decisions = {
+    [FOLLOW.uncertain.line]: e.decide(
+      at(FOLLOW.uncertain.line),
+      commitments.find((c) => c.id === FOLLOW.uncertain.commitment),
+    ),
+    ...Object.fromEntries(FOLLOW.notInDeal.map((id) => [id, e.decide(at(id), null)])),
+  }
+  const after = rec(decisions)
+  const blocked = e.handoffToAllocation(before)
+  const handoff = e.handoffToAllocation(after)
+  if (!handoff.ok) throw new Error(handoff.reason)
+  same('booked before the review', before.totals.booked, S.reconciliation.beforeReview.booked)
+  same('booked after the review', after.totals.booked, S.reconciliation.afterReview.booked)
+  same('not booked before the review', before.totals.unbooked, S.reconciliation.beforeReview.notBooked)
+  same('not booked after the review', after.totals.unbooked, S.reconciliation.afterReview.notBooked)
+  same('cash due', after.totals.cashDue, S.reconciliation.afterReview.cashDueTotal)
+  for (const i of S.investors) {
+    const c = after.commitments.find((y) => y.commitment.id === i.id)
+    same(`${i.name}'s receipts`, [c?.received, c?.status], [i.received, i.reconcileStatus])
+  }
+  for (const i of S.investors) same(`${i.name}'s amount handed off`, handoff.value.investors.find((h) => h.id === i.id)?.received, i.handedOff)
   const line = (r, id) => {
-    const l = r.lines.find((x) => x.line.id === id)
+    const l = r.lines.find((y) => y.line.id === id)
     return {
       status: l.status,
-      candidates: (l.candidates ?? []).map((c) => ({ name: commitments.find((x) => x.id === c.commitmentId)?.name, score: c.score, reasons: c.reasons })),
+      candidates: (l.candidates ?? []).map((c) => ({ name: commitments.find((y) => y.id === c.commitmentId)?.name, score: c.score, reasons: c.reasons })),
     }
   }
-  // Trunks: one payment_query, sender authenticated and entitled, risk not raised, then the other conditions
-  const templates = new Map(templateDefs.map((t) => [t.id, checkTemplate(t).meta]))
-  const bodies = Object.fromEntries(templateDefs.map((t) => [t.id, t.body]))
+
+  // ---- the close: the allocation request Bulma exports (Yamcha's decision, the cap, the minimum, the platform fee the lead pays)
+  const request = e.parseRequest(handoffText, { currency: S.deal.currency, currencyLocked: false, hash: null })
+  if (!request.ok) throw new Error('the Bulma hand-off is refused: ' + request.errors.join('; '))
+  const close = e.allocate(request.value.input)
+  if (!close.ok) throw new Error('allocation failed: ' + JSON.stringify(close))
+  const t = close.result.totals
+  const totals = { ...t, platformFee: t.platformFee && { ...t.platformFee } }
+  same('total received', t.received, S.allocation.received)
+  same('total invested', t.invested, S.allocation.totalInvested)
+  same('investor fees', t.investorFees, S.allocation.investorFees)
+  same('wire to the company', t.wire, S.allocation.wire)
+  same('platform fee', [t.platformFee?.amount, t.platformFee?.payer], [S.allocation.platformFee, S.allocation.platformFeePayer])
+  same(
+    'refunds, company fees, lead invoice',
+    [t.refunds, t.companyFees, t.leadInvoice],
+    [S.allocation.refunds, S.allocation.companyFees, S.allocation.leadInvoice],
+  )
+  const closeRows = close.result.rows.map((r) => ({
+    name: r.name,
+    received: r.received,
+    fees: r.feesTotal,
+    invested: r.invested,
+    refund: r.refund,
+    shares: shares(r.microShares),
+  }))
+  for (const i of S.investors) {
+    const r = closeRows.find((y) => y.name === i.name)
+    same(`${i.name}'s allocation`, [r?.received, r?.fees, r?.invested, r?.refund, r?.shares], [i.handedOff, i.leadFee, i.invested, i.refund, i.shares])
+  }
+
+  // ---- the exit: the invested amounts and the agreed exit terms
+  const holdings = close.result.rows.filter((r) => r.invested > 0).map((r) => ({ id: r.id, name: r.name, capital: r.invested }))
+  const x = S.exit
+  const terms = {
+    proceeds: x.proceeds,
+    exitCosts: x.exitCosts,
+    years100: Math.round(x.years * 100),
+    carry: { mode: 'fixed', k: x.carryPercent * 100, h: x.hurdlePercent * 100, c: x.catchUpPercent * 100 },
+  }
+  const exit = e.distribute({ holdings, ...terms })
+  if (!exit.ok) throw new Error('distribution failed: ' + JSON.stringify(exit))
+  same('carry', exit.result.carry, x.carry)
+  same('to investors', exit.result.investorsTotal, x.investorsTotal)
+  same('exit costs paid', exit.result.costsPaid, x.exitCosts)
+  same(
+    'the exit steps',
+    exit.result.steps.map((s) => [s.toInvestors, s.toLead]),
+    [
+      [x.returnOfCapital, 0],
+      [x.hurdlePaid, 0],
+      [0, x.catchUpToLead],
+      [x.residualToInvestors, x.residualToLead],
+    ],
+  )
+  same('the split', x.residualToInvestors + x.residualToLead, x.residual)
+  same('distributable', x.proceeds - x.exitCosts, x.distributable)
+  for (const i of S.investors) same(`${i.name}'s exit capital`, exit.result.rows.find((r) => r.name === i.name)?.capital, i.exit.capital)
+  for (const i of S.investors) same(`${i.name}'s distribution`, exit.result.rows.find((r) => r.name === i.name)?.distribution, i.exit.distribution)
+
+  // ---- Trunks: the reply to Son Goku, chosen by the rules and filled by Trunks' own fill(), against the demo's own draft
+  const templates = new Map(templateDefs.map((d) => [d.id, e.checkTemplate(d).meta]))
+  const defs = Object.fromEntries(templateDefs.map((d) => [d.id, d]))
+  const replyCase = S.emails.find((m) => m.id === FOLLOW.reply)
+  const who = S.investors.find((i) => i.reference === replyCase.reference)
   const q = {
     adopted: ['payment_query'],
     classes: [{ id: 'payment_query', risk_floor: 'medium' }],
@@ -131,13 +178,38 @@ function run(
     templates,
     mayDisclose: true,
     linkedCommitment: true,
-    ledger: 'received',
+    ledger: who.received >= who.cashDue ? 'received' : 'not_received',
     payment: null,
-    receivedDate: '2026-10-16', // a Friday
+    receivedDate: replyCase.receivedAt.slice(0, 10),
     holidays: new Set(),
   }
+  const chosen = e.selectTemplate(q).template
+  const money = (minor) => e.formatMoney(minor, S.deal.currency)
+  const values = {
+    contact_name: who.name,
+    investor_name: who.name,
+    deal_name: S.deal.name,
+    reference: who.reference,
+    cash_due: money(who.cashDue),
+    currency: S.deal.currency,
+    received_amount: money(who.received),
+    outstanding_amount: money(Math.max(0, who.cashDue - who.received)),
+    deployment_name: deployment,
+  }
+  const reply = { template: chosen, subject: e.fill(defs[chosen].subject, values).text, text: e.fill(defs[chosen].body, values).text.trim() }
+  same('the reply template', chosen, replyCase.reply.template)
+  same('the reply subject', reply.subject, replyCase.reply.subject)
+  same('the reply text', reply.text, replyCase.reply.text.trim())
+  same('the reply recipient', replyCase.reply.to, who.email)
+  const evidence = S.emails.find((m) => m.id === FOLLOW.evidence)
+  const payer = S.investors.find((i) => i.reference === evidence.reference)
+  if (problems.length) throw new Error('the worked example and senzu.json disagree:\n- ' + problems.join('\n- '))
+
+  // the general conditions the article lists (one payment_query, sender authenticated and entitled, risk not raised)
+  const generic = { ...q, ledger: 'received', receivedDate: '2026-10-16' } // a Friday
+  const pick = (over) => e.selectTemplate({ ...generic, ...over }).template
   const risk = (over) =>
-    computeRisk({
+    e.computeRisk({
       classes: q.classes,
       labels: ['payment_query'],
       signals: {},
@@ -148,42 +220,35 @@ function run(
       attachmentBlockedOrOverLimit: false,
       pressure: false,
       plannedCloseDate: null,
-      receivedDate: q.receivedDate,
+      receivedDate: generic.receivedDate,
       holidays: q.holidays,
       ...over,
     }).level
-  const pick = (over) => selectTemplate({ ...q, ...over }).template
   return {
     goten: {
-      before: {
-        booked: before.totals?.booked ?? null,
-        unbooked: before.totals?.unbooked ?? null,
-        pending: before.pendingSuggestions,
-        handoffBlocked: !blocked.ok,
-      },
-      uncertainBefore: line(before, 't3'),
-      exactMatch: line(before, 't1'),
+      before: { booked: before.totals.booked, unbooked: before.totals.unbooked, pending: before.pendingSuggestions, handoffBlocked: !blocked.ok },
+      exact: { line: at(FOLLOW.exact), result: line(before, FOLLOW.exact) },
+      uncertain: { line: at(FOLLOW.uncertain.line), before: line(before, FOLLOW.uncertain.line), after: line(after, FOLLOW.uncertain.line) },
+      notInDeal: FOLLOW.notInDeal.map((id) => ({ line: at(id), before: line(before, id).status, after: line(after, id).status })),
+      // the same exact-match line twice, with no bank transaction id: a suspected duplicate waits for a person
       duplicate: (() => {
-        const twin = { ...lines[0], txnId: null }
-        const r = reconcile({
+        const twin = { ...at(FOLLOW.exact), txnId: null }
+        const r = e.reconcile({
           commitments,
           lines: [
             { ...twin, id: 'a' },
             { ...twin, id: 'b' },
           ],
           decisions: {},
-          asOf: i.asOf,
-          thresholdDays: i.thresholdDays,
+          asOf: S.deal.asOf,
+          thresholdDays: S.deal.agedThresholdDays,
         }).result
         return r.lines.map((l) => l.status)
       })(),
-      uncertainAfter: line(after, 't3'),
-      after: { booked: after.totals?.booked ?? null, unbooked: after.totals?.unbooked ?? null, pending: after.pendingSuggestions },
-      close: {
-        rows: close.result.rows.map((r) => ({ name: r.name, received: r.received, fees: r.feesTotal, invested: r.invested, refund: r.refund })),
-        totals: close.result.totals,
-      },
+      after: { booked: after.totals.booked, unbooked: after.totals.unbooked, pending: after.pendingSuggestions },
+      close: { rows: closeRows, totals },
       exit: {
+        terms,
         steps: exit.result.steps.map((s) => ({ label: s.label, toInvestors: s.toInvestors, toLead: s.toLead })),
         capital: exit.result.capital,
         costsPaid: exit.result.costsPaid,
@@ -193,6 +258,20 @@ function run(
       },
     },
     trunks: {
+      reply: { case: FOLLOW.reply, to: replyCase.reply.to, ...reply },
+      evidence: {
+        case: FOLLOW.evidence,
+        from: evidence.fromName,
+        source: evidence.evidence[0].source,
+        amount: money(evidence.evidence[0].amount),
+        valueDate: evidence.evidence[0].valueDate,
+        uetr: evidence.uetrs[0],
+        reference: evidence.reference,
+        ledger: evidence.ledger,
+        received: money(payer.received),
+        cashDue: money(payer.cashDue),
+        reply: { template: evidence.reply.template, text: evidence.reply.text.trim() },
+      },
       paidInFull: pick({}),
       recentPayment: pick({ ledger: 'not_received', payment: { status: 'ok', date: '2026-10-12' } }), // four working days
       oldPayment: pick({ ledger: 'not_received', payment: { status: 'ok', date: '2026-10-09' } }), // five working days
@@ -201,17 +280,17 @@ function run(
       noCommitment: pick({ linkedCommitment: false, ledger: null }),
       notEntitled: pick({ mayDisclose: false }),
       riskRaised: pick({ risk: 'high' }),
-      unclassified: selectTemplate({ ...q, adopted: [], classes: [] }).template,
+      unclassified: e.selectTemplate({ ...generic, adopted: [], classes: [] }).template,
       risk: {
         plain: risk({}),
-        today: risk({ pressure: hasPressure(['I paid today']) }),
-        urgent: risk({ pressure: hasPressure(['This is urgent']) }),
+        today: risk({ pressure: e.hasPressure(['I paid today']) }),
+        urgent: risk({ pressure: e.hasPressure(['This is urgent']) }),
         closeIn3: risk({ plannedCloseDate: '2026-10-21' }),
         closeIn4: risk({ plannedCloseDate: '2026-10-22' }),
       },
-      words: PRESSURE_WORDS.filter((w) => ['today', 'urgent'].includes(w)),
+      words: e.PRESSURE_WORDS.filter((w) => ['today', 'urgent'].includes(w)),
       bodies: Object.fromEntries(
-        ['payment_received', 'payment_wait', 'payment_need_evidence', 'payment_need_reference', 'safe_ack'].map((id) => [id, bodies[id]]),
+        ['payment_received', 'payment_wait', 'payment_need_evidence', 'payment_need_reference', 'safe_ack'].map((id) => [id, defs[id].body]),
       ),
     },
   }

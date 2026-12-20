@@ -1,0 +1,2396 @@
+{
+ "about": "The Senzu Labs round as Bulma, Goten and Trunks have it (plan 50 §1.5). Written by scripts/senzu-standard.mjs from the pinned packs and Goten; do not edit. Money in pence, shares as Goten shows them (six decimals), dates YYYY-MM-DD. Articles, figures, films and checks read this file only.",
+ "sources": {
+  "bulma": {
+   "pack": "bulma-demo-v0.4.0.tar.gz",
+   "sha256": "dab87b502fc81848a7d519a34b0b28074263def7883260eed0fd0caf8e2b146a",
+   "commit": "dbaf90b1f31331e61eefaa42bed476577df66063",
+   "recordedAt": "2026-11-02T10:00:00.000Z",
+   "kept": "plan 50: the Senzu Labs story uses this pack's references (BU-HFMGTC, BU-GTBER3, BU-V68WUZ, BU-QUEKC7), frozen in Goten and Trunks; later packs make new ones"
+  },
+  "goten": {
+   "ref": "b9dfa69b592cb3b372372413153a717aa0cd5ddf",
+   "sample": "6a7e96f04fe4ce3f5996e374410b8e322b178f325d6227481aadb4cd3ba7fd07",
+   "oracle": "05c6c9e6ef9bd58ccbcd4db7ef6cfb7a6d465a32221d4a8fd1d700f077a4d2ba",
+   "app": "fe9a7cc8940762aadcf0227e0cd21c58ed513f21da5bd5ddff420aa4897d7002"
+  },
+  "trunks": {
+   "pack": "trunks-demo-v0.5.1.tar.gz",
+   "sha256": "138fd02c84cd96bdd51b51a6a289e31e8396e904b8c61cfe78cc8421b8819b39",
+   "commit": "3d366394c7c9461c278197351ef45bf568ccdf17",
+   "ref": "3d366394c7c9461c278197351ef45bf568ccdf17"
+  }
+ },
+ "deal": {
+  "name": "Senzu Labs round",
+  "company": "Senzu Labs Ltd",
+  "companyContact": "Korin",
+  "currency": "GBP",
+  "structure": "uk_bare_trust",
+  "preMoney": 400000000,
+  "sharePriceMicros": 1500000,
+  "cap": 25000000,
+  "minimum": 100000,
+  "targetClose": "2027-01-26",
+  "asOf": "2026-11-13",
+  "agedThresholdDays": 10,
+  "leadFee": {
+   "bps": 200,
+   "basis": "onTop",
+   "payer": "investors",
+   "bulma": "2.00% added on top of the commitment"
+  },
+  "platformFee": {
+   "bps": 500,
+   "minimum": 50000,
+   "maximum": 2500000,
+   "payer": "lead"
+  },
+  "carry": "20.00%"
+ },
+ "investors": [
+  {
+   "id": "s01",
+   "name": "Son Goku",
+   "email": "son.goku@investors.example",
+   "reference": "BU-HFMGTC",
+   "scheme": "none",
+   "commitment": 1000000,
+   "cashDue": 1020000,
+   "bulmaStatus": {
+    "at": "2026-11-02T10:00:00.000Z",
+    "status": "to_pay",
+    "held": 0
+   },
+   "lines": [
+    {
+     "id": "b03",
+     "date": "2026-11-04",
+     "amount": 1020000,
+     "payer": "SON GOKU",
+     "reference": "",
+     "status": "confirmed"
+    }
+   ],
+   "received": 1020000,
+   "reconcileStatus": "paid",
+   "outstanding": 0,
+   "handedOff": 1020000,
+   "invested": 1000000,
+   "leadFee": 20000,
+   "refund": 0,
+   "shares": "6666.666666",
+   "exit": {
+    "capital": 1000000,
+    "distribution": 3373333,
+    "gain": 2373333,
+    "multiple": "3.37"
+   }
+  },
+  {
+   "id": "s02",
+   "name": "Yamcha",
+   "email": "yamcha@investors.example",
+   "reference": "BU-GTBER3",
+   "scheme": "none",
+   "commitment": 2500000,
+   "cashDue": 2550000,
+   "bulmaStatus": {
+    "at": "2026-11-02T10:00:00.000Z",
+    "status": "to_sign",
+    "held": 0
+   },
+   "lines": [
+    {
+     "id": "b06",
+     "date": "2026-11-09",
+     "amount": 1530000,
+     "payer": "YAMCHA",
+     "reference": "BU-GTBER3",
+     "status": "auto"
+    }
+   ],
+   "received": 1530000,
+   "reconcileStatus": "partial",
+   "outstanding": 1020000,
+   "handedOff": 1530000,
+   "invested": 1500000,
+   "leadFee": 30000,
+   "refund": 0,
+   "shares": "10000.000000",
+   "exit": {
+    "capital": 1500000,
+    "distribution": 5060000,
+    "gain": 3560000,
+    "multiple": "3.37"
+   }
+  },
+  {
+   "id": "s03",
+   "name": "Krillin",
+   "email": "krillin@investors.example",
+   "reference": "BU-V68WUZ",
+   "scheme": "none",
+   "commitment": 500000,
+   "cashDue": 510000,
+   "bulmaStatus": {
+    "at": "2026-11-02T10:00:00.000Z",
+    "status": "verifying",
+    "held": 0
+   },
+   "lines": [
+    {
+     "id": "b05",
+     "date": "2026-11-06",
+     "amount": 510000,
+     "payer": "KRILLIN",
+     "reference": "BUV68WUZ SENZU",
+     "status": "auto"
+    }
+   ],
+   "received": 510000,
+   "reconcileStatus": "paid",
+   "outstanding": 0,
+   "handedOff": 510000,
+   "invested": 500000,
+   "leadFee": 10000,
+   "refund": 0,
+   "shares": "3333.333333",
+   "exit": {
+    "capital": 500000,
+    "distribution": 1686667,
+    "gain": 1186667,
+    "multiple": "3.37"
+   }
+  },
+  {
+   "id": "s04",
+   "name": "Tien",
+   "email": "tien@investors.example",
+   "reference": "BU-QUEKC7",
+   "scheme": "none",
+   "commitment": 1500000,
+   "cashDue": 1530000,
+   "bulmaStatus": {
+    "at": "2026-11-02T10:00:00.000Z",
+    "status": "funded",
+    "held": 1530000
+   },
+   "lines": [
+    {
+     "id": "b01",
+     "date": "2026-10-30",
+     "amount": 1530000,
+     "payer": "TIEN SHINHAN",
+     "reference": "BU-QUEKC7",
+     "status": "auto"
+    }
+   ],
+   "received": 1530000,
+   "reconcileStatus": "paid",
+   "outstanding": 0,
+   "handedOff": 1530000,
+   "invested": 1500000,
+   "leadFee": 30000,
+   "refund": 0,
+   "shares": "10000.000000",
+   "exit": {
+    "capital": 1500000,
+    "distribution": 5060000,
+    "gain": 3560000,
+    "multiple": "3.37"
+   }
+  }
+ ],
+ "payment": {
+  "investor": "Son Goku",
+  "reference": "BU-HFMGTC",
+  "due": 1020000,
+  "payBy": null,
+  "account": {
+   "name": "Fictional Sandbox Account",
+   "sortCode": "00-00-00",
+   "number": "00000000",
+   "holder": "Fictional Holder Ltd"
+  },
+  "breakdown": [
+   {
+    "label": "Investment part (before the platform fee)",
+    "amount": 1000000
+   },
+   {
+    "label": "Lead fee",
+    "amount": 20000
+   },
+   {
+    "label": "Total commitment: the amount to pay",
+    "amount": 1020000
+   }
+  ]
+ },
+ "bank": [
+  {
+   "id": "b01",
+   "date": "2026-10-30",
+   "amount": 1530000,
+   "payer": "TIEN SHINHAN",
+   "reference": "BU-QUEKC7",
+   "before": "auto",
+   "after": "auto",
+   "investor": "Tien",
+   "score": null
+  },
+  {
+   "id": "b02",
+   "date": "2026-10-30",
+   "amount": 234000,
+   "payer": "WESTBRIDGE SUPPLIES",
+   "reference": "INV 4471",
+   "before": "unmatched",
+   "after": "rejected",
+   "investor": null,
+   "score": null
+  },
+  {
+   "id": "b03",
+   "date": "2026-11-04",
+   "amount": 1020000,
+   "payer": "SON GOKU",
+   "reference": "",
+   "before": "suggested",
+   "after": "confirmed",
+   "investor": "Son Goku",
+   "score": 0.55
+  },
+  {
+   "id": "b04",
+   "date": "2026-11-05",
+   "amount": 400000,
+   "payer": "PILAF",
+   "reference": "BU-QUEKC79",
+   "before": "unmatched",
+   "after": "rejected",
+   "investor": null,
+   "score": null
+  },
+  {
+   "id": "b05",
+   "date": "2026-11-06",
+   "amount": 510000,
+   "payer": "KRILLIN",
+   "reference": "BUV68WUZ SENZU",
+   "before": "auto",
+   "after": "auto",
+   "investor": "Krillin",
+   "score": null
+  },
+  {
+   "id": "b06",
+   "date": "2026-11-09",
+   "amount": 1530000,
+   "payer": "YAMCHA",
+   "reference": "BU-GTBER3",
+   "before": "auto",
+   "after": "auto",
+   "investor": "Yamcha",
+   "score": null
+  },
+  {
+   "id": "b07",
+   "date": "2026-11-10",
+   "amount": -4500,
+   "payer": "BANK CHARGE",
+   "reference": "FEE",
+   "before": "skipped",
+   "after": "skipped",
+   "investor": null,
+   "score": null
+  },
+  {
+   "id": "b08",
+   "date": "2026-11-16",
+   "amount": 300000,
+   "payer": "MR POPO",
+   "reference": "INV 5520",
+   "before": "future",
+   "after": "future",
+   "investor": null,
+   "score": null
+  }
+ ],
+ "reconciliation": {
+  "beforeReview": {
+   "auto": 3570000,
+   "booked": 3570000,
+   "cashDueTotal": 5610000,
+   "inScope": 5224000,
+   "inScopeCount": 6,
+   "notBooked": 1654000,
+   "rejected": 0,
+   "suggested": 1020000,
+   "unmatched": 634000
+  },
+  "afterReview": {
+   "auto": 3570000,
+   "booked": 4590000,
+   "cashDueTotal": 5610000,
+   "inScope": 5224000,
+   "inScopeCount": 6,
+   "notBooked": 634000,
+   "rejected": 634000,
+   "suggested": 0,
+   "unmatched": 0
+  },
+  "chase": [
+   {
+    "id": "s02",
+    "outstanding": 1020000
+   }
+  ]
+ },
+ "allocation": {
+  "received": 4590000,
+  "participants": 4,
+  "totalInvested": 4500000,
+  "investorFees": 90000,
+  "refunds": 0,
+  "companyFees": 0,
+  "wire": 4500000,
+  "platformFee": 225000,
+  "platformFeePayer": "lead",
+  "leadInvoice": 225000,
+  "shares": "29999.999999"
+ },
+ "exit": {
+  "proceeds": 18000000,
+  "exitCosts": 150000,
+  "years": 5,
+  "carryPercent": 20,
+  "hurdlePercent": 8,
+  "catchUpPercent": 100,
+  "carry": 2670000,
+  "catchUpToLead": 527994,
+  "catchUpTranche": 527994,
+  "distributable": 17850000,
+  "hurdlePaid": 2111976,
+  "investorsTotal": 15180000,
+  "profit": 13350000,
+  "residual": 10710030,
+  "residualToInvestors": 8568024,
+  "residualToLead": 2142006,
+  "returnOfCapital": 4500000
+ },
+ "whatIf": {
+  "W1": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 20000,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1020000,
+      "refund": 0,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s02": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     },
+     "s03": {
+      "claimableAmount": 499950,
+      "claimableShares": 3333,
+      "fee": 10000,
+      "invested": 500000,
+      "microShares": 3333333333,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 510000,
+      "refund": 0,
+      "target": 500000,
+      "unclaimableAmount": 50
+     },
+     "s04": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     }
+    },
+    "totals": {
+     "companyFees": 0,
+     "feeTotals": {
+      "lead": 90000
+     },
+     "investorFees": 90000,
+     "leadInvoice": 225000,
+     "participants": 4,
+     "platformFee": 225000,
+     "platformFeeBase": 4500000,
+     "platformFeePayer": "lead",
+     "received": 4590000,
+     "refunds": 0,
+     "totalInvested": 4500000,
+     "wire": 4500000
+    }
+   },
+   "change": "add bank line b09 2026-11-11 £5,100 KRILLIN BU-V68WUZ",
+   "reconcile": {
+    "aged": [],
+    "chase": [
+     {
+      "id": "s02",
+      "outstanding": 1020000
+     }
+    ],
+    "handoff": {
+     "s01": 1020000,
+     "s02": 1530000,
+     "s03": 510000,
+     "s04": 1530000
+    },
+    "investors": {
+     "s01": {
+      "cashDue": 1020000,
+      "difference": 0,
+      "received": 1020000,
+      "status": "paid"
+     },
+     "s02": {
+      "cashDue": 2550000,
+      "difference": -1020000,
+      "received": 1530000,
+      "status": "partial"
+     },
+     "s03": {
+      "cashDue": 510000,
+      "difference": 510000,
+      "received": 1020000,
+      "status": "overpaid"
+     },
+     "s04": {
+      "cashDue": 1530000,
+      "difference": 0,
+      "received": 1530000,
+      "status": "paid"
+     }
+    },
+    "lines": {
+     "b01": {
+      "assignedTo": "s04",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b02": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b03": {
+      "assignedTo": "s01",
+      "candidates": [],
+      "status": "confirmed"
+     },
+     "b04": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b05": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b06": {
+      "assignedTo": "s02",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b07": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "skipped"
+     },
+     "b08": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "future"
+     },
+     "b09": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     }
+    },
+    "refunds": [
+     {
+      "amount": 510000,
+      "id": "s03",
+      "reason": "overpayment"
+     }
+    ],
+    "totals": {
+     "auto": 4080000,
+     "booked": 5100000,
+     "cashDueTotal": 5610000,
+     "inScope": 5734000,
+     "inScopeCount": 7,
+     "notBooked": 634000,
+     "rejected": 634000,
+     "suggested": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "W2": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 20000,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1020000,
+      "refund": 0,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s02": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     },
+     "s04": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     }
+    },
+    "totals": {
+     "companyFees": 0,
+     "feeTotals": {
+      "lead": 80000
+     },
+     "investorFees": 80000,
+     "leadInvoice": 200000,
+     "participants": 3,
+     "platformFee": 200000,
+     "platformFeeBase": 4000000,
+     "platformFeePayer": "lead",
+     "received": 4080000,
+     "refunds": 0,
+     "totalInvested": 4000000,
+     "wire": 4000000
+    }
+   },
+   "change": "Krillin (s03) marked withdrawn",
+   "reconcile": {
+    "aged": [],
+    "chase": [
+     {
+      "id": "s02",
+      "outstanding": 1020000
+     }
+    ],
+    "handoff": {
+     "s01": 1020000,
+     "s02": 1530000,
+     "s04": 1530000
+    },
+    "investors": {
+     "s01": {
+      "cashDue": 1020000,
+      "difference": 0,
+      "received": 1020000,
+      "status": "paid"
+     },
+     "s02": {
+      "cashDue": 2550000,
+      "difference": -1020000,
+      "received": 1530000,
+      "status": "partial"
+     },
+     "s03": {
+      "cashDue": 510000,
+      "difference": 0,
+      "received": 510000,
+      "status": "withdrawn"
+     },
+     "s04": {
+      "cashDue": 1530000,
+      "difference": 0,
+      "received": 1530000,
+      "status": "paid"
+     }
+    },
+    "lines": {
+     "b01": {
+      "assignedTo": "s04",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b02": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b03": {
+      "assignedTo": "s01",
+      "candidates": [],
+      "status": "confirmed"
+     },
+     "b04": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b05": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b06": {
+      "assignedTo": "s02",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b07": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "skipped"
+     },
+     "b08": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "future"
+     }
+    },
+    "refunds": [
+     {
+      "amount": 510000,
+      "id": "s03",
+      "reason": "withdrawn"
+     }
+    ],
+    "totals": {
+     "auto": 3570000,
+     "booked": 4590000,
+     "cashDueTotal": 5610000,
+     "inScope": 5224000,
+     "inScopeCount": 6,
+     "notBooked": 634000,
+     "rejected": 634000,
+     "suggested": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "W3": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 666600,
+      "claimableShares": 4444,
+      "fee": 13333,
+      "invested": 666667,
+      "microShares": 4444446666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1020000,
+      "refund": 340000,
+      "target": 666667,
+      "unclaimableAmount": 67
+     },
+     "s02": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 20000,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 510000,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s03": {
+      "claimableAmount": 333300,
+      "claimableShares": 2222,
+      "fee": 6667,
+      "invested": 333333,
+      "microShares": 2222220000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 510000,
+      "refund": 170000,
+      "target": 333333,
+      "unclaimableAmount": 33
+     },
+     "s04": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 20000,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 510000,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     }
+    },
+    "totals": {
+     "companyFees": 0,
+     "feeTotals": {
+      "lead": 60000
+     },
+     "investorFees": 60000,
+     "leadInvoice": 150000,
+     "participants": 4,
+     "platformFee": 150000,
+     "platformFeeBase": 3000000,
+     "platformFeePayer": "lead",
+     "received": 4590000,
+     "refunds": 1530000,
+     "totalInvested": 3000000,
+     "wire": 3000000
+    }
+   },
+   "change": "allocation cap £30,000"
+  },
+  "W4": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 20000,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1020000,
+      "refund": 0,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s02": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     },
+     "s03": {
+      "claimableAmount": 499950,
+      "claimableShares": 3333,
+      "fee": 10000,
+      "invested": 500000,
+      "microShares": 3333333333,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 510000,
+      "refund": 0,
+      "target": 500000,
+      "unclaimableAmount": 50
+     },
+     "s04": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     }
+    },
+    "totals": {
+     "companyFees": 0,
+     "feeTotals": {
+      "lead": 90000
+     },
+     "investorFees": 90000,
+     "leadInvoice": 225000,
+     "participants": 4,
+     "platformFee": 225000,
+     "platformFeeBase": 4500000,
+     "platformFeePayer": "lead",
+     "received": 4590000,
+     "refunds": 0,
+     "totalInvested": 4500000,
+     "wire": 4500000
+    }
+   },
+   "change": "Son Goku (s01) scheme SEIS"
+  },
+  "W5": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 0,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1000000,
+      "refund": 0,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s02": {
+      "claimableAmount": 1530000,
+      "claimableShares": 10200,
+      "fee": 0,
+      "invested": 1530000,
+      "microShares": 10200000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1530000,
+      "unclaimableAmount": 0
+     },
+     "s03": {
+      "claimableAmount": 499950,
+      "claimableShares": 3333,
+      "fee": 0,
+      "invested": 500000,
+      "microShares": 3333333333,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 500000,
+      "refund": 0,
+      "target": 500000,
+      "unclaimableAmount": 50
+     },
+     "s04": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 0,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1500000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     }
+    },
+    "totals": {
+     "companyFees": 90600,
+     "feeTotals": {
+      "lead": 90600
+     },
+     "investorFees": 0,
+     "leadInvoice": 226500,
+     "participants": 4,
+     "platformFee": 226500,
+     "platformFeeBase": 4530000,
+     "platformFeePayer": "lead",
+     "received": 4530000,
+     "refunds": 0,
+     "totalInvested": 4530000,
+     "wire": 4439400
+    }
+   },
+   "change": "Change who pays a fee: Lead fee -> company (consent ticked), applied, re-handed off",
+   "feePayerChange": {
+    "applySummary": "Apply: 0 top-ups totalling £0.00 · 3 refunds totalling £600.00",
+    "blockers": [],
+    "feeAfter": 110000,
+    "feeBefore": 110000,
+    "investors": {
+     "s01": {
+      "cashDue": 1020000,
+      "difference": -20000,
+      "newCashDue": 1000000,
+      "target": 1000000
+     },
+     "s02": {
+      "cashDue": 2550000,
+      "difference": -50000,
+      "newCashDue": 2500000,
+      "target": 2500000
+     },
+     "s03": {
+      "cashDue": 510000,
+      "difference": -10000,
+      "newCashDue": 500000,
+      "target": 500000
+     },
+     "s04": {
+      "cashDue": 1530000,
+      "difference": -30000,
+      "newCashDue": 1500000,
+      "target": 1500000
+     }
+    },
+    "totals": {
+     "cashDue": 5610000,
+     "difference": -110000,
+     "newCashDue": 5500000,
+     "refundCount": 3,
+     "refundTotal": 60000,
+     "topUpCount": 0,
+     "topUpTotal": 0
+    }
+   },
+   "reconcile": {
+    "aged": [],
+    "chase": [
+     {
+      "id": "s02",
+      "outstanding": 970000
+     }
+    ],
+    "handoff": {
+     "s01": 1000000,
+     "s02": 1530000,
+     "s03": 500000,
+     "s04": 1500000
+    },
+    "investors": {
+     "s01": {
+      "cashDue": 1000000,
+      "difference": 20000,
+      "received": 1020000,
+      "status": "overpaid"
+     },
+     "s02": {
+      "cashDue": 2500000,
+      "difference": -970000,
+      "received": 1530000,
+      "status": "partial"
+     },
+     "s03": {
+      "cashDue": 500000,
+      "difference": 10000,
+      "received": 510000,
+      "status": "overpaid"
+     },
+     "s04": {
+      "cashDue": 1500000,
+      "difference": 30000,
+      "received": 1530000,
+      "status": "overpaid"
+     }
+    },
+    "lines": {
+     "b01": {
+      "assignedTo": "s04",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b02": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b03": {
+      "assignedTo": "s01",
+      "candidates": [],
+      "status": "confirmed"
+     },
+     "b04": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b05": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b06": {
+      "assignedTo": "s02",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b07": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "skipped"
+     },
+     "b08": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "future"
+     }
+    },
+    "refunds": [
+     {
+      "amount": 20000,
+      "id": "s01",
+      "reason": "overpayment"
+     },
+     {
+      "amount": 10000,
+      "id": "s03",
+      "reason": "overpayment"
+     },
+     {
+      "amount": 30000,
+      "id": "s04",
+      "reason": "overpayment"
+     }
+    ],
+    "totals": {
+     "auto": 3570000,
+     "booked": 4590000,
+     "cashDueTotal": 5610000,
+     "inScope": 5224000,
+     "inScopeCount": 6,
+     "notBooked": 634000,
+     "rejected": 634000,
+     "suggested": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "W6": {
+   "change": "tiered carry: <= 2.00x 10%, <= 3.00x 20%, no ceiling 25%",
+   "exit": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "capital": 1000000,
+      "distribution": 3425000,
+      "gain": 2425000,
+      "multiple100": 343
+     },
+     "s02": {
+      "capital": 1500000,
+      "distribution": 5137500,
+      "gain": 3637500,
+      "multiple100": 343
+     },
+     "s03": {
+      "capital": 500000,
+      "distribution": 1712500,
+      "gain": 1212500,
+      "multiple100": 343
+     },
+     "s04": {
+      "capital": 1500000,
+      "distribution": 5137500,
+      "gain": 3637500,
+      "multiple100": 343
+     }
+    },
+    "steps": {
+     "carry": 2437500,
+     "catchUpToLead": 0,
+     "catchUpTranche": 0,
+     "distributable": 17850000,
+     "exitCosts": 150000,
+     "hurdlePaid": 0,
+     "investorsTotal": 15412500,
+     "profit": 13350000,
+     "residual": 13350000,
+     "residualToInvestors": 10912500,
+     "residualToLead": 2437500,
+     "returnOfCapital": 4500000
+    },
+    "tiers": [
+     {
+      "carry": 450000,
+      "profit": 4500000,
+      "rate": 1000,
+      "upTo100": 200
+     },
+     {
+      "carry": 900000,
+      "profit": 4500000,
+      "rate": 2000,
+      "upTo100": 300
+     },
+     {
+      "carry": 1087500,
+      "profit": 4350000,
+      "rate": 2500,
+      "upTo100": null
+     }
+    ]
+   }
+  },
+  "W7": {
+   "change": "proceeds £30,000",
+   "exit": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "capital": 1000000,
+      "distribution": 633333,
+      "gain": -366667,
+      "multiple100": 63
+     },
+     "s02": {
+      "capital": 1500000,
+      "distribution": 950000,
+      "gain": -550000,
+      "multiple100": 63
+     },
+     "s03": {
+      "capital": 500000,
+      "distribution": 316667,
+      "gain": -183333,
+      "multiple100": 63
+     },
+     "s04": {
+      "capital": 1500000,
+      "distribution": 950000,
+      "gain": -550000,
+      "multiple100": 63
+     }
+    },
+    "steps": {
+     "carry": 0,
+     "catchUpToLead": 0,
+     "catchUpTranche": 0,
+     "distributable": 2850000,
+     "exitCosts": 150000,
+     "hurdlePaid": 0,
+     "investorsTotal": 2850000,
+     "profit": 0,
+     "residual": 0,
+     "residualToInvestors": 0,
+     "residualToLead": 0,
+     "returnOfCapital": 2850000
+    }
+   }
+  },
+  "W8": {
+   "change": "escrow: buyer holds back £18,000; first distribution on proceeds £162,000, escrow release = main exit minus the first",
+   "escrowRelease": {
+    "carry": 360000,
+    "investors": {
+     "s01": {
+      "distribution": 320000
+     },
+     "s02": {
+      "distribution": 480000
+     },
+     "s03": {
+      "distribution": 160000
+     },
+     "s04": {
+      "distribution": 480000
+     }
+    },
+    "investorsTotal": 1440000
+   },
+   "exit": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "capital": 1000000,
+      "distribution": 3053333,
+      "gain": 2053333,
+      "multiple100": 305
+     },
+     "s02": {
+      "capital": 1500000,
+      "distribution": 4580000,
+      "gain": 3080000,
+      "multiple100": 305
+     },
+     "s03": {
+      "capital": 500000,
+      "distribution": 1526667,
+      "gain": 1026667,
+      "multiple100": 305
+     },
+     "s04": {
+      "capital": 1500000,
+      "distribution": 4580000,
+      "gain": 3080000,
+      "multiple100": 305
+     }
+    },
+    "steps": {
+     "carry": 2310000,
+     "catchUpToLead": 527994,
+     "catchUpTranche": 527994,
+     "distributable": 16050000,
+     "exitCosts": 150000,
+     "hurdlePaid": 2111976,
+     "investorsTotal": 13740000,
+     "profit": 11550000,
+     "residual": 8910030,
+     "residualToInvestors": 7128024,
+     "residualToLead": 1782006,
+     "returnOfCapital": 4500000
+    }
+   }
+  },
+  "W9": {
+   "allocation": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "claimableAmount": 999900,
+      "claimableShares": 6666,
+      "fee": 0,
+      "invested": 1000000,
+      "microShares": 6666666666,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1000000,
+      "refund": 0,
+      "target": 1000000,
+      "unclaimableAmount": 100
+     },
+     "s02": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     },
+     "s03": {
+      "claimableAmount": 499950,
+      "claimableShares": 3333,
+      "fee": 10000,
+      "invested": 500000,
+      "microShares": 3333333333,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 510000,
+      "refund": 0,
+      "target": 500000,
+      "unclaimableAmount": 50
+     },
+     "s04": {
+      "claimableAmount": 1500000,
+      "claimableShares": 10000,
+      "fee": 30000,
+      "invested": 1500000,
+      "microShares": 10000000000,
+      "participating": true,
+      "platformFeeShare": 0,
+      "received": 1530000,
+      "refund": 0,
+      "target": 1500000,
+      "unclaimableAmount": 0
+     }
+    },
+    "totals": {
+     "companyFees": 0,
+     "feeTotals": {
+      "lead": 70000
+     },
+     "investorFees": 70000,
+     "leadInvoice": 225000,
+     "participants": 4,
+     "platformFee": 225000,
+     "platformFeeBase": 4500000,
+     "platformFeePayer": "lead",
+     "received": 4570000,
+     "refunds": 0,
+     "totalInvested": 4500000,
+     "wire": 4500000
+    }
+   },
+   "change": "Son Goku (s01) on own terms: on top, no cash fee; cash due and b03 £10,000",
+   "exit": {
+    "blockers": [],
+    "investors": {
+     "s01": {
+      "capital": 1000000,
+      "distribution": 3373333,
+      "gain": 2373333,
+      "multiple100": 337
+     },
+     "s02": {
+      "capital": 1500000,
+      "distribution": 5060000,
+      "gain": 3560000,
+      "multiple100": 337
+     },
+     "s03": {
+      "capital": 500000,
+      "distribution": 1686667,
+      "gain": 1186667,
+      "multiple100": 337
+     },
+     "s04": {
+      "capital": 1500000,
+      "distribution": 5060000,
+      "gain": 3560000,
+      "multiple100": 337
+     }
+    },
+    "steps": {
+     "carry": 2670000,
+     "catchUpToLead": 527994,
+     "catchUpTranche": 527994,
+     "distributable": 17850000,
+     "exitCosts": 150000,
+     "hurdlePaid": 2111976,
+     "investorsTotal": 15180000,
+     "profit": 13350000,
+     "residual": 10710030,
+     "residualToInvestors": 8568024,
+     "residualToLead": 2142006,
+     "returnOfCapital": 4500000
+    }
+   },
+   "reconcile": {
+    "aged": [],
+    "chase": [
+     {
+      "id": "s02",
+      "outstanding": 1020000
+     }
+    ],
+    "handoff": {
+     "s01": 1000000,
+     "s02": 1530000,
+     "s03": 510000,
+     "s04": 1530000
+    },
+    "investors": {
+     "s01": {
+      "cashDue": 1000000,
+      "difference": 0,
+      "received": 1000000,
+      "status": "paid"
+     },
+     "s02": {
+      "cashDue": 2550000,
+      "difference": -1020000,
+      "received": 1530000,
+      "status": "partial"
+     },
+     "s03": {
+      "cashDue": 510000,
+      "difference": 0,
+      "received": 510000,
+      "status": "paid"
+     },
+     "s04": {
+      "cashDue": 1530000,
+      "difference": 0,
+      "received": 1530000,
+      "status": "paid"
+     }
+    },
+    "lines": {
+     "b01": {
+      "assignedTo": "s04",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b02": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b03": {
+      "assignedTo": "s01",
+      "candidates": [],
+      "status": "confirmed"
+     },
+     "b04": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "rejected"
+     },
+     "b05": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b06": {
+      "assignedTo": "s02",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b07": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "skipped"
+     },
+     "b08": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "future"
+     }
+    },
+    "refunds": [],
+    "totals": {
+     "auto": 3570000,
+     "booked": 4570000,
+     "cashDueTotal": 5590000,
+     "inScope": 5204000,
+     "inScopeCount": 6,
+     "notBooked": 634000,
+     "rejected": 634000,
+     "suggested": 0,
+     "unmatched": 0
+    }
+   },
+   "reconcileBeforeReview": {
+    "aged": [
+     "b02"
+    ],
+    "chase": [
+     {
+      "id": "s01",
+      "outstanding": 1000000
+     },
+     {
+      "id": "s02",
+      "outstanding": 1020000
+     }
+    ],
+    "handoff": {
+     "s01": 0,
+     "s02": 1530000,
+     "s03": 510000,
+     "s04": 1530000
+    },
+    "investors": {
+     "s01": {
+      "cashDue": 1000000,
+      "difference": -1000000,
+      "received": 0,
+      "status": "outstanding"
+     },
+     "s02": {
+      "cashDue": 2550000,
+      "difference": -1020000,
+      "received": 1530000,
+      "status": "partial"
+     },
+     "s03": {
+      "cashDue": 510000,
+      "difference": 0,
+      "received": 510000,
+      "status": "paid"
+     },
+     "s04": {
+      "cashDue": 1530000,
+      "difference": 0,
+      "received": 1530000,
+      "status": "paid"
+     }
+    },
+    "lines": {
+     "b01": {
+      "assignedTo": "s04",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b02": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "unmatched"
+     },
+     "b03": {
+      "assignedTo": null,
+      "candidates": [
+       {
+        "id": "s01",
+        "score": 0.55
+       }
+      ],
+      "status": "suggested"
+     },
+     "b04": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "unmatched"
+     },
+     "b05": {
+      "assignedTo": "s03",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b06": {
+      "assignedTo": "s02",
+      "candidates": [],
+      "status": "auto"
+     },
+     "b07": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "skipped"
+     },
+     "b08": {
+      "assignedTo": null,
+      "candidates": [],
+      "status": "future"
+     }
+    },
+    "refunds": [],
+    "totals": {
+     "auto": 3570000,
+     "booked": 3570000,
+     "cashDueTotal": 5590000,
+     "inScope": 5204000,
+     "inScopeCount": 6,
+     "notBooked": 1634000,
+     "rejected": 0,
+     "suggested": 1000000,
+     "unmatched": 634000
+    }
+   }
+  }
+ },
+ "emails": [
+  {
+   "id": "E3001",
+   "receivedAt": "2026-11-04T15:20:00.000Z",
+   "from": "son.goku@investors.example",
+   "fromName": "Son Goku",
+   "subject": "Senzu Labs round - payment sent without reference",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "unreferenced_payment",
+    "payment_query"
+   ],
+   "reference": "BU-HFMGTC",
+   "amount": "£10,200.00",
+   "payerName": "Son Goku",
+   "date": "2026-11-04",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "payment_received",
+    "to": "son.goku@investors.example",
+    "subject": "Your payment for Senzu Labs round",
+    "text": "Dear Son Goku,\n\nWe have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due (GBP 10,200.00).\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3002",
+   "receivedAt": "2026-11-09T09:40:00.000Z",
+   "from": "son.goku@investors.example",
+   "fromName": "Son Goku",
+   "subject": "Has my Senzu Labs round payment arrived?",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_query",
+    "unreferenced_payment"
+   ],
+   "reference": "BU-HFMGTC",
+   "amount": "£10,200.00",
+   "payerName": "Son Goku",
+   "date": "2026-11-04",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "payment_received",
+    "to": "son.goku@investors.example",
+    "subject": "Your payment for Senzu Labs round",
+    "text": "Dear Son Goku,\n\nWe have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due (GBP 10,200.00).\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3003",
+   "receivedAt": "2026-11-10T10:15:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "MT103 for Senzu Labs round - BU-GTBER3",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_evidence"
+   ],
+   "reference": "BU-GTBER3",
+   "amount": "£15,300.00",
+   "payerName": "Yamcha",
+   "date": "2026-11-09",
+   "ledger": "not_received",
+   "evidence": [
+    {
+     "source": "mt103",
+     "amount": 1530000,
+     "currency": "GBP",
+     "valueDate": "2026-11-09"
+    }
+   ],
+   "uetrs": [
+    "6b3f75b2-1493-4f10-8009-a2b04ac3ecf1"
+   ],
+   "reply": {
+    "template": "payment_wait",
+    "to": "yamcha@investors.example",
+    "subject": "Re: 2DF77C69",
+    "text": "Dear Yamcha,\n\nThank you for letting us know about your payment for Senzu Labs round (your payment reference BU-GTBER3). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3004",
+   "receivedAt": "2026-11-02T11:05:00.000Z",
+   "from": "tien@investors.example",
+   "fromName": "Tien",
+   "subject": "Senzu Labs round - payment message",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_evidence"
+   ],
+   "reference": "BU-QUEKC7",
+   "amount": "£15,300.00",
+   "payerName": "Tien SHINHAN",
+   "date": "2026-10-30",
+   "ledger": "received",
+   "evidence": [
+    {
+     "source": "pacs008",
+     "amount": 1530000,
+     "currency": "GBP",
+     "valueDate": "2026-10-30"
+    }
+   ],
+   "uetrs": [
+    "4cedc1c8-9bee-49b1-aeff-ce248c6bbc46"
+   ],
+   "reply": {
+    "template": "payment_received",
+    "to": "tien@investors.example",
+    "subject": "Your payment for Senzu Labs round",
+    "text": "Dear Tien,\n\nWe have received GBP 15,300.00 for Senzu Labs round (reference BU-QUEKC7). You have paid the full amount due (GBP 15,300.00).\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3005",
+   "receivedAt": "2026-11-09T14:30:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "MT103 for Senzu Labs round - BU-V68WUZ",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_evidence"
+   ],
+   "reference": "BU-V68WUZ",
+   "amount": "£5,100.00",
+   "payerName": "Krillin",
+   "date": "2026-11-06",
+   "ledger": "received",
+   "evidence": [
+    {
+     "source": "mt103",
+     "amount": 510000,
+     "currency": "GBP",
+     "valueDate": "2026-11-06"
+    }
+   ],
+   "uetrs": [
+    "ed2f442a-703e-41a1-aa44-8b80b36b7517"
+   ],
+   "reply": {
+    "template": "payment_received",
+    "to": "krillin@investors.example",
+    "subject": "Your payment for Senzu Labs round",
+    "text": "Dear Krillin,\n\nWe have received GBP 5,100.00 for Senzu Labs round (reference BU-V68WUZ). You have paid the full amount due (GBP 5,100.00).\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3006",
+   "receivedAt": "2026-11-04T10:00:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "Senzu Labs round - passport for onboarding",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "kyc_documents"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "krillin@investors.example",
+    "subject": "Re: 601C499B",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3007",
+   "receivedAt": "2026-11-11T13:10:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Senzu Labs round - my commitment",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "commitment_change",
+    "payment_query"
+   ],
+   "reference": "BU-GTBER3",
+   "amount": "£15,300.00",
+   "payerName": "Yamcha",
+   "date": null,
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "payment_need_evidence",
+    "to": "yamcha@investors.example",
+    "subject": "Re: DC3D4226",
+    "text": "Dear Yamcha,\n\nThank you for your email about your payment for Senzu Labs round (your payment reference BU-GTBER3). We have not been able to match it yet. Please send us the payment confirmation from your bank (MT103 or pacs.008), including the UETR, so that we can trace it.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3008",
+   "receivedAt": "2026-11-05T11:30:00.000Z",
+   "from": "korin@senzu-labs.example",
+   "fromName": "Korin",
+   "subject": "Senzu Labs round - arrangement fee",
+   "risk": "high",
+   "queue": "deal_ops",
+   "types": [
+    "fee_or_terms_change"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "korin@senzu-labs.example",
+    "subject": "Re: 7ED8B78B",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3009",
+   "receivedAt": "2026-11-12T16:00:00.000Z",
+   "from": "bulma@capsule-angels.example",
+   "fromName": "Bulma Briefs",
+   "subject": "Re: Senzu Labs round - final numbers",
+   "risk": "medium",
+   "queue": "deal_ops",
+   "types": [
+    "closing_confirmation"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "closing_ack",
+    "to": "bulma@capsule-angels.example",
+    "subject": "Re: AD201DD0",
+    "text": "Thank you for your confirmation. We will be in touch about the next steps for the closing.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3010",
+   "receivedAt": "2026-11-06T12:00:00.000Z",
+   "from": "noreply@esign.example",
+   "fromName": "esign.example",
+   "subject": "Please countersign: Senzu Labs round - Subscription Agreement (Yamcha)",
+   "risk": "high",
+   "queue": "legal",
+   "types": [
+    "legal_documents"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "noreply@esign.example",
+    "subject": "Re: C418103C",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3011",
+   "receivedAt": "2026-11-10T10:45:00.000Z",
+   "from": "korin@senzu-labs.example",
+   "fromName": "Korin",
+   "subject": "Senzu Labs round - company bank details for closing",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "bank_details"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "korin@senzu-labs.example",
+    "subject": "Re: 5B498DF8",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3012",
+   "receivedAt": "2026-11-11T08:55:00.000Z",
+   "from": "korin@senzu-iabs.example",
+   "fromName": "Korin",
+   "subject": "Senzu Labs round - updated bank details",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "bank_details"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": null,
+    "subject": "Re: F8D837C4",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3013",
+   "receivedAt": "2026-11-12T07:40:00.000Z",
+   "from": "goku.investor@mailbox-free.example",
+   "fromName": "Son Goku",
+   "subject": "Senzu Labs round - my bank account has changed",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "bank_details"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": null,
+    "subject": "Re: 7FFEC407",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3014",
+   "receivedAt": "2026-11-05T09:05:00.000Z",
+   "from": "tien@investors.example",
+   "fromName": "Tien",
+   "subject": "Different email address from 16 November",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "identity_change"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "tien@investors.example",
+    "subject": "Re: 9EE12DCD",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3015",
+   "receivedAt": "2026-11-10T16:20:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "SEIS3 certificate for Senzu Labs round?",
+   "risk": "medium",
+   "queue": "legal",
+   "types": [
+    "tax_certificates"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "tax_cert_info",
+    "to": "krillin@investors.example",
+    "subject": "Re: 8FD87076",
+    "text": "Thank you for your email about tax certificates. Certificates are issued once the scheme has been approved, and we will send yours as soon as it is available.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3016",
+   "receivedAt": "2026-11-06T10:10:00.000Z",
+   "from": "son.goku@investors.example",
+   "fromName": "Son Goku",
+   "subject": "Senzu Labs round - exit timing",
+   "risk": "medium",
+   "queue": "deal_ops",
+   "types": [
+    "exit_distribution"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "exit_info",
+    "to": "son.goku@investors.example",
+    "subject": "Re: A9178150",
+    "text": "Dear Son Goku,\n\nThank you for your question about distributions from Senzu Labs round. We will send you the details as soon as they are confirmed.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3017",
+   "receivedAt": "2026-11-12T10:00:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Letter confirming my Senzu Labs round investment",
+   "risk": "low",
+   "queue": "ops",
+   "types": [
+    "bank_letter_request"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "bank_letter_info",
+    "to": "yamcha@investors.example",
+    "subject": "Re: 96BD2ABC",
+    "text": "Thank you for your request. We will prepare the letter and send it to you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3018",
+   "receivedAt": "2026-11-11T08:30:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "投资确认函 - Senzu Labs round",
+   "risk": "low",
+   "queue": "ops",
+   "types": [
+    "bank_letter_request"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "bank_letter_info",
+    "to": "krillin@investors.example",
+    "subject": "Re: 052FFEC8",
+    "text": "Thank you for your request. We will prepare the letter and send it to you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3019",
+   "receivedAt": "2026-11-04T17:10:00.000Z",
+   "from": "tien@investors.example",
+   "fromName": "Tien",
+   "subject": "Cannot sign in to the investor portal",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "account_access"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "account_access_info",
+    "to": "tien@investors.example",
+    "subject": "Re: B1712C40",
+    "text": "Thank you for your email about access to your account. For your protection, we will confirm any change with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3020",
+   "receivedAt": "2026-11-06T15:45:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Too many payment reminders",
+   "risk": "medium",
+   "queue": "ops_lead",
+   "types": [
+    "complaint"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "complaint_ack",
+    "to": "yamcha@investors.example",
+    "subject": "Re: E3A52AE1",
+    "text": "Thank you for telling us about this, and we are sorry for the trouble. Your message has been passed to a senior member of the team, who will reply to you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3021",
+   "receivedAt": "2026-11-10T15:00:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Senzu Labs round - paying the rest in euros?",
+   "risk": "high",
+   "queue": "ops_lead",
+   "types": [
+    "other_known"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "yamcha@investors.example",
+    "subject": "Re: 9736E8DB",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3022",
+   "receivedAt": "2026-11-05T06:00:00.000Z",
+   "from": "digest@kame-weekly.example",
+   "fromName": "Kame House Weekly",
+   "subject": "Kame House Weekly: early-stage rounds this week",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "unclassified"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": null,
+   "evidence": [],
+   "uetrs": [],
+   "reply": null
+  },
+  {
+   "id": "E3023",
+   "receivedAt": "2026-11-03T11:15:00.000Z",
+   "from": "tien@investors.example",
+   "fromName": "Tien",
+   "subject": "Senzu Labs round payment and my full name",
+   "risk": "high",
+   "queue": "compliance",
+   "types": [
+    "payment_query",
+    "identity_change"
+   ],
+   "reference": "BU-QUEKC7",
+   "amount": "£15,300.00",
+   "payerName": "Tien",
+   "date": "2026-10-30",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "tien@investors.example",
+    "subject": "Re: E62FD067",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3024",
+   "receivedAt": "2026-11-05T14:25:00.000Z",
+   "from": "son.goku@investors.example",
+   "fromName": "Son Goku",
+   "subject": "Snake Way Logistics round - exit question",
+   "risk": "medium",
+   "queue": "deal_ops",
+   "types": [
+    "exit_distribution"
+   ],
+   "reference": null,
+   "amount": null,
+   "payerName": null,
+   "date": null,
+   "ledger": "unknown",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "exit_info",
+    "to": "son.goku@investors.example",
+    "subject": "Re: 089B5AE8",
+    "text": "Dear Son Goku,\n\nThank you for your question about distributions from Snake Way Logistics round. We will send you the details as soon as they are confirmed.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3025",
+   "receivedAt": "2026-11-10T11:40:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "Senzu Labs round payment check",
+   "risk": "high",
+   "queue": "ops",
+   "types": [
+    "payment_query"
+   ],
+   "reference": "BU-V68WUZ",
+   "amount": "£5,100.00",
+   "payerName": "Krillin",
+   "date": "2026-11-06",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "krillin@investors.example",
+    "subject": "Re: 550B3F21",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3026",
+   "receivedAt": "2026-11-10T11:40:00.000Z",
+   "from": "krillin@investors.example",
+   "fromName": "Krillin",
+   "subject": "Senzu Labs round payment check",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_query"
+   ],
+   "reference": "BU-V68WUZ",
+   "amount": "£5,100.00",
+   "payerName": "Krillin",
+   "date": "2026-11-06",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "payment_received",
+    "to": "krillin@investors.example",
+    "subject": "Your payment for Senzu Labs round",
+    "text": "Dear Krillin,\n\nWe have received GBP 5,100.00 for Senzu Labs round (reference BU-V68WUZ). You have paid the full amount due (GBP 5,100.00).\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3027",
+   "receivedAt": "2026-11-11T10:20:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Senzu Labs round payment sent",
+   "risk": "high",
+   "queue": "ops",
+   "types": [
+    "payment_query"
+   ],
+   "reference": "BU-GTBER3",
+   "amount": "£15,300.00",
+   "payerName": "Yamcha",
+   "date": "2026-11-09",
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "yamcha@investors.example",
+    "subject": "Re: CE9DBB0A",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3028",
+   "receivedAt": "2026-11-11T10:20:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Senzu Labs round payment sent",
+   "risk": "medium",
+   "queue": "ops",
+   "types": [
+    "payment_query"
+   ],
+   "reference": "BU-GTBER3",
+   "amount": "£15,300.00",
+   "payerName": "Yamcha",
+   "date": "2026-11-09",
+   "ledger": "not_received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "payment_wait",
+    "to": "yamcha@investors.example",
+    "subject": "Re: 57CAA2F7",
+    "text": "Dear Yamcha,\n\nThank you for letting us know about your payment for Senzu Labs round (your payment reference BU-GTBER3). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3029",
+   "receivedAt": "2026-11-12T13:35:00.000Z",
+   "from": "yamcha@investors.example",
+   "fromName": "Yamcha",
+   "subject": "Senzu Labs round - balance paid (MT103)",
+   "risk": "high",
+   "queue": "ops",
+   "types": [
+    "payment_evidence"
+   ],
+   "reference": "BU-GTBER3",
+   "amount": "£10,200.00",
+   "payerName": "Yamcha",
+   "date": "2026-11-11",
+   "ledger": "not_received",
+   "evidence": [
+    {
+     "source": "mt103",
+     "amount": 1020000,
+     "currency": "GBP",
+     "valueDate": "2026-11-11"
+    }
+   ],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "yamcha@investors.example",
+    "subject": "Re: A6936911",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  },
+  {
+   "id": "E3030",
+   "receivedAt": "2026-11-06T08:15:00.000Z",
+   "from": "son.goku@investors.example",
+   "fromName": "Son Goku",
+   "subject": "URGENT: confirm my Senzu payment today",
+   "risk": "high",
+   "queue": "ops",
+   "types": [
+    "payment_query"
+   ],
+   "reference": "BU-HFMGTC",
+   "amount": "£10,200.00",
+   "payerName": "Son Goku",
+   "date": "2026-11-04",
+   "ledger": "received",
+   "evidence": [],
+   "uetrs": [],
+   "reply": {
+    "template": "safe_ack",
+    "to": "son.goku@investors.example",
+    "subject": "Re: 77AFDE80",
+    "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
+   }
+  }
+ ],
+ "illustration": {
+  "about": "The first Bulma film's own example (plan 50 §1.2): a change of valuation it acts out. Illustrative, not the demo deal's data.",
+  "preMoneyBefore": 350000000,
+  "preMoneyAfter": 400000000
+ }
+}

@@ -1,6 +1,6 @@
 # Architecture
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/architecture.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/architecture.md
 
 Bulma is one Node.js and TypeScript application: a Fastify server with a PostgreSQL database, and a React interface built with Vite and served by the same process. This page describes how the code is laid out, how a request is handled and where the business rules live.
 

@@ -1,12 +1,12 @@
 # Walk the sandbox
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/use/getting-started.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/use/getting-started.md
 
 Take one fictional deal from a new instance to payment instructions, playing the operator, the lead and an investor in turn. Everything stays in the sandbox: no email leaves, no money moves and the payment details are a fixed fictional account.
 
 ## What you need
 
-- A running instance in the sandbox, the mode every new instance starts in. To start one, follow [Try it](https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/README.md#try-it). On the computer that runs it, the address is http://127.0.0.1:8080.
+- A running instance in the sandbox, the mode every new instance starts in. To start one, follow [Try it](https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/README.md#try-it). On the computer that runs it, the address is http://127.0.0.1:8080.
 - The first admin's email and the password in `secrets/initial_admin_password`.
 - An authenticator app on your phone. Staff roles need two-step sign-in.
 - Three small PDF, PNG or JPEG files of your own for the investor's proof documents, and one PDF for the deal's legal documents. Any content will do: use nothing real.

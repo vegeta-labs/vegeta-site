@@ -1,6 +1,6 @@
 # Lead guide: set up a deal, invite investors, follow up, close
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/use/lead-guide.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/use/lead-guide.md
 
 A lead is anyone with an account who starts a deal. There is no separate lead account: the same account can also invest. The operator's reviewer checks every deal before it goes live.
 

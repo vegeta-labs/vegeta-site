@@ -1,6 +1,6 @@
 # Investor guide: from an invitation to your investment documents
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/use/investor-guide.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/use/investor-guide.md
 
 You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page.
 

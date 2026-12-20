@@ -1,6 +1,6 @@
 # Run locally and deploy your own copy
 
-> Goten v1.5.1. Source: https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/build/run-and-deploy.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/build/run-and-deploy.md
 
 ## What you need
 
@@ -18,7 +18,7 @@ npm run dev
 
 Vite prints the local address. Open it, click **I understand**, then **Load sample deal**.
 
-You should see **Receipts in scope** £114,840.00 on **1. Reconciliation**. If you do, the app and its calculations are working.
+You should see **Receipts in scope** £52,240.00 on **1. Reconciliation**. If you do, the app and its calculations are working.
 
 ## Build and preview
 

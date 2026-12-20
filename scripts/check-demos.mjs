@@ -100,7 +100,8 @@ export function checkDemos({ pages, goten, trunks, bulma, fail }) {
   // public snapshot refuses it
   const bulmaPack = JSON.parse(readFileSync('site/bulma/demo/snapshot-info.json', 'utf8'))
   const bulmaLock = JSON.parse(readFileSync('bulma-demo.lock', 'utf8'))
-  if (data.bulma.bulma !== bulmaPack.commit || (!bulmaLock.dev && bulmaPack.commit !== readFileSync('bulma.ref', 'utf8').trim()))
+  // a pack kept at an earlier release (bulma-demo.lock "kept", plan 50; check-site checks that release) need not be from bulma.ref
+  if (data.bulma.bulma !== bulmaPack.commit || (!bulmaLock.dev && !bulmaLock.kept && bulmaPack.commit !== readFileSync('bulma.ref', 'utf8').trim()))
     fail(`demos: site-src/demos-bulma.json, the demo package and bulma.ref are not the same Bulma commit (rerun the extraction)`)
   // the steps and the code that reads them, as scripts/demos-extract-trunks.mjs fingerprints them
   // each module's extraction was read with its current steps and extraction code

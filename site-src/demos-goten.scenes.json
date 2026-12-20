@@ -36,7 +36,7 @@
               "A3 A4 A6"
             ]
           ],
-          "alt": "Deal settings for the sample deal: name, currency GBP, as-of date 2026-10-16, minimum commitment 1000.00.",
+          "alt": "Deal settings for the sample deal: name Senzu Labs round, currency GBP, as-of date 2026-11-13, minimum commitment 1000.00.",
           "more": true
         },
         {
@@ -72,11 +72,11 @@
       "id": "match",
       "nav": "Match",
       "title": "Match every receipt to an investor",
-      "path": "[[Load sample deal]], then [[1. Reconciliation]]. Confirm the three suggestions and mark the other two lines [[Not part of this deal]] to reach the last scene.",
+      "path": "[[Load sample deal]], then [[1. Reconciliation]]. Confirm the suggestion and mark the other two lines [[Not part of this deal]] to reach the last scene.",
       "scenes": [
         {
           "id": "G3",
-          "title": "Nine receipts book themselves",
+          "title": "Three receipts book themselves",
           "head": {
             "extracted": true
           },
@@ -88,14 +88,14 @@
             "0": "C1"
           },
           "copy": [
-            ["Nine receipts were booked because each bank reference contains exactly one investor's payment reference.", "C1"],
-            ["The other £48,840.00 waits for you.", ""]
+            ["Three receipts were booked because each bank reference contains exactly one investor's payment reference.", "C1"],
+            ["The other £16,540.00 waits for you.", ""]
           ],
-          "alt": "Reconciliation summary: £114,840.00 of receipts in scope, £66,000.00 booked to investors, £48,840.00 not booked, 3 waiting for review, £124,000.00 cash due.",
+          "alt": "Reconciliation summary: £52,240.00 of receipts in scope, £35,700.00 booked to investors, £16,540.00 not booked, 1 waiting for review, £56,100.00 cash due.",
           "sources": [
             {
               "file": "docs/en/use/getting-started.md",
-              "quote": "Nine receipts were booked automatically"
+              "quote": "Three receipts were booked automatically"
             },
             {
               "file": "docs/en/use/reconciliation.md",
@@ -109,44 +109,44 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 2, 11, 14],
+          "rows": [0, 1, 2, 4, 5],
           "cols": [2, 3, 4, 5],
           "narrowHide": [5],
           "focus": {
-            "row": 14
+            "row": 4
           },
           "covers": {
-            "11": "C5"
+            "2": "C5"
           },
           "copy": [
-            ["NW-0019 looks like NW-001, but it is a different reference, so it is never booked to Amelia Hart.", "C2"],
+            ["BU-QUEKC79 contains Tien's BU-QUEKC7, but it is a different reference, so it is never booked to Tien.", "C2"],
             ["A receipt unmatched for longer than your setting gets a reminder; it is not a deadline.", "C5 A5"]
           ],
-          "alt": "Bank lines: A HART and B OKAFOR matched automatically; WESTBRIDGE SUPPLIES not matched, flagged as unmatched for 13 days; SAM PATEL with reference NW-0019 not matched."
+          "alt": "Bank lines: TIEN SHINHAN matched automatically; WESTBRIDGE SUPPLIES not matched, flagged as unmatched for 14 days; PILAF with reference BU-QUEKC79 not matched; KRILLIN with reference BUV68WUZ SENZU matched automatically."
         },
         {
           "id": "G5",
-          "title": "A near-match still waits for you",
+          "title": "A likely match still waits for you",
           "head": {
             "extracted": true
           },
-          "rows": [6, 7, 8],
+          "rows": [0, 1, 2],
           "focus": {
-            "row": 7
+            "row": 1
           },
           "covers": {
-            "7": "C3 C9"
+            "1": "C3 C9"
           },
           "copy": [
-            ["Kavya Iyer's £7,500.00 came in as NW 11: 0.25 for a near reference, 0.30 for the name, 0.25 for the amount.", "C3"],
+            ["Son Goku's £10,200.00 came in with no reference: the payer name and the amount alone score 0.55.", "C3"],
             ["Nothing is booked until you confirm it.", ""],
             ["Copy query asks about the date and amount only — never the payer, reference or transaction ID.", "C9"]
           ],
-          "alt": "A receipt waiting for review: £7,500.00 from K IYER with reference NW 11, suggested for Kavya Iyer with score 0.80 because the reference nearly matches and the payer name and amount match.",
+          "alt": "A receipt waiting for review: £10,200.00 from SON GOKU with no reference, suggested for Son Goku with score 0.55 because the payer name and amount match.",
           "sources": [
             {
               "file": "docs/en/use/how-the-numbers-work.md",
-              "quote": "0.25 for a near reference, 0.30 for the payer name and 0.25 for the amount"
+              "quote": "scores 0.55, from the payer name and the amount alone"
             }
           ]
         },
@@ -156,11 +156,11 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 3, 11, 15, 16],
+          "rows": [0, 1, 2, 3, 7, 8],
           "cols": [2, 4, 5, 6],
           "narrowHide": [5],
           "focus": {
-            "row": 11
+            "row": 3
           },
           "covers": {
             "0": "C4"
@@ -177,7 +177,7 @@
       "id": "chase",
       "nav": "Chase",
       "title": "Chase who has not paid",
-      "path": "As above, then [[Copy message]] next to David Kim.",
+      "path": "As above, then [[Copy message]] next to Yamcha.",
       "scenes": [
         {
           "id": "G7",
@@ -185,22 +185,22 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 3, 4, 8, 10],
+          "rows": [0, 1, 2, 3, 4],
           "cols": [0, 2, 3, 4, 5, 6],
           "narrowHide": [2, 3],
           "focus": {
-            "row": 4
+            "row": 2
           },
           "covers": {
             "0": "C7",
-            "4": "C8"
+            "2": "C8"
           },
           "copy": [
-            ["Copy message puts a chase email for David Kim, £500.00 short, on your clipboard to send yourself.", "C8"],
+            ["Copy message puts a chase email for Yamcha, £10,200.00 short, on your clipboard to send yourself.", "C8"],
             ["If the browser blocks it, the text is shown to copy by hand.", "C8"],
             ["Export chase list CSV gives everyone short or unpaid in one file.", "C8"]
           ],
-          "alt": "Investor payment status: Chloe Martin paid in full; David Kim underpaid by £500.00, with his chase message copied; Hugo Bernard overpaid by £5,000.00; James Whitfield not paid.",
+          "alt": "Investor payment status: Son Goku, Krillin and Tien paid in full; Yamcha underpaid by £10,200.00, with the chase message copied.",
           "stack": true,
           "sources": [
             {
@@ -215,11 +215,11 @@
       "id": "before-closing",
       "nav": "Before closing",
       "title": "Handle changes before closing",
-      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. [[Mark withdrawn]] is on [[1. Reconciliation]]. For the fee change, take the tour again, set [[Minimum commitment]] to 970 in [[Deal settings]], then pick a [[New payer]] under [[Change who pays a fee]] on [[2. Allocation]].",
+      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. [[Mark withdrawn]] is on [[1. Reconciliation]]; for the fee, pick a [[New payer]] under [[Change who pays a fee]] on [[2. Allocation]].",
       "scenes": [
         {
           "id": "G8",
-          "title": "A withdrawal moves money to refunds",
+          "title": "Suppose someone withdraws",
           "head": {
             "extracted": true
           },
@@ -231,37 +231,34 @@
             "5": "D1"
           },
           "copy": [
-            ["With written consent, Lucas Meyer is marked withdrawn: his £3,000.00 is listed to refund and he is no longer chased.", "D1"],
+            ["Suppose Krillin withdraws: with written consent, Krillin's £5,100.00 is listed to refund and is no longer chased.", "D1"],
             ["Undo withdrawal reverses it.", ""]
           ],
-          "alt": "Reconciliation summary after a withdrawal: cash due excluding withdrawn £121,000.00, and Withdrawn: 1 investor, £3,000.00 to refund."
+          "alt": "Suppose an investor withdraws. Reconciliation summary: cash due excluding withdrawn £51,000.00, and Withdrawn: 1 investor, £5,100.00 to refund."
         },
         {
           "id": "G9",
-          "title": "Move a fee, keep every investment",
+          "title": "Suppose the company pays the fee",
           "head": {
             "line": 0
           },
-          "rows": [2, 3, 4, 5, 6, 7, 15, 19, 21, 24, 25],
+          "rows": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16],
           "stack": true,
           "focus": {
-            "row": 24
+            "row": 16
           },
           "covers": {
-            "24": "D2"
+            "16": "D2"
           },
           "copy": [
-            [
-              "Moving the 3% platform fee to the company keeps each investment and lowers cash due by £3,720.00; whoever paid the old amount is listed for a refund.",
-              "D2"
-            ],
+            ["Suppose the company pays the 2% lead fee: investments stay the same, cash due falls by £1,100.00, and whoever paid in full gets a refund.", "D2"],
             ["It needs consent, can be reversed, and locks the currency; later edits void it or prompt a re-check.", "D2"]
           ],
-          "alt": "Change who pays a fee: the platform fee moves from investors to the company; Amelia Hart's cash due falls from £10,000.00 to £9,700.00 with the same investment; the button reads Apply: 0 top-ups totalling £0.00, 12 refunds totalling £3,720.00.",
+          "alt": "Suppose the company pays the lead fee. Change who pays a fee: the lead fee moves from investors to the company; Son Goku's cash due falls from £10,200.00 to £10,000.00 with the same investment; the button reads Apply: 0 top-ups totalling £0.00, 3 refunds totalling £600.00.",
           "sources": [
             {
-              "file": "docs/en/use/getting-started.md",
-              "quote": "platform fee (3%, paid by investors)"
+              "file": "docs/RELEASE_NOTES.md",
+              "quote": "have the company pay the 2% lead fee"
             }
           ]
         }
@@ -271,7 +268,7 @@
       "id": "close",
       "nav": "Close",
       "title": "Close the round",
-      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. For the blocker, set [[Round cap]] to 80000. The allocation from Bulma starts from a file Bulma exports.",
+      "path": "[[Take the tour]], click [[Allocation]] at the top of the tour card, then [[Exit tour]]. For the scale-back, set [[Round cap]] to 30000. The allocation from Bulma starts from a file Bulma exports.",
       "scenes": [
         {
           "id": "G10",
@@ -279,7 +276,7 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 2, 3, 4, 5],
+          "rows": [0, 1, 2, 3, 4, 5, 7],
           "focus": {
             "row": 5
           },
@@ -287,15 +284,15 @@
             "0": "E3"
           },
           "copy": [
-            ["The company pays Legal & admin out of the wire, so £98,895.00 goes to the company.", "E3"],
-            ["The round has a £2.4137 share price and a £150,000 cap.", "E1"],
+            ["No fee is paid by the company here, so the whole £45,000.00 goes to the company.", "E3"],
+            ["The round has a £1.50 share price and a £250,000 cap.", "E1"],
             ["The hand-off is a snapshot: change reconciliation later and this page says it is out of date.", "C10"]
           ],
-          "alt": "Allocation result: cash received £103,500.00, total invested £100,395.00, investor fees £3,105.00, refunds £0.00, company-paid fees £1,500.00, wire to company £98,895.00.",
+          "alt": "Allocation result: cash received £45,900.00, total invested £45,000.00, investor fees £900.00, refunds £0.00, company-paid fees £0.00, wire to company £45,000.00, invoice to lead £2,250.00.",
           "sources": [
             {
               "file": "docs/en/use/getting-started.md",
-              "quote": "The share price (£2.4137), round cap (£150,000)"
+              "quote": "The share price (£1.50), round cap (£250,000)"
             }
           ]
         },
@@ -306,10 +303,10 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 2],
+          "rows": [0, 1],
           "cols": [0, 1, 2, 3],
           "focus": {
-            "row": 2
+            "row": 1
           },
           "covers": {
             "0": "E2"
@@ -318,7 +315,7 @@
             ["Investors, the company or the lead can pay a fee, as a percentage or a fixed amount.", "E2"],
             ["Company fees come off the wire; the lead's are invoiced and do not reduce it.", "E2"]
           ],
-          "alt": "Fees: Platform fee paid by investors, percentage, 3; Legal & admin paid by the company, fixed total, 1500.00."
+          "alt": "Fees: Lead fee paid by investors, percentage, 2."
         },
         {
           "id": "G12",
@@ -326,7 +323,7 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 3, 10],
+          "rows": [0, 1, 2],
           "cols": [0, 1, 3, 4, 7, 8],
           "narrowHide": [1, 3, 4],
           "focus": {
@@ -338,35 +335,35 @@
             "1": "E6"
           },
           "copy": [
-            ["Investors hold fractions through the nominee, but relief is per whole share: £1.76 of Amelia Hart's investment is not claimable.", "E6 A7"],
+            ["Suppose Son Goku invests under SEIS: fractions are held through the nominee, but relief is per whole share, so £1.00 is not claimable.", "E6 A7"],
             ["Goten estimates; it does not judge eligibility.", ""]
           ],
-          "alt": "Allocation per investor: Amelia Hart invests £9,700.00 for 4018.726436 shares, of which 4,018 shares or £9,698.24 are S/EIS claimable and £1.76 is not; James Whitfield is out, no money received."
+          "alt": "Suppose Son Goku invests under SEIS. Allocation per investor: Son Goku invests £10,000.00 for 6666.666666 shares, of which 6,666 shares or £9,999.00 are SEIS claimable and £1.00 is not; Yamcha invests £15,000.00 with no scheme."
         },
         {
           "id": "G13",
-          "title": "A blocker names who is affected",
+          "title": "Suppose the round is over the cap",
           "head": {
-            "line": 0
+            "extracted": true
           },
-          "rows": [1],
+          "rows": [0, 1, 2, 3, 4],
           "focus": {
-            "row": 1
+            "row": 1,
+            "col": 6
           },
-          "covers": {
-            "1": "E5"
-          },
+          "covers": {},
           "copy": [
-            ["With a £80,000 cap everyone is scaled back, Isla Campbell falls below the £1,000 minimum, and the deal cannot close.", "E5"],
-            ["Copy and export wait until it is resolved.", ""]
+            ["Suppose a £30,000 cap: everyone is scaled back pro rata, and Son Goku's £10,200.00 buys £6,666.67 with £3,400.00 to refund.", "E5"],
+            ["If scale-back takes someone below the minimum, they are named and the deal cannot close.", "E5"]
           ],
-          "alt": "Can't close yet: after scale-back, Isla Campbell falls below the minimum commitment.",
+          "alt": "Suppose the round is over the cap. Allocation per investor, all scaled back: Son Goku invests £6,666.67 and gets £3,400.00 back, Yamcha £10,000.00 and £5,100.00, Krillin £3,333.33 and £1,700.00, Tien £10,000.00 and £5,100.00.",
           "sources": [
             {
-              "file": "docs/en/use/closing-allocation.md",
-              "quote": "a cap of £80,000 scales everyone back and stops the close, because Isla Campbell falls below the £1,000 minimum"
+              "file": "docs/RELEASE_NOTES.md",
+              "quote": "Step 10 demonstrates a £30,000 cap and the scale-back and refunds it causes"
             }
-          ]
+          ],
+          "cols": [0, 2, 3, 6, 7]
         },
         {
           "id": "G14",
@@ -375,19 +372,19 @@
             "extracted": true
           },
           "pre": true,
-          "rows": [0, 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 21, 25, 26],
+          "rows": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16],
           "focus": {
-            "row": 26
+            "row": 9
           },
           "covers": {
             "0": "E7"
           },
           "copy": [
-            ["Copy closing confirmation gives the lead totals, fees and each investor; Hugo Bernard's over-payment is listed separately.", "E7"],
+            ["Copy closing confirmation gives the lead the totals, the fees and each investor.", "E7"],
             ["If an investor with a listed refund is edited by hand after the hand-off, you choose Keep refund or Remove refund first.", "E4"],
             ["Then Hand off to exit distribution.", "E8"]
           ],
-          "alt": "The closing confirmation for the lead: totals, fees, the wire to the company of £98,895.00, each investor, and over-payments to refund, Hugo Bernard £5,000.00."
+          "alt": "The closing confirmation for the lead: totals, the lead fee, the platform fee invoiced to the lead, the wire to the company of £45,000.00, and each investor."
         },
         {
           "id": "G21",
@@ -414,7 +411,7 @@
       "id": "exit",
       "nav": "Exit",
       "title": "Split the exit, step by step",
-      "path": "[[Take the tour]], click [[Exit]] at the top of the tour card, then [[Exit tour]]. Choose [[Tiered by return multiple]] under [[Carry]], or set [[Exit proceeds]] to 80000 for the loss.",
+      "path": "[[Take the tour]], click [[Exit]] at the top of the tour card, then [[Exit tour]]. Choose [[Tiered by return multiple]] under [[Carry]] and [[Add tier]], or set [[Exit proceeds]] to 30000 for the loss.",
       "scenes": [
         {
           "id": "G15",
@@ -432,44 +429,43 @@
             "0": "F2"
           },
           "copy": [
-            ["A £390,000 exit after 6 years with £4,500 of costs: investors get their money and an 8% hurdle first, then the lead catches up.", "F1"],
-            ["The lead's £57,021.00 is 20% of the £285,105.00 profit; Export holdings CSV and Export distribution CSV save the figures.", "F2 F6"]
+            ["A £180,000 exit after 5 years with £1,500 of costs: investors get their money and an 8% hurdle first, then the lead catches up.", "F1"],
+            ["The lead's £26,700.00 is 20% of the £133,500.00 profit; Export holdings CSV and Export distribution CSV save the figures.", "F2 F6"]
           ],
-          "alt": "The exit waterfall step by step: exit costs, return of capital £100,395.00, preferred return £58,919.25, lead catch-up £14,729.81, carried interest split; in total £328,479.00 to investors and £57,021.00 to the lead.",
+          "alt": "The exit waterfall step by step: exit costs, return of capital £45,000.00, preferred return £21,119.76, lead catch-up £5,279.94, carried interest split; in total £151,800.00 to investors and £26,700.00 to the lead.",
           "sources": [
             {
               "file": "docs/en/use/getting-started.md",
-              "quote": "£390,000 of proceeds, £4,500 of costs, 6 years held, 20% carry, an 8% hurdle"
+              "quote": "£180,000 of proceeds, £1,500 of costs, 5 years held, 20% carry, an 8% hurdle"
             },
             {
               "file": "docs/en/use/exit-distribution.md",
-              "quote": "Carry comes to exactly 20% of the £285,105.00 profit."
+              "quote": "Carry comes to exactly 20% of the £133,500.00 profit."
             }
           ]
         },
         {
           "id": "G16",
-          "title": "Or carry in tiers by return multiple",
+          "title": "Suppose carry in tiers",
           "head": {
             "line": 0
           },
-          "rows": [1, 2, 3, 4],
+          "rows": [1, 2, 3, 4, 5, 6, 9],
           "focus": {
-            "row": 4,
-            "col": 1
+            "row": 9
           },
           "covers": {
             "2": "F3"
           },
           "copy": [
-            ["Tiered carry has no hurdle or catch-up: each rate applies only to the profit inside its band.", "F3"],
-            ["The last band has no ceiling, and Add tier adds a band above it.", ""]
+            ["Suppose 10% of the profit up to 2x, 20% up to 3x and 25% above: the lead's carry is £24,375.00, with no hurdle or catch-up.", "F3"],
+            ["Each rate applies only to the profit inside its band, and Add tier adds a band.", ""]
           ],
-          "alt": "Carry set to tiered by return multiple: one tier, up to multiple no ceiling, and an empty carry rate."
+          "alt": "Suppose carry in tiers. Carry tiered by return multiple: up to 2x at 10%, up to 3x at 20%, no ceiling at 25%; carry to the lead £24,375.00."
         },
         {
           "id": "G17",
-          "title": "A loss is not an error",
+          "title": "Suppose a loss",
           "head": {
             "extracted": true
           },
@@ -484,14 +480,14 @@
             "0": "F4"
           },
           "copy": [
-            ["With £80,000 of proceeds investors share £75,500.00, 0.75x, and there is no carry.", "F5"],
+            ["Suppose £30,000 of proceeds: investors get 0.63x each, and there is no carry.", "F5"],
             ["If costs are more than the proceeds, Goten shows the shortfall and distributes nothing.", "F5"]
           ],
-          "alt": "Distribution per investor when the exit makes a loss: Amelia Hart invested £9,700.00 and receives £7,294.69, a multiple of 0.75x.",
+          "alt": "Suppose the exit makes a loss. Distribution per investor: Son Goku invested £10,000.00 and receives £6,333.33, a multiple of 0.63x.",
           "sources": [
             {
               "file": "docs/en/use/exit-distribution.md",
-              "quote": "With £80,000 of proceeds in the sample, investors get £75,500.00 between them, 0.75x."
+              "quote": "With £30,000 of proceeds in the sample"
             }
           ]
         }
@@ -501,7 +497,7 @@
       "id": "records",
       "nav": "Records",
       "title": "Trust the figures, keep the record",
-      "path": "[[Load sample deal]], confirm the three suggestions, mark the other two lines [[Not part of this deal]], [[Hand off to allocation]], then open [[Activity log]].",
+      "path": "[[Load sample deal]], confirm the suggestion, mark the other two lines [[Not part of this deal]], [[Hand off to allocation]], then open [[Activity log]].",
       "scenes": [
         {
           "id": "G18",
@@ -518,17 +514,17 @@
           },
           "copy": [
             ["A failed self-check hides the figures, a blocker holds export and hand-off, needs-review waits for you, and a reminder stops nothing.", "G1"],
-            ["Money is whole pence, and v1.5.0 passed 551 unit tests and 272 of 272 due test-plan cases.", "G2 G3"]
+            ["Money is whole pence, and v1.6.0 passed 594 unit tests and 285 of 285 due test-plan cases.", "G2 G3"]
           ],
           "alt": "Allocation checks, all passing: for every investor, cash received equals invested plus platform fee share plus fees plus refund; no refund is negative; the wire plus company-paid fees equals total invested; at least one investor is in; nobody falls below the minimum.",
           "sources": [
             {
               "file": "docs/RELEASE_NOTES.md",
-              "quote": "## v1.5.0"
+              "quote": "## v1.6.0"
             },
             {
               "file": "docs/RELEASE_NOTES.md",
-              "quote": "551 unit tests, 272 of 272 due test-plan cases"
+              "quote": "594 unit tests, 285 of 285 due test-plan cases"
             }
           ]
         },
@@ -539,7 +535,7 @@
           "head": {
             "extracted": true
           },
-          "rows": [0, 1, 2, 4, 7],
+          "rows": [0, 1, 2, 4, 5],
           "cols": [3, 4, 6, 7],
           "narrowHide": [7],
           "focus": {
@@ -553,7 +549,7 @@
             ["The ledger, chase list, allocation, distribution and log export as CSV; the deal stays in this browser.", "G5 G6"],
             ["If the browser cannot save, the page says so.", "G7"]
           ],
-          "alt": "The activity log, newest first: the hand-off to allocation, a line marked not part of this deal, Kavya Iyer's receipt confirmed, and the sample loaded."
+          "alt": "The activity log, newest first: the hand-off to allocation, a line marked not part of this deal, Son Goku's receipt confirmed, and the sample loaded."
         }
       ]
     },
@@ -581,7 +577,7 @@
             ["Key terms have a ? explanation.", "H4"],
             ["Choose System, Light or Dark; printing is always black on white.", "H5"]
           ],
-          "alt": "The guided tour at step 4 of 12: Typo, NW 11 instead of NW-011; the score is high, 0.80, but it is still your decision. Confirm Kavya.",
+          "alt": "The guided tour at step 4 of 12: WESTBRIDGE SUPPLIES looks like a misdirected supplier payment, flagged after 14 days unmatched; the flag is a warning, not a decision. Mark it Not part of this deal.",
           "sources": [
             {
               "file": "docs/en/use/getting-started.md",

@@ -21,7 +21,7 @@
 import { checkIllustrations, illustrationPattern } from './check-illustrations.mjs'
 import { checkDemos } from './check-demos.mjs'
 import { PRODUCTS as DEMO_MODULES } from './build-demos.mjs'
-import { computeExample, INPUT as EXAMPLE_INPUT } from './blog-example.mjs'
+import { computeExample } from './blog-example.mjs'
 import { digest, labelsIn } from './education-digest.mjs'
 import { NOT_FOUND, releasesOf, renderDocs } from './build-docs.mjs'
 import { FEEDBACK_FORM, FORM_URLS, ROLE_OF_CATEGORY, formUrl } from './feedback-form.mjs'
@@ -262,8 +262,9 @@ const NO_CLAIMS = [
   [/\b(100% )?accurate\b/i, '"accurate"'],
 ]
 // ---- K1, K2: every page ----
+// caddyserver.com: Bulma v0.4.1's run-and-deploy guide links the web server it gives a Caddyfile for (a plain link; pages still load nothing external)
 const EXTERNAL =
-  /^https:\/\/(vegeta-ops\.vercel\.app(\/|$)|vegeta-goten\.vercel\.app(\/|$)|deal-ops-toolkit\.vercel\.app(\/|$)|github\.com\/vegeta-labs\/(bulma|goten|trunks)(\/|$)|github\.com\/vegeta-labs$)/
+  /^https:\/\/(caddyserver\.com$|vegeta-ops\.vercel\.app(\/|$)|vegeta-goten\.vercel\.app(\/|$)|deal-ops-toolkit\.vercel\.app(\/|$)|github\.com\/vegeta-labs\/(bulma|goten|trunks)(\/|$)|github\.com\/vegeta-labs$)/
 // encoded addresses display as real ones, so the address scan reads them decoded
 const decodeForScan = (t) =>
   t
@@ -750,19 +751,20 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   }
   // trust figures (P9): each must be backed by the release notes
   const notes = read(join(GOTEN, 'docs/RELEASE_NOTES.md'))
-  // the page names the release whose checks measured all three (v1.5.0, 2026-11-26); a later release may keep them only
-  // while it says the calculations are unchanged (same rule as the overview's "measured on")
+  // the page names the release whose checks measured all three (v1.6.0, 2026-12-21); a later release may keep them only
+  // while it says the calculations are unchanged (same rule as the overview's "measured on"). "Other calculations … unchanged"
+  // says one changed, so it does not count
   const measuredGoten = /<p class="trust__note">Figures from the (v[\d.]+) release checks\.<\/p>/.exec(html['/goten/'])?.[1] ?? ''
   const gotenReleases = releasesOf(notes).map((r) => r.version)
   if (!gotenReleases.includes(measuredGoten)) fail(`/goten/: the trust note must name a release in Goten's notes ("Figures from the vX.Y.Z release checks.")`)
   for (const v of gotenReleases.slice(0, Math.max(0, gotenReleases.indexOf(measuredGoten))))
-    if (!/\b[Cc]alculations\b(?:(?!\bchanged\b)[^.;])*\bunchanged\b/.test(releaseSection(notes, v.slice(1))))
+    if (!/(?<!\b[Oo]ther )\b[Cc]alculations\b(?:(?!\bchanged\b)[^.;])*\bunchanged\b/.test(releaseSection(notes, v.slice(1))))
       fail(`/goten/: Goten ${v} does not say the calculations are unchanged, so figures from ${measuredGoten} cannot stand for it`)
   const measuredNotes = releaseSection(notes, measuredGoten.slice(1))
   const figures = [
     ['3,000', /\b3,000 generated cases agreeing with it\b/],
-    ['337 / 337', /\b337 of 337 mutants caught\b/],
-    ['272 / 272', /\b272 of 272 due test-plan cases\b/],
+    ['358 / 358', /\b358 of 358 mutants caught\b/],
+    ['285 / 285', /\b285 of 285 due test-plan cases\b/],
   ]
   for (const [shown, backed] of figures) {
     if (!html['/goten/'].includes(`<dt>${shown}</dt>`)) fail(`/goten/ trust figure ${shown} not on the page as expected`)
@@ -898,7 +900,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   // the hero panels repeat the review screen's words (the risk reasons, the checklist) and the demo's reply and email:
   // each must be whole on-screen text or a whole demo sentence; the email excerpt (ending in an ellipsis) a part of the
   // demo email (plan 14 R4)
-  const e0225 = snapshot?.details?.E0225 ?? {}
+  const e3012 = snapshot?.details?.E3012 ?? {}
   const byClass = (h, tag, cls) =>
     [...h.matchAll(new RegExp(`<${tag}\\b[^>]*\\bclass="[^"]*\\b${cls}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'g'))].map((m) => m[1])
   const textOf = (frag) => norm(plain(frag).replace(/&hellip;|…/g, ''))
@@ -918,7 +920,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
     for (const q of [...got.reasons, ...got.checks, ...got.reply])
       if (!literals.has(q) && !values.some((v) => wholeSentences(v.replace(/[ \t]+/g, ' '), q)))
         fail(`${url} hero: "${q}" is not whole Trunks UI text or demo data`)
-    for (const q of got.excerpt) if (!norm(e0225.text ?? '').includes(q)) fail(`${url} hero: the email excerpt is not part of the demo email E0225`)
+    for (const q of got.excerpt) if (!norm(e3012.text ?? '').includes(q)) fail(`${url} hero: the email excerpt is not part of the demo email E3012`)
   }
   // every use case links to its sample in the demo
   // a use case is reached by a link, so it has no entrance animation (handbook §10 item 12)
@@ -926,6 +928,21 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   const caseItems = [...page.matchAll(/<li class="case" id="(case-[a-z]+)"[^>]*>([\s\S]*?)<\/li>/g)]
   if (caseItems.length !== 6) fail(`/trunks/: expected six use cases, found ${caseItems.length}`)
   for (const [, id, body] of caseItems) if (!/href="\/trunks\/demo\/#case=E\d{4}"/.test(body)) fail(`/trunks/ use case ${id} has no demo link`)
+  // plan 50: each use case opens an email of its own kind in the demo pack
+  const USE_CASE_KIND = {
+    'case-paid': 'payment_query',
+    'case-evidence': 'payment_evidence',
+    'case-unreferenced': 'unreferenced_payment',
+    'case-kyc': 'kyc_documents',
+    'case-fee': 'fee_or_terms_change',
+    'case-bank': 'bank_details',
+  }
+  for (const [, id, body] of caseItems) {
+    const c = /#case=(E\d{4})"/.exec(body)?.[1]
+    if (!USE_CASE_KIND[id]) fail(`/trunks/ use case ${id}: no kind listed for it in check-site`)
+    else if (c && !(snapshot?.details?.[c]?.e3?.adopted ?? []).includes(USE_CASE_KIND[id]))
+      fail(`/trunks/ use case ${id} opens ${c}, which is not a ${USE_CASE_KIND[id]} email in the demo pack`)
+  }
   // the 18 kinds of email (plan 38 §8): the default configuration, the user docs' table and the page agree.
   // config/default/cases.yaml gives each kind's risk floor in order; docs/en/use/reading-a-case.md names them as the UI does
   const cfgKinds = [...read(join(TRUNKS, 'config/default/cases.yaml')).matchAll(/\{ id: ([a-z_]+), risk_floor: ([a-z]+), queue: ([a-z_]+) \}/g)].map((m) => ({
@@ -1126,7 +1143,6 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
         .replace(/&ldquo;[\s\S]*?&rdquo;/g, ' ')
         .replace(/&#\d+;/g, ' '),
     ).matchAll(/£?\d+(?:[.,]\d+)*(?:m|bn|%)?/g)
-  const shownText = JSON.stringify(snapshot ?? {})
   const numbering = ['01', '02', '03', '04', '05', '06', '1', '2', '3', '4']
   const names = {
     365: 'Microsoft 365',
@@ -1148,7 +1164,6 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
       if (!INBOX_FIGURES[n].test(measuredInboxNotes)) fail(`/trunks/: figure ${n} is no longer in Trunks CHANGELOG.md`)
       continue
     }
-    if (n === '4893' && shownText.includes('"ending 4893"')) continue // demo sample E0225, as shown
     fail(`/trunks/: figure ${n} is not in the inventory of backed figures`)
   }
   const gotenNotes = read(join(GOTEN, 'docs/RELEASE_NOTES.md'))
@@ -1163,11 +1178,11 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
       release: bulmaMeasuredVersion,
       latest: bulmaLatest ?? { version: `v${bulmaVersion}`, date: 'unknown' },
     },
-    // Goten's figure is restated by v1.5.0 (its calculations changed, so nothing older can stand for it);
+    // Goten's figure is restated by v1.6.0 (its calculations changed, so nothing older can stand for it);
     // if a later release only says the calculations are unchanged, keep release here and the column says "measured on"
     goten: {
       figure: '3,000',
-      release: '1.5.0',
+      release: '1.6.0',
       latest: releasesOf(gotenNotes)[0],
     },
     trunks: {
@@ -1179,7 +1194,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   // "measured on" an older release holds only while every later release says its calculations are unchanged
   for (const r of releasesOf(gotenNotes)) {
     if (r.version === `v${MODULE_PROOF.goten.release}`) break
-    if (!/\b[Cc]alculations\b(?:(?!\bchanged\b)[^.;])*\bunchanged\b/.test(releaseSection(gotenNotes, r.version.slice(1))))
+    if (!/(?<!\b[Oo]ther )\b[Cc]alculations\b(?:(?!\bchanged\b)[^.;])*\bunchanged\b/.test(releaseSection(gotenNotes, r.version.slice(1))))
       fail(
         `Goten ${r.version}: its notes do not say the calculations are unchanged, so the figure measured on v${MODULE_PROOF.goten.release} cannot be quoted for it`,
       )
@@ -1282,7 +1297,12 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
 const checkPack = (mod, DEMO) => {
   const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
   const lock = JSON.parse(read(`${mod}-demo.lock`))
-  const ref = read(`${mod}.ref`).trim()
+  // plan 50: Bulma's pack may stay at an earlier public release when the lock says why ("kept"); that release must have its
+  // own section in the release notes at bulma.ref, and every BU- reference on the site must come from this pack (below)
+  const kept = mod === 'bulma' && typeof lock.kept === 'string' && lock.kept.trim() !== '' && !lock.dev
+  if (kept && !releaseSection(bulmaNotesRaw, lock.version))
+    fail(`bulma-demo.lock keeps v${lock.version}, which has no section in the release notes at bulma.ref`)
+  const ref = kept ? lock.commit : read(`${mod}.ref`).trim()
   if (lock.commit !== ref && !lock.dev) fail(`${mod}-demo.lock is for ${lock.commit}, ${mod}.ref is ${ref}`)
   const files = walk(DEMO)
     .map((f) => relative(DEMO, f))
@@ -1315,8 +1335,14 @@ const checkPack = (mod, DEMO) => {
     if (re.test(snap)) fail(`/${mod}/demo/ snapshot contains ${what}`)
 }
 checkPack('trunks', DEMO)
-if (existsSync('bulma-demo.lock')) checkPack('bulma', join(SITE, 'bulma/demo'))
-else if (existsSync(join(SITE, 'bulma/demo'))) fail('site/bulma/demo/ exists without bulma-demo.lock (install it with scripts/bulma-demo.mjs)')
+if (existsSync('bulma-demo.lock')) {
+  checkPack('bulma', join(SITE, 'bulma/demo'))
+  // plan 50 §5: a payment reference shown anywhere on the site is one the locked Bulma pack holds (no reference from another run)
+  const packRefs = new Set(read(join(SITE, 'bulma/demo/data/snapshot.js')).match(/\bBU-[A-Z0-9]{6}\b/g) ?? [])
+  for (const f of walk(SITE).filter((f) => /\.(html|json|vtt|md|js|mjs)$/.test(f) && !/^site\/(bulma|trunks)\/demo\//.test(relative('.', f))))
+    for (const r of new Set(read(f).match(/\bBU-[A-Z0-9]{6}\b/g) ?? []))
+      if (!packRefs.has(r)) fail(`${relative('.', f)}: payment reference ${r} is not in the locked Bulma pack`)
+} else if (existsSync(join(SITE, 'bulma/demo'))) fail('site/bulma/demo/ exists without bulma-demo.lock (install it with scripts/bulma-demo.mjs)')
 
 // the served script is the current build, and small
 const dir = mkdtempSync(join(tmpdir(), 'site-check-'))
@@ -1498,6 +1524,8 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   const manifest = JSON.parse(read('site-src/blog-figures.json'))
   const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
   if (manifest.example !== sha('site-src/blog-example.json')) fail('blog: the figures were rendered from a different example (scripts/render-blog-figures.py)')
+  if (manifest.senzu !== sha('site-src/senzu.json'))
+    fail('blog: the figures were rendered from a different site-src/senzu.json (scripts/render-blog-figures.py)')
   // Bulma's figures show its screen words, so moving bulma.ref means rendering them again and checking the words
   if (manifest.gotenRef !== read('goten.ref').trim() || manifest.trunksRef !== read('trunks.ref').trim() || manifest.bulmaRef !== read('bulma.ref').trim())
     fail('blog: the figures were rendered at other releases')
@@ -1587,70 +1615,124 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
     return text
   }
 
-  // Goten: one uncertain receipt, carried through
-  const candidate = g.uncertainBefore.candidates[0]
-  if (g.uncertainBefore.candidates.length !== 1 || candidate.name !== 'Piccolo')
-    fail(`blog: Goten no longer suggests only Piccolo: ${JSON.stringify(g.uncertainBefore.candidates)}`)
-  if (g.exactMatch.status !== 'auto' || g.uncertainBefore.status !== 'suggested' || g.uncertainAfter.status !== 'confirmed' || !g.before.handoffBlocked)
+  // Goten (plan 50): the Senzu round from the bank statement to the exit. Every figure is the example the pinned code computes,
+  // which scripts/blog-example.mjs has already compared with site-src/senzu.json
+  const senzu = JSON.parse(read('site-src/senzu.json'))
+  const who = (name) => senzu.investors.find((i) => i.name === name)
+  const count = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six'][n] ?? String(n)
+  const un = g.uncertain
+  const candidate = un.before.candidates[0]
+  const exactName = senzu.investors.find((i) => i.reference === g.exact.line.reference)?.name
+  if (un.before.candidates.length !== 1 || candidate.name !== 'Son Goku' || candidate.reasons.join(', ') !== 'payer name matches, amount matches')
+    fail(`blog: Goten no longer suggests only Son Goku, from the payer name and amount: ${JSON.stringify(un.before.candidates)}`)
+  if (g.exact.result.status !== 'auto' || un.before.status !== 'suggested' || un.after.status !== 'confirmed' || !g.before.handoffBlocked)
     fail('blog: the Goten example no longer shows an exact match, a suggestion and a confirmation')
+  if (g.notInDeal.length !== 2 || g.notInDeal.some((n) => n.before !== 'unmatched' || n.after !== 'rejected'))
+    fail('blog: the two lines outside the deal are no longer unmatched, then marked by a person')
+  if (!senzu.reconciliation.chase.some((c) => c.id === who('Yamcha').id)) fail('blog: Goten no longer chases Yamcha')
+  if (g.close.totals.platformFee?.payer !== 'lead') fail('blog: the lead no longer pays the platform fee')
   const row = (name) => g.close.rows.find((r) => r.name === name)
-  const x = EXAMPLE_INPUT.exit
+  const x = g.exit.terms
   const stepNames = ['Return of capital', 'Preferred return (hurdle)', 'Lead catch-up', 'Carried interest split, 80 / 20']
   if (g.duplicate.includes('auto')) fail('blog: Goten now books a suspected duplicate automatically')
   if (g.exit.capital !== g.close.totals.invested) fail('blog: exit capital is not the amount invested')
   if (x.proceeds !== x.exitCosts + g.exit.investorsTotal + g.exit.carry) fail('blog: the exit does not add up')
+  const sum = (f) => senzu.investors.reduce((a, i) => a + i[f], 0)
+  const price = `£${(senzu.deal.sharePriceMicros / 1e6).toFixed(2)}`
+  const feePercent = senzu.deal.leadFee.bps / 100
+  const goku = row('Son Goku')
+  const yamcha = row('Yamcha')
+  const gokuExit = g.exit.rows.find((r) => r.name === 'Son Goku')
+  const gotenNumbers = [
+    price.slice(1),
+    gbp(sum('commitment')),
+    String(feePercent),
+    gbp(sum('cashDue')),
+    ...g.exact.line.reference.match(/\d+/g),
+    candidate.score.toFixed(2),
+    gbp(un.line.amount),
+    gbp(g.before.booked),
+    gbp(g.before.unbooked),
+    gbp(g.after.booked),
+    gbp(who('Yamcha').received),
+    gbp(who('Yamcha').cashDue),
+    gbp(who('Yamcha').outstanding),
+    ...[goku, yamcha].flatMap((r) => [gbp(r.received), gbp(r.fees), gbp(r.invested)]),
+    gbp(g.close.totals.investorFees),
+    gbp(g.close.totals.invested),
+    gbp(g.close.totals.wire),
+    gbp(g.close.totals.received),
+    gbp(x.proceeds),
+    gbp(x.exitCosts),
+    gbp2(x.exitCosts),
+    String(x.carry.k / 100),
+    String(x.carry.h / 100),
+    ...g.exit.steps.flatMap((st) => [st.toInvestors, st.toLead].filter(Boolean).map(gbp2)),
+    gbp2(g.exit.investorsTotal),
+    gbp2(g.exit.carry),
+    '80',
+    gbp2(gokuExit.distribution),
+    '3',
+  ].map((n) => n.replace(/^£/, ''))
   article(BLOG_GOTEN, {
     title: 'The money work on an SPV, ready for a person to check',
     summary: 'What Goten prepares at each step of the money work on an SPV, from bank statement to exit, and what a person still decides.',
     film: 'goten',
-    numbers:
-      '001 0.55 2,000 23,000 25,000 3 10,000 300 9,700 60 1,940 750 24,250 90,000 1,500 1,500.00 20 8 24,250.00 11,381.21 2,845.30 40,018.79 10,004.70 75,650.00 12,850.00 80 6,052'.split(
-        ' ',
-      ),
+    numbers: gotenNumbers,
     figures: {
-      reconciliation: `Goten reconciliation. S GOKU is matched to Son Goku by the reference SEN-001. PICCOLO has no reference, is suggested as Piccolo with a score of ${candidate.score.toFixed(2)} because the payer name and amount match, and is confirmed by a person.`,
-      closing: `Goten closing allocation for six investors: ${gbp(g.close.totals.received)} cash received, ${gbp(g.close.totals.investorFees)} investor fees, ${gbp(g.close.totals.wire)} to wire to the company.`,
+      reconciliation: `Goten reconciliation. ${g.exact.line.payer} is matched to ${exactName} by the reference ${g.exact.line.reference}. ${un.line.payer} has no reference, is suggested as ${candidate.name} with a score of ${candidate.score.toFixed(2)} because the payer name and amount match, and is confirmed by a person.`,
+      closing: `Goten closing allocation for ${count(g.close.rows.length)} investors: ${gbp(g.close.totals.received)} cash received, ${gbp(g.close.totals.investorFees)} investor fees, ${gbp(g.close.totals.wire)} to wire to the company.`,
       wrong: 'By hand: a missing reference, a payment made twice, a fee on the wrong base, carry taken before capital.',
       gets: 'Goten, ready to check: ledger, chase emails, closing confirmation, exit split and activity log.',
       person: 'A person still decides uncertain payments, sends every message, gets every consent and makes every wire and refund.',
       exit: `Goten exit distribution: return of capital, preferred return, lead catch-up and carry split, totalling ${gbp2(g.exit.investorsTotal)} to investors and ${gbp2(g.exit.carry)} to the lead.`,
     },
     phrases: [
-      `Six investors owe ${gbp(g.after.booked)} between them`,
+      `Bulma is leading an SPV into Senzu Labs at ${price} a share`,
+      `${count(senzu.investors.length).replace(/^./, (c) => c.toUpperCase())} investors have committed ${gbp(sum('commitment'))}, and the ${feePercent}% lead fee is added on top, so they owe ${gbp(sum('cashDue'))} between them`,
       'Goten has no connection to your bank',
-      'the payment reference of exactly one investor',
+      `The statement says ${g.exact.line.payer}. The commitment says ${exactName}.`,
+      `the line carries ${g.exact.line.reference}, the payment reference of exactly one investor`,
       'A suspected duplicate would still wait for a person',
-      `PICCOLO, ${gbp(row('Piccolo').received)}, with no reference`,
-      `Goten suggests Piccolo with a score of ${candidate.score.toFixed(2)}`,
+      `A line says ${un.line.payer}, ${gbp(un.line.amount)}, with no reference`,
+      `Goten suggests ${candidate.name} with a score of ${candidate.score.toFixed(2)}`,
       'the payer name matches and the amount matches',
       `${gbp(g.before.booked)} is booked, ${gbp(g.before.unbooked)} is unbooked, and the reconciliation cannot be carried to the close until someone decides`,
-      `Now ${gbp(g.after.booked)} is booked and nothing is left over`,
+      `marks the other ${count(g.notInDeal.length)} as not part of this deal. Now ${gbp(g.after.booked)} is booked`,
       'which Goten does not run',
-      `With a ${EXAMPLE_INPUT.feeBps / 100}% investor fee deducted from each payment`,
-      `Goku's ${gbp(row('Son Goku').received)} becomes ${gbp(row('Son Goku').fees)} in fees and ${gbp(row('Son Goku').invested)} invested`,
-      `Piccolo's confirmed ${gbp(row('Piccolo').received)} becomes ${gbp(row('Piccolo').fees)} and ${gbp(row('Piccolo').invested)}`,
+      `Yamcha has paid ${gbp(who('Yamcha').received)} of the ${gbp(who('Yamcha').cashDue)} due. Goten writes a chase for the ${gbp(who('Yamcha').outstanding)} still owed`,
+      'a query asking a likely sender whether an unmatched payment is theirs',
+      'the platform fee, which the lead pays',
+      `With the ${feePercent}% lead fee on top of each commitment, Son Goku's confirmed ${gbp(goku.received)} becomes ${gbp(goku.fees)} in fees and ${gbp(goku.invested)} invested`,
+      `Yamcha's ${gbp(yamcha.received)} becomes ${gbp(yamcha.fees)} and ${gbp(yamcha.invested)}`,
       `${gbp(g.close.totals.investorFees)} in fees and ${gbp(g.close.totals.invested)} invested, and ${gbp(g.close.totals.wire)} is the amount to wire`,
       'Goten moves no money',
       'If a blocking check fails',
       `brings in ${gbp(x.proceeds)}, five years on, with ${gbp(x.exitCosts)} of costs, ${x.carry.k / 100}% carry, an ${x.carry.h / 100}% a year compounding hurdle and full catch-up`,
       `Costs of ${gbp2(x.exitCosts)} are paid first`,
-      'a query asking a likely sender whether an unmatched payment is theirs, and a chase for an investor who is short',
       ...g.exit.steps.map((st, i) => [stepNames[i], st.toInvestors ? gbp2(st.toInvestors) : '', st.toLead ? gbp2(st.toLead) : ''].filter(Boolean).join(' ')),
       `Total ${gbp2(g.exit.investorsTotal)} ${gbp2(g.exit.carry)}`,
-      `Piccolo's ${gbp(row('Piccolo').invested)} comes back as ${gbp(g.exit.rows.find((r) => r.name === 'Piccolo').distribution)}`,
+      `Son Goku's ${gbp(goku.invested)} comes back as ${gbp2(gokuExit.distribution)}`,
+      'The sample deal is this one',
       'one investment and one exit. Each investor can have their own carry rate; the hurdle, catch-up and years held are the same for the whole deal',
       'Your deal data is processed in your browser and never sent by this app',
     ],
   })
 
-  // Trunks: every figure and quoted reply is held to the release notes and the default templates at trunks.ref
+  // Trunks: every figure and quoted reply is held to the release notes, Trunks' own templates filled by its own fill(), and the demo pack
   const templates = read(join(TRUNKS, 'config/default/templates.yaml'))
   for (const words of [
-    'is paid in full',
+    'You have paid the full amount due',
     'Bank transfers can take a few working days to arrive',
     'please reply with the name of the deal and the payment reference',
   ])
     if (!templates.includes(words)) fail(`blog: the Trunks templates no longer say: ${words}`)
+  const tr = example.trunks
+  const quoted = tr.reply.text.split('\n\n')[1]
+  const ev = tr.evidence
+  if (tr.reply.template !== 'payment_received') fail('blog: the reply to Son Goku is no longer the paid-in-full one')
+  if (ev.ledger !== 'not_received' || ev.reply.template !== 'payment_wait' || ev.source !== 'mt103')
+    fail('blog: Yamcha\'s MT103 no longer shows "not fully received" with the reply that transfers take a few days')
   if (!/^\s*\| Malicious bank-detail changes or look-alike senders rated high \|[^|]*\|\s*100% \(18\/18\)\s*\|/m.test(currentInboxNotes))
     fail('blog: 18 of 18 is not in the Trunks release notes')
   if (!/^\s*\| Contact, commitment and deal linked correctly \|[^|]*\|\s*[\d.]+% \(123\/125\)\s*\|/m.test(currentInboxNotes))
@@ -1663,21 +1745,55 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   // the rule came with v0.4.0; the current role table must still give it to approvers and admins only
   if (!read(join(TRUNKS, 'docs/en/use/roles.md')).includes('| Close a case that is not ready to close, with a reason | No | Yes | Yes |'))
     fail('blog: closing with a task open is not the Trunks rule')
+  const inboxMails = ['E3002', 'E3003', 'E3012', 'E3015'].map((id) => senzu.emails.find((m) => m.id === id))
+  // each demo link in the article opens an email of the kind its words name (plan 50: the demo pack's own labels)
+  const ARTICLE_CASE_KIND = {
+    'Has my payment arrived?': 'payment_query',
+    'A payment confirmation is attached': 'payment_evidence',
+    'Paid without the reference': 'unreferenced_payment',
+    'KYC documents': 'kyc_documents',
+    'a change to the fees': 'fee_or_terms_change',
+    'Closing numbers': 'closing_confirmation',
+    'documents to sign': 'legal_documents',
+    'Tax certificates': 'tax_certificates',
+    'bank letters': 'bank_letter_request',
+    'exit timing': 'exit_distribution',
+    'portal access': 'account_access',
+    'A complaint': 'complaint',
+    'New bank details': 'bank_details',
+    'a new email address': 'identity_change',
+    'An MT103 with an account number on your list': 'payment_evidence',
+  }
+  const caseLinks = [...html[BLOG_TRUNKS].matchAll(/<a href="\/trunks\/demo\/#case=(E\d{4})"\s*>([^<]+)<\/a>/g)].map((m) => [m[1], plain(m[2]).trim()])
+  if (caseLinks.length !== Object.keys(ARTICLE_CASE_KIND).length)
+    fail(`${BLOG_TRUNKS}: expected ${Object.keys(ARTICLE_CASE_KIND).length} demo case links, found ${caseLinks.length}`)
+  for (const [id, words] of caseLinks) {
+    const kind = ARTICLE_CASE_KIND[words]
+    if (!kind) fail(`${BLOG_TRUNKS}: the demo link "${words}" has no kind listed in check-site`)
+    else if (!(senzu.emails.find((m) => m.id === id)?.types ?? []).includes(kind)) fail(`${BLOG_TRUNKS}: "${words}" opens ${id}, which is not a ${kind} email`)
+  }
+  const moneyOf = (t) => [...t.matchAll(/GBP ([\d,]+\.\d\d)/g)].map((m) => m[1])
   article(BLOG_TRUNKS, {
     title: 'Every investor email, ready for a person',
     summary: 'What Trunks prepares for each kind of email an SPV or syndicate receives, and what a person still decides.',
     film: 'trunks',
-    numbers: `10,000.00 001 1,000.00 005 24 126 5.5 18 123 125 103 008 9 ${trunksVersion} ${trunksMeasuredVersion}`.split(' '),
+    numbers: [
+      ...moneyOf(quoted),
+      ...moneyOf(`${ev.amount} ${ev.cashDue}`),
+      ...`${tr.reply.text} ${ev.reference}`.match(/BU-\w+/g).flatMap((r) => r.match(/\d+/g) ?? []),
+      ...`24 126 5.5 18 123 125 103 008 ${trunksVersion} ${trunksMeasuredVersion}`.split(' '),
+    ],
     figures: {
-      inbox: 'Trunks inbox with four investor emails. The first, Did my payment arrive? from Son Goku, is selected.',
-      reply:
-        'Trunks reply to Son Goku, from the ledger: We have received GBP 10,000.00 for Senzu Labs (reference SEN-001). Your commitment of GBP 10,000.00 is paid in full. Approved, with a button to copy the text.',
+      inbox: `Trunks inbox with ${count(inboxMails.length)} emails. The first, ${inboxMails[0].subject} from ${inboxMails[0].fromName}, is selected.`,
+      reply: `Trunks reply to ${tr.reply.text.match(/^Dear (.+),/)[1]}, from the ledger: ${quoted} Approved, with a button to copy the text.`,
       verification:
         'Trunks verification for a change of bank account, rated high risk with a look-alike domain: call the number on file, cooling-off of 24 hours by default, then approval by a second person, still waiting.',
-      evidence:
-        "Trunks payment confirmation from Yamcha: GBP 1,000.00, reference SEN-005, with its value date and UETR. Not in your ledger yet: the sender's confirmation, not proof of receipt.",
+      evidence: `Trunks payment confirmation from ${ev.from}: ${ev.amount}, reference ${ev.reference}, with its value date and UETR. Not fully received in your ledger: the sender's confirmation, not proof of receipt.`,
     },
     phrases: [
+      `"${quoted}"`,
+      `${ev.from} owes ${ev.cashDue} and sends the bank's MT103 for the first ${ev.amount}`,
+      'Here the ledger shows the commitment not fully received, and the payment date is recent, so the reply says bank transfers can take a few working days to arrive',
       'Trunks connects to the mailbox read-only',
       'the model can never lower it',
       'Trunks never sends email',
@@ -1699,9 +1815,8 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
 
   // Bulma (plan 39 S5): the story deal from set-up to payment instructions; the test figures are the release notes' own
   const bulmaTests = [
-    ['1,534', 'unit and real-database tests', bulmaVersion],
-    ['53', 'browser tests', bulmaVersion],
-    ['239', 'test-plan cases', bulmaVersion],
+    ['1,550', 'unit and real-database tests', bulmaVersion],
+    ['56', 'browser tests', bulmaVersion],
     // not run again since v0.3.0: the article says which release they belong to
     ['2,801', 'deliberate code breakages, full run', bulmaMeasuredVersion],
     ['50,084', 'random and boundary cases', bulmaMeasuredVersion],
@@ -1721,7 +1836,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'bulma-invite':
         'Bulma links: Default carry, no fee; Senzu lead fee, with a lead fee added on top of the commitment, which all four investors joined; and Co-investors, which is waiting for a reviewer.',
       'bulma-pay':
-        'Bulma payment instructions: the amount to pay, how it is made up, the payment reference, the date to pay by, and the receiving account and who holds it. Download as PDF.',
+        'Bulma payment instructions: the amount to pay, how it is made up, the payment reference, and the receiving account and who holds it. Download as PDF.',
     },
     phrases: [
       'A reviewer at the operator approves it before any investor can see it',
@@ -1734,7 +1849,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'A lead cannot mark a payment as received',
       'Bulma does not move money, hold shares or run a wallet',
       "It does not take on the operator's regulatory duties",
-      'Checked on the release branch, run locally: 1,534 of 1,534 unit and real-database tests and 53 of 53 browser tests passed, and all 239 test-plan cases due in this release',
+      'Checked on the release branch, run locally: 1,550 of 1,550 unit and real-database tests and 56 of 56 browser tests passed.',
       `On v${bulmaMeasuredVersion}, a full mutation run broke the code on purpose 2,801 times`,
       `50,084 of 50,084 random and boundary cases in the same release`,
       `Bulma v${bulmaVersion} runs on the operator's own server with Docker`,
@@ -1793,7 +1908,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       summary:
         'Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.',
       film: 'bulma-closing',
-      numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,534', '53', bulmaVersion],
+      numbers: [...people.flatMap((p) => p.slice(1)), ...totals, ...amounts, '2', '1,550', '56', bulmaVersion],
       figures: {
         'close-tasks':
           "Bulma closing tasks for Senzu Labs. Done: fees and final amounts, the company's agreement, reviewing and signing it. Now: paying the company. Not started: documents to investors, then closed.",
@@ -1893,7 +2008,9 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   )
     fail(`${BLOG_LIST}: no link to ${BLOG_CLOSE}`)
   if (cardOrder !== 'Bulma,Goten,Trunks') fail(`${BLOG_LIST}: the module cards are ${cardOrder}, expected Bulma, Goten, Trunks (owner 2026-11-23)`)
-  if (!html[BLOG_GOTEN].replace(/\s+/g, ' ').includes(`<p class="article__date">Updated ${EDUCATION.updated}</p>`)) fail(`${BLOG_GOTEN}: no update date`)
+  // its own date since plan 50 rewrote the worked example; before that it shared the education articles' date
+  const gotenUpdated = /<p class="article__date">Updated ([^<]+)<\/p>/.exec(html[BLOG_GOTEN])?.[1]
+  if (!gotenUpdated || !isDate(gotenUpdated)) fail(`${BLOG_GOTEN}: no update date`)
   for (const [url, picture] of [
     [BLOG_GOTEN, 'goten-share.jpg'],
     [BLOG_TRUNKS, 'trunks-share.jpg'],
@@ -2063,6 +2180,166 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       )
   if (!(claims.claims?.length > 0) || claims.claims.some((c) => !c.says || !/^(bulma|goten|trunks)$/.test(c.module) || !c.evidence))
     fail('site-src/film-claims.json: every claim needs what it says, its module and its evidence')
+}
+
+// plan 50 §5: one deal everywhere. site-src/senzu.json is checked against its sources (Bulma's pack, Goten's sample and frozen
+// results, Trunks' pack); old references fail anywhere; each investor's amounts and the deal's final amounts are held to it
+{
+  try {
+    execFileSync('node', ['scripts/senzu-standard.mjs', '--check'], { stdio: 'pipe' })
+  } catch (e) {
+    fail(`site-src/senzu.json: ${String(e.stderr || e.message).trim()}`)
+  }
+  const senzu = JSON.parse(read('site-src/senzu.json'))
+  const OLD_REFERENCE = /SEN-0\d\d|VGT-[A-Z0-9]{6}|BU-(?:WUDM2C|CN4SAK|KFDV8P|MXPJ23)/
+  const textFile = /\.(?:html|js|mjs|json|md|txt|vtt|xml|css|webmanifest)$/
+  for (const f of walk(SITE).filter((f) => textFile.test(f))) {
+    const m = OLD_REFERENCE.exec(readFileSync(f, 'utf8'))
+    if (m) fail(`${relative(SITE, f)}: old reference ${m[0]} (plan 50: the Senzu round's references are Bulma's demo pack's)`)
+  }
+  // the data behind figures, films and Demos; "sources" and "about" are records of where values came from, not values
+  for (const f of readdirSync('site-src').filter((f) => f.endsWith('.json'))) {
+    const data = JSON.parse(read(join('site-src', f)))
+    if (data && typeof data === 'object') {
+      delete data.sources
+      delete data.about
+    }
+    const m = OLD_REFERENCE.exec(JSON.stringify(data))
+    if (m) fail(`site-src/${f}: old reference ${m[0]}`)
+  }
+  const pounds = (p) => [
+    `£${(p / 100).toLocaleString('en-GB')}`,
+    `£${(p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 })}`,
+    `GBP ${(p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 })}`,
+  ]
+  const ownAmounts = (i) =>
+    new Set(
+      [
+        i.commitment,
+        i.cashDue,
+        i.received,
+        i.outstanding,
+        i.handedOff,
+        i.invested,
+        i.leadFee,
+        i.refund,
+        i.exit.distribution,
+        i.exit.gain,
+        ...i.lines.map((l) => l.amount),
+      ].flatMap(pounds),
+    )
+  const amounts = Object.fromEntries(senzu.investors.map((i) => [i.name, ownAmounts(i)]))
+  const aliases = { 'Son Goku': ['Son Goku', 'Goku'] }
+  const anyName = senzu.investors.flatMap((i) => aliases[i.name] ?? [i.name]).join('|')
+  const dealTotal = new Set(pounds(senzu.allocation.totalInvested))
+  const ownInvested = new Set(senzu.investors.flatMap((i) => pounds(i.invested)))
+  const MONEY = '((?:£|GBP )\\d(?:[\\d,]*\\d)?(?:\\.\\d\\d)?)'
+  // the deal's own amounts, which may stand next to an investor's name ("Son Goku's £10,000 of £45,000")
+  const x = senzu.exit
+  const dealAmounts = new Set(
+    [
+      ...senzu.bank.map((l) => l.amount),
+      ...['commitment', 'cashDue', 'received', 'invested'].map((f) => senzu.investors.reduce((a, i) => a + i[f], 0)),
+      ...Object.values(senzu.reconciliation.beforeReview),
+      ...Object.values(senzu.reconciliation.afterReview),
+      ...[senzu.allocation.investorFees, senzu.allocation.wire, senzu.allocation.platformFee, senzu.allocation.leadInvoice],
+      ...[x.proceeds, x.exitCosts, x.distributable, x.returnOfCapital, x.hurdlePaid, x.catchUpToLead, x.residual, x.residualToInvestors, x.residualToLead],
+      ...[x.investorsTotal, x.carry, x.profit],
+    ].flatMap(pounds),
+  )
+  const ROUND_PAGES = new Set(['/', '/goten/', '/trunks/', '/bulma/', '/demos/', BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA])
+  for (const [url, page] of Object.entries(html)) {
+    const text = plain(page.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' '))
+    if (!text.includes('Senzu')) continue
+    // Goten's older sample deal; its references stay in Goten's own docs only
+    const nw = /\bNW-\d{3}\b/.exec(text)
+    if (nw) fail(`${url}: old reference ${nw[0]} on a page about the Senzu round`)
+    // an investor's name followed by another investor's amount: two investors' amounts swapped. "A and B with £x and £y" is read
+    // in order, so B is not paired with £x; nothing is paired across another investor's name
+    for (const i of senzu.investors)
+      for (const name of aliases[i.name] ?? [i.name])
+        for (const m of text.matchAll(new RegExp(`\\b${name}(?:'s)?\\b((?:(?!${anyName})[^.;£]){0,50}?)${MONEY}`, 'g'))) {
+          if (new RegExp(`\\b(?:${anyName}) and $`).test(text.slice(Math.max(0, m.index - 20), m.index))) continue
+          const others = Object.entries(amounts).filter(([n, set]) => n !== i.name && set.has(m[2]))
+          if (amounts[i.name].has(m[2])) continue
+          if (others.length) fail(`${url}: ${name} with ${m[2]}, which is ${others.map(([n]) => n).join(' and ')}'s in site-src/senzu.json`)
+          // pages that show the round itself; the education articles tell their own what-ifs with the same people
+          else if (ROUND_PAGES.has(url) && !dealAmounts.has(m[2]))
+            fail(`${url}: ${name} with ${m[2]}, which is no amount of the Senzu round in site-src/senzu.json`)
+        }
+    // "A and B with £x and £y": A has £x, B has £y
+    const nameOf = (n) => senzu.investors.find((i) => (aliases[i.name] ?? [i.name]).includes(n))
+    for (const m of text.matchAll(new RegExp(`\\b(${anyName}) and (${anyName})\\b[^.;£]{0,30}?${MONEY} and ${MONEY}`, 'g')))
+      for (const [n, amount] of [
+        [m[1], m[3]],
+        [m[2], m[4]],
+      ])
+        if (!amounts[nameOf(n).name].has(amount)) fail(`${url}: ${n} with ${amount} in "${m[0]}", not ${n}'s in site-src/senzu.json`)
+    // the deal's final investment and the wire to the company are the close's, not the commitments' or an older close's
+    for (const m of text.matchAll(
+      new RegExp(`(invested in all|to wire|wire to (?:the )?company|amount to wire|final investment|wired to (?:the )?company)([^.;£]{0,40}?)${MONEY}`, 'gi'),
+    ))
+      if (!(/final investment/i.test(m[1]) ? new Set([...ownInvested, ...dealTotal]) : dealTotal).has(m[3]))
+        fail(`${url}: "${m[0]}" is not the close's amount in site-src/senzu.json`)
+    for (const m of text.matchAll(new RegExp(`${MONEY} (?:is the amount to wire|to wire to the company|invested in all)`, 'g')))
+      if (!dealTotal.has(m[1])) fail(`${url}: "${m[0]}" is not the close's amount in site-src/senzu.json`)
+    // a Senzu investor named with a reference: it must be that investor's (another investor's reference fails)
+    for (const i of senzu.investors)
+      for (const name of aliases[i.name] ?? [i.name])
+        for (const m of text.matchAll(new RegExp(`\\b${name}(?:'s)?\\b((?:(?!${anyName})[^.;]){0,60}?)\\b(BU-[A-Z0-9]{6})\\b`, 'g'))) {
+          const owner = senzu.investors.find((o) => o.reference === m[2])
+          if (owner !== i) fail(`${url}: ${name} with ${m[2]}, which is ${owner ? `${owner.name}'s` : "no Senzu investor's"} reference in site-src/senzu.json`)
+        }
+    // and a reference followed by a name, as in a list of commitments
+    for (const m of text.matchAll(new RegExp(`\\b(BU-[A-Z0-9]{6}) (${anyName})\\b`, 'g'))) {
+      const owner = senzu.investors.find((o) => o.reference === m[1])
+      if (owner !== nameOf(m[2]))
+        fail(`${url}: ${m[1]} ${m[2]}, but ${m[1]} is ${owner ? `${owner.name}'s` : "no Senzu investor's"} reference in site-src/senzu.json`)
+    }
+  }
+  // the /goten/ hero: every amount in its place, then no amount that is not the deal's
+  {
+    const hero = plain(/<figure class="scene[\s\S]*?<\/figure>/.exec(html['/goten/'])?.[0] ?? '')
+    if (!hero) fail('/goten/: no hero figure')
+    const two = (p) => pounds(p)[1]
+    const expect = [
+      ...senzu.bank.filter((l) => hero.includes(l.payer)).map((l) => [`${l.payer}${l.reference ? ` ${l.reference}` : ''}`, two(l.amount), 100]),
+      ...senzu.investors.map((i) => [`${i.reference} ${i.name}`, two(i.invested), 2]),
+      ['Return of capital', two(x.returnOfCapital), 2],
+      ['Preferred return', two(x.hurdlePaid), 2],
+      ['Lead catch-up', two(x.catchUpToLead), 2],
+      ['Carry split 80 / 20', two(x.residual), 2],
+      ['Carry to the lead', two(x.carry), 2],
+      ['Wire to company', two(senzu.allocation.wire), 2],
+    ]
+    for (const [label, amount, within] of expect) {
+      const at = hero.indexOf(label)
+      const got = at < 0 ? null : /£[\d,]+(?:\.\d\d)?/.exec(hero.slice(at + label.length, at + label.length + within + 14))?.[0]
+      if (got !== amount) fail(`/goten/ hero: ${label} ${got ?? '(missing)'}, site-src/senzu.json has ${amount}`)
+    }
+    for (const [label, amount] of [
+      ['invested', two(senzu.allocation.totalInvested)],
+      ['exit ·', pounds(x.proceeds)[0]],
+      ['exit costs first', pounds(x.exitCosts)[0]],
+      ['to share', pounds(x.distributable)[0]],
+    ])
+      if (!hero.includes(`${amount} ${label}`)) fail(`/goten/ hero: no "${amount} ${label}" (site-src/senzu.json)`)
+    for (const [amount] of hero.matchAll(/£\d[\d,]*(?:\.\d\d)?/g))
+      if (!dealAmounts.has(amount) && !senzu.investors.some((i) => amounts[i.name].has(amount)))
+        fail(`/goten/ hero: ${amount} is not an amount of the Senzu round in site-src/senzu.json`)
+  }
+  // the films were made from this senzu.json: site-src/films.json is the record made when they were rendered (a written hash, not a
+  // proof); it ties each film file to the data, so new data or a changed file without a new record fails
+  const films = JSON.parse(read('site-src/films.json'))
+  const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
+  if (films.senzu !== sha('site-src/senzu.json')) fail('site-src/films.json: the films were made from a different site-src/senzu.json; render them again')
+  // the Goten and Trunks films also read the worked example (the matches and the filled Trunks reply)
+  if (films.example !== sha('site-src/blog-example.json'))
+    fail('site-src/films.json: the films were made from a different site-src/blog-example.json; render them again')
+  for (const [f, hash] of Object.entries(films.files ?? {}))
+    if (sha(join(SITE, 'media', f)) !== hash) fail(`site/media/${f}: not the film recorded in site-src/films.json`)
+  for (const f of ['vegeta-film.mp4', 'vegeta-film-wide.mp4', 'goten-film.mp4', 'trunks-film.mp4'])
+    if (!films.files?.[f]) fail(`site-src/films.json: no record of ${f}`)
 }
 
 // headers (K9: one rule for the whole site, unchanged)

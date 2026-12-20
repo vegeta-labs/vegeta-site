@@ -1,6 +1,6 @@
 # Closing allocation
 
-> Goten v1.5.1. Source: https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/use/closing-allocation.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/closing-allocation.md
 
 The allocation works out what each investor invests, pays in fees and gets back, what is wired to the company, and whether the deal can close.
 
@@ -69,11 +69,11 @@ Choose **Equity (shares)**, **Convertible (no shares yet)** or **Fund units (no 
 
 Another tool, such as Bulma, can send the allocation as a file. Under **Allocation hand-off (JSON)**, choose the file with **Import hand-off request**. It replaces every allocation input: investors, fees, minimum, share price, cap, instrument and platform fee. The page then lists what the request sent, including anyone **Not in this allocation**. Refunds outside the allocation, such as over-payments or money from people not in it, are not part of the request or the result: the sending tool keeps track of them.
 
-Click **Export result** to save the result file for the same request, and give it back to the tool that sent it. **Export result** works even when the deal cannot close: the file then gives only the reasons and the investors concerned, so the sender knows what to fix. An allocation imported from a request is not tied to reconciliation: it does not go out of date when reconciliation changes, and **Change who pays a fee** is not available for it. If you change any allocation input or the currency after the import, the export is disabled, because the sender only accepts a result for the inputs it sent: import the request again. A request that cannot be read, has an unknown field, or is in a different currency from the deal is refused, with the reasons, and **Nothing was imported**. The file is read and written on your computer only; nothing is sent anywhere. The format is in [docs/formats/allocation-handoff-v1.md](https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/formats/allocation-handoff-v1.md).
+Click **Export result** to save the result file for the same request, and give it back to the tool that sent it. **Export result** works even when the deal cannot close: the file then gives only the reasons and the investors concerned, so the sender knows what to fix. An allocation imported from a request is not tied to reconciliation: it does not go out of date when reconciliation changes, and **Change who pays a fee** is not available for it. If you change any allocation input or the currency after the import, the export is disabled, because the sender only accepts a result for the inputs it sent: import the request again. A request that cannot be read, has an unknown field, or is in a different currency from the deal is refused, with the reasons, and **Nothing was imported**. The file is read and written on your computer only; nothing is sent anywhere. The format is in [docs/formats/allocation-handoff-v1.md](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/formats/allocation-handoff-v1.md).
 
 ## What you should see
 
-Using the sample deal, **Result** shows **Cash received** £103,500.00, **Total invested** £100,395.00, **Investor fees** £3,105.00, **Refunds** £0.00, **Company-paid fees** £1,500.00 and **Wire to company** £98,895.00. Amelia Hart received £10,000.00, invests £9,700.00 and pays £300.00 in fees, for 4018.726436 shares.
+Using the sample deal, **Result** shows **Cash received** £45,900.00, **Total invested** £45,000.00, **Investor fees** £900.00, **Refunds** £0.00 and **Wire to company** £45,000.00. The sample's pro-rata platform fee is 5% of £45,000.00, £2,250.00, paid by the lead: it is invoiced to the lead and does not reduce anyone's investment or the wire. Son Goku received £10,200.00, invests £10,000.00 and pays £200.00 in fees (the 2% Lead fee is added on top), for 6666.666666 shares. All four investors are **Allocated**, and nothing blocks the close.
 
 **Status** in the **Per investor** table is one of:
 
@@ -92,7 +92,7 @@ The **Refunds** figure covers refunds within the allocation. After a hand-off fr
 
 If the amounts investors can invest add up to more than the round cap, everyone is cut back in proportion and you see **Demand was over the round cap, so every investor was scaled back pro rata.** Scaling back can take someone below the minimum: then the deal cannot close, and they are named.
 
-In the sample, a cap of £80,000 scales everyone back and stops the close, because Isla Campbell falls below the £1,000 minimum.
+In the sample, a cap of £30,000 scales everyone back without blocking the close: Son Goku invests £6,666.67, Yamcha £10,000.00, Krillin £3,333.33 and Tien £10,000.00, £30,000.00 in all (the extra penny goes to Son Goku, who has the largest remainder). Fees fall to £600.00, £15,300.00 is refunded (£3,400.00 of it to Son Goku), the platform fee is £1,500.00 and £30,000.00 is wired to the company. Nobody falls below the £1,000 minimum. If someone did, the deal could not close and they would be named.
 
 ## SEIS and EIS
 

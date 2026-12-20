@@ -1,159 +1,223 @@
 {
   "goten": {
     "before": {
-      "booked": 2300000,
-      "unbooked": 200000,
+      "booked": 3570000,
+      "unbooked": 1654000,
       "pending": 1,
       "handoffBlocked": true
     },
-    "uncertainBefore": {
-      "status": "suggested",
-      "candidates": [
-        {
-          "name": "Piccolo",
-          "score": 0.55,
-          "reasons": [
-            "payer name matches",
-            "amount matches"
-          ]
-        }
-      ]
+    "exact": {
+      "line": {
+        "id": "b01",
+        "txnId": "b01",
+        "date": "2026-10-30",
+        "amount": 1530000,
+        "payer": "TIEN SHINHAN",
+        "reference": "BU-QUEKC7"
+      },
+      "result": {
+        "status": "auto",
+        "candidates": []
+      }
     },
-    "exactMatch": {
-      "status": "auto",
-      "candidates": []
+    "uncertain": {
+      "line": {
+        "id": "b03",
+        "txnId": "b03",
+        "date": "2026-11-04",
+        "amount": 1020000,
+        "payer": "SON GOKU",
+        "reference": ""
+      },
+      "before": {
+        "status": "suggested",
+        "candidates": [
+          {
+            "name": "Son Goku",
+            "score": 0.55,
+            "reasons": [
+              "payer name matches",
+              "amount matches"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "status": "confirmed",
+        "candidates": []
+      }
     },
+    "notInDeal": [
+      {
+        "line": {
+          "id": "b02",
+          "txnId": "b02",
+          "date": "2026-10-30",
+          "amount": 234000,
+          "payer": "WESTBRIDGE SUPPLIES",
+          "reference": "INV 4471"
+        },
+        "before": "unmatched",
+        "after": "rejected"
+      },
+      {
+        "line": {
+          "id": "b04",
+          "txnId": "b04",
+          "date": "2026-11-05",
+          "amount": 400000,
+          "payer": "PILAF",
+          "reference": "BU-QUEKC79"
+        },
+        "before": "unmatched",
+        "after": "rejected"
+      }
+    ],
     "duplicate": [
       "suggested",
       "suggested"
     ],
-    "uncertainAfter": {
-      "status": "confirmed",
-      "candidates": []
-    },
     "after": {
-      "booked": 2500000,
-      "unbooked": 0,
+      "booked": 4590000,
+      "unbooked": 634000,
       "pending": 0
     },
     "close": {
       "rows": [
         {
-          "name": "Son Goku",
-          "received": 1000000,
-          "fees": 30000,
-          "invested": 970000,
-          "refund": 0
-        },
-        {
-          "name": "Krillin",
-          "received": 500000,
-          "fees": 15000,
-          "invested": 485000,
-          "refund": 0
-        },
-        {
-          "name": "Piccolo",
-          "received": 200000,
-          "fees": 6000,
-          "invested": 194000,
-          "refund": 0
-        },
-        {
-          "name": "Android 18",
-          "received": 300000,
-          "fees": 9000,
-          "invested": 291000,
-          "refund": 0
-        },
-        {
           "name": "Yamcha",
-          "received": 100000,
-          "fees": 3000,
-          "invested": 97000,
-          "refund": 0
+          "received": 1530000,
+          "fees": 30000,
+          "invested": 1500000,
+          "refund": 0,
+          "shares": "10000.000000"
         },
         {
           "name": "Tien",
-          "received": 400000,
-          "fees": 12000,
-          "invested": 388000,
-          "refund": 0
+          "received": 1530000,
+          "fees": 30000,
+          "invested": 1500000,
+          "refund": 0,
+          "shares": "10000.000000"
+        },
+        {
+          "name": "Krillin",
+          "received": 510000,
+          "fees": 10000,
+          "invested": 500000,
+          "refund": 0,
+          "shares": "3333.333333"
+        },
+        {
+          "name": "Son Goku",
+          "received": 1020000,
+          "fees": 20000,
+          "invested": 1000000,
+          "refund": 0,
+          "shares": "6666.666666"
         }
       ],
       "totals": {
-        "received": 2500000,
-        "invested": 2425000,
-        "investorFees": 75000,
+        "received": 4590000,
+        "invested": 4500000,
+        "investorFees": 90000,
         "refunds": 0,
         "companyFees": 0,
-        "leadInvoice": 0,
-        "wire": 2425000,
-        "platformFee": null
+        "leadInvoice": 225000,
+        "wire": 4500000,
+        "platformFee": {
+          "amount": 225000,
+          "base": 4500000,
+          "payer": "lead"
+        }
       }
     },
     "exit": {
+      "terms": {
+        "proceeds": 18000000,
+        "exitCosts": 150000,
+        "years100": 500,
+        "carry": {
+          "mode": "fixed",
+          "k": 2000,
+          "h": 800,
+          "c": 10000
+        }
+      },
       "steps": [
         {
           "label": "Return of capital",
-          "toInvestors": 2425000,
+          "toInvestors": 4500000,
           "toLead": 0
         },
         {
           "label": "Preferred return (hurdle)",
-          "toInvestors": 1138121,
+          "toInvestors": 2111976,
           "toLead": 0
         },
         {
           "label": "Lead catch-up",
           "toInvestors": 0,
-          "toLead": 284530
+          "toLead": 527994
         },
         {
           "label": "Carried interest split",
-          "toInvestors": 4001879,
-          "toLead": 1000470
+          "toInvestors": 8568024,
+          "toLead": 2142006
         }
       ],
-      "capital": 2425000,
+      "capital": 4500000,
       "costsPaid": 150000,
-      "carry": 1285000,
-      "investorsTotal": 7565000,
+      "carry": 2670000,
+      "investorsTotal": 15180000,
       "rows": [
         {
-          "name": "Son Goku",
-          "capital": 970000,
-          "distribution": 3026000
-        },
-        {
-          "name": "Krillin",
-          "capital": 485000,
-          "distribution": 1513000
-        },
-        {
-          "name": "Piccolo",
-          "capital": 194000,
-          "distribution": 605200
-        },
-        {
-          "name": "Android 18",
-          "capital": 291000,
-          "distribution": 907800
-        },
-        {
           "name": "Yamcha",
-          "capital": 97000,
-          "distribution": 302600
+          "capital": 1500000,
+          "distribution": 5060000
         },
         {
           "name": "Tien",
-          "capital": 388000,
-          "distribution": 1210400
+          "capital": 1500000,
+          "distribution": 5060000
+        },
+        {
+          "name": "Krillin",
+          "capital": 500000,
+          "distribution": 1686667
+        },
+        {
+          "name": "Son Goku",
+          "capital": 1000000,
+          "distribution": 3373333
         }
       ]
     }
   },
   "trunks": {
+    "reply": {
+      "case": "E3002",
+      "to": "son.goku@investors.example",
+      "template": "payment_received",
+      "subject": "Your payment for Senzu Labs round",
+      "text": "Dear Son Goku,\n\nWe have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due (GBP 10,200.00).\n\nKestrel Syndicate Operations"
+    },
+    "evidence": {
+      "case": "E3003",
+      "from": "Yamcha",
+      "source": "mt103",
+      "amount": "GBP 15,300.00",
+      "valueDate": "2026-11-09",
+      "uetr": "6b3f75b2-1493-4f10-8009-a2b04ac3ecf1",
+      "reference": "BU-GTBER3",
+      "ledger": "not_received",
+      "received": "GBP 15,300.00",
+      "cashDue": "GBP 25,500.00",
+      "reply": {
+        "template": "payment_wait",
+        "text": "Dear Yamcha,\n\nThank you for letting us know about your payment for Senzu Labs round (your payment reference BU-GTBER3). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\nKestrel Syndicate Operations"
+      }
+    },
     "paidInFull": "payment_received",
     "recentPayment": "payment_wait",
     "oldPayment": "payment_need_evidence",
@@ -175,7 +239,7 @@
       "today"
     ],
     "bodies": {
-      "payment_received": "Dear {contact_name},\n\nWe have received {received_amount} for {deal_name} (reference {reference}). Your commitment of {cash_due} is paid in full.\n\n{deployment_name}",
+      "payment_received": "Dear {contact_name},\n\nWe have received {received_amount} for {deal_name} (reference {reference}). You have paid the full amount due ({cash_due}).\n\n{deployment_name}",
       "payment_wait": "Dear {contact_name},\n\nThank you for letting us know about your payment for {deal_name} (your payment reference {reference}). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\n{deployment_name}",
       "payment_need_evidence": "Dear {contact_name},\n\nThank you for your email about your payment for {deal_name} (your payment reference {reference}). We have not been able to match it yet. Please send us the payment confirmation from your bank (MT103 or pacs.008), including the UETR, so that we can trace it.\n\n{deployment_name}",
       "payment_need_reference": "Thank you for your email about a payment. So that we can find it, please reply with the name of the deal and the payment reference you used.\n\n{deployment_name}",

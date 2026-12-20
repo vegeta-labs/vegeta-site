@@ -1,6 +1,6 @@
 # Reconciliation: match receipts and chase the rest
 
-> Goten v1.5.1. Source: https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/use/reconciliation.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/reconciliation.md
 
 Reconciliation compares your bank statement with your investor list, so you know who has paid, who is short and which receipts are not part of the deal.
 
@@ -13,8 +13,8 @@ Reconciliation compares your bank statement with your investor list, so you know
 
 Goten books a receipt on its own in one case only: the bank reference contains exactly one investor's payment reference, once ordinary keyboard spaces, punctuation and letter case are ignored, and the line is not a possible duplicate. Special characters such as a long dash (–) are not ignored, so a line using one may need matching by hand.
 
-- NW002 NORTHWIND matches NW-002.
-- NW-0019 does not match NW-001. It is a different reference, so it is never booked to that investor.
+- BUV68WUZ SENZU matches BU-V68WUZ.
+- BU-QUEKC79 does not match BU-QUEKC7. It is a different reference, so it is never booked to that investor.
 
 Everything else stays unbooked until you decide. Suggestions are scored from 0 to 1 and show their reasons. A score is a prompt to look, not a reason to accept: see [How the numbers work](https://vegeta-ops.vercel.app/docs/goten/use/how-the-numbers-work.md#how-receipts-are-matched).
 

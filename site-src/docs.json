@@ -15,10 +15,10 @@
       "id": "bulma",
       "name": "Bulma",
       "role": "SPV Workspace",
-      "version": "v0.4.0",
+      "version": "v0.4.1",
       "source": {
         "repo": "https://github.com/vegeta-labs/bulma",
-        "ref": "dbaf90b1f31331e61eefaa42bed476577df66063",
+        "ref": "edba6b9121ebb73650f080070f45604adeadae82",
         "notes": "docs/en/RELEASE_NOTES.md"
       },
       "groups": [
@@ -124,10 +124,10 @@
       "id": "goten",
       "name": "Goten",
       "role": "Deal Calculations",
-      "version": "v1.5.1",
+      "version": "v1.6.0",
       "source": {
         "repo": "https://github.com/vegeta-labs/goten",
-        "ref": "ad7873e61594d4b77b9974d3076a0f2cc9b7057d",
+        "ref": "b9dfa69b592cb3b372372413153a717aa0cd5ddf",
         "notes": "docs/RELEASE_NOTES.md"
       },
       "groups": [
@@ -228,10 +228,10 @@
       "id": "trunks",
       "name": "Trunks",
       "role": "Operations Inbox",
-      "version": "v0.5.0",
+      "version": "v0.5.1",
       "source": {
         "repo": "https://github.com/vegeta-labs/trunks",
-        "ref": "9f80db3c131c38e1f418336b839a23583456d220",
+        "ref": "3d366394c7c9461c278197351ef45bf568ccdf17",
         "notes": "CHANGELOG.md"
       },
       "groups": [

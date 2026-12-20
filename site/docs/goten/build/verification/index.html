@@ -5,17 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Verification | Vegeta</title>
-    <meta
-      name="description"
-      content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job."
-    />
+    <meta name="description" content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job." />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Verification | Vegeta" />
-    <meta
-      property="og:description"
-      content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job."
-    />
+    <meta property="og:description" content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job." />
     <meta property="og:url" content="https://vegeta-ops.vercel.app/docs/goten/build/verification/" />
     <meta property="og:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -23,10 +17,7 @@
     <meta property="og:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Verification | Vegeta" />
-    <meta
-      name="twitter:description"
-      content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job."
-    />
+    <meta name="twitter:description" content="Goten's calculations are checked in several independent ways. All the commands below run from the repository root after npm install. CI on the public repository runs everything except the benchmarks on every pull request and on every push to main and release; the full mutation run is a separate weekly job." />
     <meta name="twitter:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta name="twitter:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <link rel="canonical" href="https://vegeta-ops.vercel.app/docs/goten/build/verification/" />
@@ -111,19 +102,16 @@
             <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
             <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
             <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
-            <li>
-              <a href="/docs/goten/build/verification/" aria-current="page">Verification</a>
-              <ul class="docs__sub">
-                <li><a href="#quick-checks">Quick checks</a></li>
-                <li><a href="#unit-tests">Unit tests</a></li>
-                <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
-                <li><a href="#the-independent-oracle">The independent oracle</a></li>
-                <li><a href="#end-to-end-tests">End-to-end tests</a></li>
-                <li><a href="#mutation-tests">Mutation tests</a></li>
-                <li><a href="#benchmarks">Benchmarks</a></li>
-                <li><a href="#checking-a-change">Checking a change</a></li>
-              </ul>
-            </li>
+            <li><a href="/docs/goten/build/verification/" aria-current="page">Verification</a><ul class="docs__sub">
+              <li><a href="#quick-checks">Quick checks</a></li>
+              <li><a href="#unit-tests">Unit tests</a></li>
+              <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+              <li><a href="#the-independent-oracle">The independent oracle</a></li>
+              <li><a href="#end-to-end-tests">End-to-end tests</a></li>
+              <li><a href="#mutation-tests">Mutation tests</a></li>
+              <li><a href="#benchmarks">Benchmarks</a></li>
+              <li><a href="#checking-a-change">Checking a change</a></li>
+            </ul></li>
           </ul>
           <p class="docs__group">Releases</p>
           <ul>
@@ -146,149 +134,93 @@
           <details class="docs__menu" data-menu>
             <summary>Goten docs</summary>
             <nav aria-label="Goten docs">
-              <p class="docs__group">Use it</p>
-              <ul>
-                <li><a href="/docs/goten/">Overview</a></li>
-                <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
-                <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
-                <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
-                <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
-                <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
-                <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
-                <li><a href="/docs/goten/use/exports-and-records/">Exports and records</a></li>
-                <li><a href="/docs/goten/use/how-the-numbers-work/">How the numbers work</a></li>
-              </ul>
-              <p class="docs__group">Run and build</p>
-              <ul>
-                <li><a href="/docs/goten/build/">Overview</a></li>
-                <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
-                <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
-                <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
-                <li>
-                  <a href="/docs/goten/build/verification/" aria-current="page">Verification</a>
-                  <ul class="docs__sub">
-                    <li><a href="#quick-checks">Quick checks</a></li>
-                    <li><a href="#unit-tests">Unit tests</a></li>
-                    <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
-                    <li><a href="#the-independent-oracle">The independent oracle</a></li>
-                    <li><a href="#end-to-end-tests">End-to-end tests</a></li>
-                    <li><a href="#mutation-tests">Mutation tests</a></li>
-                    <li><a href="#benchmarks">Benchmarks</a></li>
-                    <li><a href="#checking-a-change">Checking a change</a></li>
-                  </ul>
-                </li>
-              </ul>
-              <p class="docs__group">Releases</p>
-              <ul>
-                <li><a href="/docs/goten/release-notes/">Release notes</a></li>
-              </ul>
+          <p class="docs__group">Use it</p>
+          <ul>
+            <li><a href="/docs/goten/">Overview</a></li>
+            <li><a href="/docs/goten/use/getting-started/">Walk the sample deal</a></li>
+            <li><a href="/docs/goten/use/import-csv/">Prepare and import CSV files</a></li>
+            <li><a href="/docs/goten/use/reconciliation/">Reconciliation</a></li>
+            <li><a href="/docs/goten/use/closing-allocation/">Closing allocation</a></li>
+            <li><a href="/docs/goten/use/exit-distribution/">Exit distribution</a></li>
+            <li><a href="/docs/goten/use/withdrawal-and-fee-payer/">Withdrawals and fee payers</a></li>
+            <li><a href="/docs/goten/use/exports-and-records/">Exports and records</a></li>
+            <li><a href="/docs/goten/use/how-the-numbers-work/">How the numbers work</a></li>
+          </ul>
+          <p class="docs__group">Run and build</p>
+          <ul>
+            <li><a href="/docs/goten/build/">Overview</a></li>
+            <li><a href="/docs/goten/build/run-and-deploy/">Run locally and deploy</a></li>
+            <li><a href="/docs/goten/build/csv-reference/">CSV reference</a></li>
+            <li><a href="/docs/goten/build/architecture/">Architecture</a></li>
+            <li><a href="/docs/goten/build/verification/" aria-current="page">Verification</a><ul class="docs__sub">
+              <li><a href="#quick-checks">Quick checks</a></li>
+              <li><a href="#unit-tests">Unit tests</a></li>
+              <li><a href="#test-plan-coverage">Test-plan coverage</a></li>
+              <li><a href="#the-independent-oracle">The independent oracle</a></li>
+              <li><a href="#end-to-end-tests">End-to-end tests</a></li>
+              <li><a href="#mutation-tests">Mutation tests</a></li>
+              <li><a href="#benchmarks">Benchmarks</a></li>
+              <li><a href="#checking-a-change">Checking a change</a></li>
+            </ul></li>
+          </ul>
+          <p class="docs__group">Releases</p>
+          <ul>
+            <li><a href="/docs/goten/release-notes/">Release notes</a></li>
+          </ul>
             </nav>
           </details>
           <p class="docs__kicker"><a href="/docs/goten/">Goten</a></p>
           <h1 class="docs__title">Verification</h1>
-          <p class="docs__version">v1.5.1</p>
+          <p class="docs__version">v1.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
-            <p>
-              Goten&#39;s calculations are checked in several independent ways. All the commands below run from the repository root after
-              <code>npm install</code>. CI on the public repository runs everything except the benchmarks on every pull request and on every push to
-              <code>main</code> and <code>release</code>; the full mutation run is a separate weekly job.
-            </p>
-            <p>
-              The counts each check reports grow as tests are added. The figures for the current release are at the end of its entry in the
-              <a href="/docs/goten/release-notes/">release notes</a>; the output of each command should match them on that release&#39;s own commit; later
-              commits may have more.
-            </p>
-            <p>
-              The <a href="https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/docs/en/04_TEST_PLAN.md">test plan</a> lists every
-              case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.
-            </p>
-            <h2 id="quick-checks">Quick checks<a class="docs__anchor" href="#quick-checks" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npm run typecheck
+<p>Goten&#39;s calculations are checked in several independent ways. All the commands below run from the repository root after <code>npm install</code>. CI on the public repository runs everything except the benchmarks on every pull request and on every push to <code>main</code> and <code>release</code>; the full mutation run is a separate weekly job.</p>
+<p>The counts each check reports grow as tests are added. The figures for the current release are at the end of its entry in the <a href="/docs/goten/release-notes/">release notes</a>; the output of each command should match them on that release&#39;s own commit; later commits may have more.</p>
+<p>The <a href="https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/04_TEST_PLAN.md">test plan</a> lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.</p>
+<h2 id="quick-checks">Quick checks<a class="docs__anchor" href="#quick-checks" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npm run typecheck
 npm run lint
 npm run check:tokens</code></pre>
-            <h2 id="unit-tests">Unit tests<a class="docs__anchor" href="#unit-tests" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npm test</code></pre>
-            <p>
-              Runs the Vitest suite in <code>src/</code>, including the comparison with the Python oracle, so it needs <code>python3</code>. All tests should
-              pass, with 1 skipped: the benchmark, which runs only on request.
-            </p>
-            <p>Test names start with their case ID, such as <code>TC-REC-12</code>.</p>
-            <h2 id="test-plan-coverage">Test-plan coverage<a class="docs__anchor" href="#test-plan-coverage" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npm run coverage:check</code></pre>
-            <p>
-              Runs the unit tests and then <code>scripts/check-coverage.mjs</code>, which reads the JSON report and fails unless every case due at the current
-              milestone actually ran and passed. It does not search the source text. The current milestone is in <code>docs/milestone.txt</code>. It prints a
-              line such as <code>milestone M6: N cases due, N passed</code>, where the two numbers must be equal.
-            </p>
-            <h2 id="the-independent-oracle">
-              The independent oracle<a class="docs__anchor" href="#the-independent-oracle" aria-label="Link to this section">#</a>
-            </h2>
-            <p>
-              <code>scripts/oracle/</code> is a separate Python implementation written from the written rules alone, using only the standard library. It does
-              not share code with the TypeScript. Its case format is in
-              <a href="https://github.com/vegeta-labs/goten/blob/ad7873e61594d4b77b9974d3076a0f2cc9b7057d/scripts/oracle/SCHEMA.md">SCHEMA</a>.
-            </p>
-            <pre tabindex="0"><code>npm run oracle:selfcheck</code></pre>
-            <p>Checks the oracle against the hand calculations in the test plan. It prints <code>selfcheck: N passed, 0 failed</code>.</p>
-            <p>
-              <code>npm test</code> then runs the TypeScript engines and the oracle on the hand-calculated cases and on 1,800 generated cases, and compares them
-              field by field.
-            </p>
-            <p>To stay useful, the oracle must be changed only from the rules, never by reading the TypeScript.</p>
-            <h2 id="end-to-end-tests">End-to-end tests<a class="docs__anchor" href="#end-to-end-tests" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npx playwright install chromium   # once
+<h2 id="unit-tests">Unit tests<a class="docs__anchor" href="#unit-tests" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npm test</code></pre>
+<p>Runs the Vitest suite in <code>src/</code>, including the comparison with the Python oracle, so it needs <code>python3</code>. All tests should pass, with 1 skipped: the benchmark, which runs only on request.</p>
+<p>Test names start with their case ID, such as <code>TC-REC-12</code>.</p>
+<h2 id="test-plan-coverage">Test-plan coverage<a class="docs__anchor" href="#test-plan-coverage" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npm run coverage:check</code></pre>
+<p>Runs the unit tests and then <code>scripts/check-coverage.mjs</code>, which reads the JSON report and fails unless every case due at the current milestone actually ran and passed. It does not search the source text. The current milestone is in <code>docs/milestone.txt</code>. It prints a line such as <code>milestone M6: N cases due, N passed</code>, where the two numbers must be equal.</p>
+<h2 id="the-independent-oracle">The independent oracle<a class="docs__anchor" href="#the-independent-oracle" aria-label="Link to this section">#</a></h2>
+<p><code>scripts/oracle/</code> is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in <a href="https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/scripts/oracle/SCHEMA.md">SCHEMA</a>.</p>
+<pre tabindex="0"><code>npm run oracle:selfcheck</code></pre>
+<p>Checks the oracle against the hand calculations in the test plan. It prints <code>selfcheck: N passed, 0 failed</code>.</p>
+<p><code>npm test</code> then runs the TypeScript engines and the oracle on the hand-calculated cases and on 1,800 generated cases, and compares them field by field.</p>
+<p>To stay useful, the oracle must be changed only from the rules, never by reading the TypeScript.</p>
+<h2 id="end-to-end-tests">End-to-end tests<a class="docs__anchor" href="#end-to-end-tests" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npx playwright install chromium   # once
 npm run e2e:check</code></pre>
-            <p>
-              Runs Playwright in Chromium, at default and phone sizes, against a production build served with the production headers, so a content security
-              policy problem fails a test. It then fails unless every due end-to-end case ran and passed. It prints a line such as
-              <code>milestone M6: N end-to-end cases due, N passed</code>, where the two numbers must be equal.
-            </p>
-            <p>These tests also record every network request, to confirm that only the site&#39;s own static files are loaded.</p>
-            <p><code>npm run e2e</code> runs the tests without the coverage check.</p>
-            <h2 id="mutation-tests">Mutation tests<a class="docs__anchor" href="#mutation-tests" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npm run mutation</code></pre>
-            <p>
-              <code>scripts/mutation-check.mjs</code> deliberately breaks the code in a few hundred places (the list is in that file), one at a time, and runs
-              the whole unit suite after each. A test must fail each time.
-            </p>
-            <ul>
-              <li>
-                <strong>It takes a long time.</strong> Each mutant runs the full unit suite, about 10 seconds here, so allow 45 minutes or more for the full
-                run.
-              </li>
-              <li>
-                <strong>It edits source files.</strong> Run it on a clean working tree, and do not run anything else against that tree at the same time. If you
-                interrupt it, the file it was working on is left broken: run <code>git status</code> and restore that file.
-              </li>
-              <li>
-                <strong><code>MISSING</code> means the pattern is gone</strong>, because the code changed. It counts as a failure: update or retire that mutant.
-              </li>
-              <li>To run only the mutants for some files:</li>
-            </ul>
-            <pre tabindex="0"><code>npm run mutation -- --files=src/lib/money.ts</code></pre>
-            <h2 id="benchmarks">Benchmarks<a class="docs__anchor" href="#benchmarks" aria-label="Link to this section">#</a></h2>
-            <pre tabindex="0"><code>npm run bench</code></pre>
-            <p>
-              Times the engines at the size limits and writes the results to <code>docs/perf.md</code>, so restore that file if you did not mean to record a new
-              run. It fails if a time exceeds its target; the reconciliation target is close enough to the current timing that it can fail on a busy machine.
-            </p>
-            <h2 id="checking-a-change">Checking a change<a class="docs__anchor" href="#checking-a-change" aria-label="Link to this section">#</a></h2>
-            <ol>
-              <li><code>npm run typecheck</code>, <code>npm run lint</code>, <code>npm run coverage:check</code> and <code>npm run oracle:selfcheck</code>.</li>
-              <li><code>npm run e2e:check</code> if a screen changed.</li>
-              <li>
-                Walk the <a href="/docs/goten/use/getting-started/">sample deal</a> by hand if a figure could have changed: £114,840.00 of receipts, £100,395.00
-                invested, £57,021.00 of carry and £328,479.00 to investors.
-              </li>
-              <li><code>npm run mutation -- --files=&lt;changed files&gt;</code> for a calculation change, and the full run before you rely on it.</li>
-            </ol>
-            <p>
-              If a rule changes, update the requirements first, then the code, the tests and, separately, the oracle. The oracle&#39;s files are in
-              <code>scripts/oracle/</code> (<code>oracle.py</code>, <code>batch.py</code>, <code>selfcheck.py</code> and <code>SCHEMA.md</code>); whoever
-              changes them should work from the new rule wording, the test plan and <code>SCHEMA.md</code> only. The expected figures for the sample deal are
-              frozen in <code>src/lib/sample.expected.json</code>: if a rule change moves them, regenerate the file with
-              <code>FREEZE=1 npx vitest run src/lib/sample.test.ts</code> only after every changed figure has been checked by hand and approved.
-            </p>
+<p>Runs Playwright in Chromium, at default and phone sizes, against a production build served with the production headers, so a content security policy problem fails a test. It then fails unless every due end-to-end case ran and passed. It prints a line such as <code>milestone M6: N end-to-end cases due, N passed</code>, where the two numbers must be equal.</p>
+<p>These tests also record every network request, to confirm that only the site&#39;s own static files are loaded.</p>
+<p><code>npm run e2e</code> runs the tests without the coverage check.</p>
+<h2 id="mutation-tests">Mutation tests<a class="docs__anchor" href="#mutation-tests" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npm run mutation</code></pre>
+<p><code>scripts/mutation-check.mjs</code> deliberately breaks the code in a few hundred places (the list is in that file), one at a time, and runs the whole unit suite after each. A test must fail each time.</p>
+<ul>
+<li><strong>It takes a long time.</strong> Each mutant runs the full unit suite, about 10 seconds here, so allow 45 minutes or more for the full run.</li>
+<li><strong>It edits source files.</strong> Run it on a clean working tree, and do not run anything else against that tree at the same time. If you interrupt it, the file it was working on is left broken: run <code>git status</code> and restore that file.</li>
+<li><strong><code>MISSING</code> means the pattern is gone</strong>, because the code changed. It counts as a failure: update or retire that mutant.</li>
+<li>To run only the mutants for some files:</li>
+</ul>
+<pre tabindex="0"><code>npm run mutation -- --files=src/lib/money.ts</code></pre>
+<h2 id="benchmarks">Benchmarks<a class="docs__anchor" href="#benchmarks" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>npm run bench</code></pre>
+<p>Times the engines at the size limits and writes the results to <code>docs/perf.md</code>, so restore that file if you did not mean to record a new run. It fails if a time exceeds its target; the reconciliation target is close enough to the current timing that it can fail on a busy machine.</p>
+<h2 id="checking-a-change">Checking a change<a class="docs__anchor" href="#checking-a-change" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><code>npm run typecheck</code>, <code>npm run lint</code>, <code>npm run coverage:check</code> and <code>npm run oracle:selfcheck</code>.</li>
+<li><code>npm run e2e:check</code> if a screen changed.</li>
+<li>Walk the <a href="/docs/goten/use/getting-started/">sample deal</a> by hand if a figure could have changed: £52,240.00 of receipts in scope, £45,900.00 booked, £45,000.00 invested, £26,700.00 of carry and £151,800.00 to investors.</li>
+<li><code>npm run mutation -- --files=&lt;changed files&gt;</code> for a calculation change, and the full run before you rely on it.</li>
+</ol>
+<p>If a rule changes, update the requirements first, then the code, the tests and, separately, the oracle. The oracle&#39;s files are in <code>scripts/oracle/</code> (<code>oracle.py</code>, <code>batch.py</code>, <code>selfcheck.py</code> and <code>SCHEMA.md</code>); whoever changes them should work from the new rule wording, the test plan and <code>SCHEMA.md</code> only. The expected figures for the sample deal, the Senzu Labs round, are frozen in <code>src/lib/sample.expected.json</code>, and those of test deal N (Northwind, the sample up to v1.5.x, now used only in tests) in <code>src/lib/northwind.expected.json</code>: if a rule change moves them, regenerate the file with <code>FREEZE=1 npx vitest run src/lib/sample.test.ts</code> (or <code>src/lib/northwind.test.ts</code>) only after every changed figure has been checked by hand and approved.</p>
+
           </div>
         </div>
       </div>

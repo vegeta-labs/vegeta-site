@@ -1,6 +1,6 @@
 {
-  "about": "Demos page, Goten scenes (brief v3 §2.4, §2.7, §6.1). Each scene starts from a fresh browser profile at the fixed clock, runs its prelude and steps, then serialises its panel and its heading. The state names what the steps do and is drawn under the scene. Read by scripts/demos-extract-goten.mjs.",
-  "clock": "2026-10-16T12:00:00+01:00",
+  "about": "Demos page, Goten scenes (brief v3 §2.4, §2.7, §6.1). Each scene starts from a fresh browser profile at the fixed clock, runs its prelude and steps, then serialises its panel and its heading. The state names what the steps do and is drawn under the scene; a state that starts with Suppose is one of Goten's frozen what-if changes (Test Plan §3.1 W2–W7), never the main line. Read by scripts/demos-extract-goten.mjs.",
+  "clock": "2026-11-13T12:00:00+00:00",
   "timezone": "Europe/London",
   "prelude": {
     "empty": [["click", "I understand"]],
@@ -11,32 +11,26 @@
     "review": [
       ["click", "I understand"],
       ["click", "Load sample deal"],
-      ["click", "Confirm Chloe Martin"],
-      ["click", "Confirm Elena Rossi"],
-      ["click", "Confirm Kavya Iyer"],
-      ["click", "Mark t11 as not part of this deal"],
-      ["click", "Mark t14 as not part of this deal"],
+      ["click", "Confirm Son Goku"],
+      ["click", "Mark b04 as not part of this deal"],
+      ["click", "Mark b02 as not part of this deal"],
       ["wait", "Nothing to review."]
     ],
     "handoff": [
       ["click", "I understand"],
       ["click", "Load sample deal"],
-      ["click", "Confirm Chloe Martin"],
-      ["click", "Confirm Elena Rossi"],
-      ["click", "Confirm Kavya Iyer"],
-      ["click", "Mark t11 as not part of this deal"],
-      ["click", "Mark t14 as not part of this deal"],
+      ["click", "Confirm Son Goku"],
+      ["click", "Mark b04 as not part of this deal"],
+      ["click", "Mark b02 as not part of this deal"],
       ["wait", "Nothing to review."],
       ["click", "Hand off to allocation"]
     ],
     "both": [
       ["click", "I understand"],
       ["click", "Load sample deal"],
-      ["click", "Confirm Chloe Martin"],
-      ["click", "Confirm Elena Rossi"],
-      ["click", "Confirm Kavya Iyer"],
-      ["click", "Mark t11 as not part of this deal"],
-      ["click", "Mark t14 as not part of this deal"],
+      ["click", "Confirm Son Goku"],
+      ["click", "Mark b04 as not part of this deal"],
+      ["click", "Mark b02 as not part of this deal"],
       ["wait", "Nothing to review."],
       ["click", "Hand off to allocation"],
       ["click", "Hand off to exit distribution"]
@@ -62,14 +56,14 @@
       "state": "An import file made from the sample, with one bad amount.",
       "prelude": "loaded",
       "steps": [
-        ["open", "Investors (12)"],
+        ["open", "Investors (4)"],
         ["open", "Import investors (replaces the list)"],
         [
           "paste",
           {
             "label": "Paste CSV text (first line is the header)"
           },
-          "investor_id,name,email,reference,cash_due,scheme\nc01,Amelia Hart,,NW-001,\"1,23\",SEIS"
+          "investor_id,name,email,reference,cash_due,scheme\ns01,Son Goku,,BU-HFMGTC,\"1,23\",none"
         ],
         ["click", "Import pasted text"]
       ],
@@ -114,10 +108,10 @@
       "head": "h4:text-is('Bank lines')"
     },
     "G7": {
-      "state": "Sample deal, after the review, then Copy message for David Kim.",
+      "state": "Sample deal, after the review, then Copy message for Yamcha.",
       "prelude": "review",
       "steps": [
-        ["click", "Copy message for David Kim"],
+        ["click", "Copy message for Yamcha"],
         ["wait", "Copied. Send it yourself from your usual email."]
       ],
       "panel": {
@@ -126,10 +120,10 @@
       "head": "h4:text-is('Investors')"
     },
     "G8": {
-      "state": "Sample deal, after the review, then Lucas Meyer marked withdrawn.",
+      "state": "Suppose Krillin withdraws: the sample deal after the review, then Krillin marked withdrawn.",
       "prelude": "review",
       "steps": [
-        ["click", "Mark Lucas Meyer withdrawn"],
+        ["click", "Mark Krillin withdrawn"],
         [
           "check",
           {
@@ -144,29 +138,9 @@
       "head": "h3:has-text('Summary')"
     },
     "G9": {
-      "state": "Sample deal, after the review, minimum commitment 970 and the hand-off, with the platform fee's new payer set to Company (preview, not yet applied).",
-      "prelude": "review",
+      "state": "Suppose the company pays the lead fee: the sample deal after the review and the hand-off, with the lead fee's new payer set to Company (preview, not yet applied).",
+      "prelude": "handoff",
       "steps": [
-        [
-          "click",
-          {
-            "tab": "Deal settings"
-          }
-        ],
-        [
-          "fill",
-          {
-            "label": "Minimum commitment"
-          },
-          "970"
-        ],
-        [
-          "click",
-          {
-            "tab": "Reconciliation"
-          }
-        ],
-        ["click", "Hand off to allocation"],
         [
           "select",
           {
@@ -192,8 +166,19 @@
       "state": "An allocation request exported by Bulma, imported into an empty deal.",
       "prelude": "empty",
       "steps": [
-        ["click", { "tab": "Allocation" }],
-        ["upload", { "label": "Import hand-off request" }, "site-src/demos-goten-handoff.json"],
+        [
+          "click",
+          {
+            "tab": "Allocation"
+          }
+        ],
+        [
+          "upload",
+          {
+            "label": "Import hand-off request"
+          },
+          "site-src/demos-goten-handoff.json"
+        ],
         ["wait", "to allocate."]
       ],
       "panel": {
@@ -211,16 +196,30 @@
       "head": "h3:text-is('Fees')"
     },
     "G12": {
-      "state": "Sample deal, after the review and the hand-off to allocation.",
-      "prelude": "handoff",
-      "steps": [],
+      "state": "Suppose Son Goku invests under SEIS: the sample deal with Son Goku's scheme set to SEIS, then the review and the hand-off to allocation.",
+      "prelude": "loaded",
+      "steps": [
+        ["open", "Investors (4)"],
+        [
+          "select",
+          {
+            "label": "Investor 1 scheme"
+          },
+          "SEIS"
+        ],
+        ["click", "Confirm Son Goku"],
+        ["click", "Mark b04 as not part of this deal"],
+        ["click", "Mark b02 as not part of this deal"],
+        ["wait", "Nothing to review."],
+        ["click", "Hand off to allocation"]
+      ],
       "panel": {
         "selector": "table[aria-label='Allocation result']"
       },
       "head": "h4:text-is('Per investor')"
     },
     "G13": {
-      "state": "Sample deal, after the review and the hand-off, then a £80,000 round cap.",
+      "state": "Suppose a £30,000 round cap: the sample deal after the review and the hand-off, then the cap set to £30,000.",
       "prelude": "handoff",
       "steps": [
         [
@@ -228,12 +227,13 @@
           {
             "label": "Round cap"
           },
-          "80000"
+          "30000"
         ]
       ],
       "panel": {
-        "selector": "[data-testid=blockers]"
-      }
+        "selector": "table[aria-label='Allocation result']"
+      },
+      "head": "h4:text-is('Per investor')"
     },
     "G14": {
       "state": "Sample deal, after the review and the hand-off to allocation.",
@@ -254,7 +254,7 @@
       "head": "h4:text-is('Step by step')"
     },
     "G16": {
-      "state": "Sample deal, after both hand-offs, then carry type Tiered.",
+      "state": "Suppose carry in tiers: the sample deal after both hand-offs, then carry tiered by return multiple, 10% up to 2.00x, 20% up to 3.00x and 25% above.",
       "prelude": "both",
       "steps": [
         [
@@ -262,14 +262,51 @@
           {
             "selector": "input[name=carryMode] >> nth=1"
           }
+        ],
+        ["click", "Add tier"],
+        ["click", "Add tier"],
+        [
+          "fill",
+          {
+            "label": "Tier 1 up to multiple"
+          },
+          "2"
+        ],
+        [
+          "fill",
+          {
+            "label": "Tier 1 carry rate"
+          },
+          "10"
+        ],
+        [
+          "fill",
+          {
+            "label": "Tier 2 up to multiple"
+          },
+          "3"
+        ],
+        [
+          "fill",
+          {
+            "label": "Tier 2 carry rate"
+          },
+          "20"
+        ],
+        [
+          "fill",
+          {
+            "label": "Tier 3 carry rate"
+          },
+          "25"
         ]
       ],
       "panel": {
-        "selectors": ["fieldset.choice", "table[aria-label='Carry tiers']"]
+        "selectors": ["fieldset.choice", "table[aria-label='Carry tiers']", "[data-testid=exit-totals]"]
       }
     },
     "G17": {
-      "state": "Sample deal, after both hand-offs, then £80,000 of proceeds.",
+      "state": "Suppose the exit returns £30,000: the sample deal after both hand-offs, then £30,000 of proceeds.",
       "prelude": "both",
       "steps": [
         [
@@ -277,7 +314,7 @@
           {
             "label": "Exit proceeds"
           },
-          "80000"
+          "30000"
         ]
       ],
       "panel": {

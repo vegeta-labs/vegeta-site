@@ -1,7 +1,7 @@
 {
-  "film": "Vegeta Cut 18 (Cut 17 plus Bulma closing; wide web cut: same words; design repo vegeta-design docs/bulma-closing-film, films/cut_18)",
-  "goten": "ad7873e61594d4b77b9974d3076a0f2cc9b7057d",
-  "trunks": "f8a0d5530947606ecf8fc1a99305490fe63fb85a",
+  "film": "Vegeta Cut 18 (Cut 17 plus Bulma closing; wide web cut: same words; design repo vegeta-design docs/bulma-closing-film, films/cut_18; plan 50: Senzu figures from site-src/senzu.json, design branch films/plan50-senzu)",
+  "goten": "b9dfa69b592cb3b372372413153a717aa0cd5ddf",
+  "trunks": "3d366394c7c9461c278197351ef45bf568ccdf17",
   "claims": [
     {
       "says": "The operator's reviewer approves a deal before investors see it",
@@ -51,12 +51,12 @@
     {
       "says": "At closing the lead checks and confirms the final amounts that Goten worked out (the film: 'She checks every amount, and confirms.')",
       "module": "bulma",
-      "evidence": "vendor/bulma/docs/en/operator-guide.md:122; vendor/bulma/docs/en/use/investor-guide.md:119"
+      "evidence": "vendor/bulma/docs/en/operator-guide.md:126; vendor/bulma/docs/en/use/investor-guide.md:119"
     },
     {
       "says": "After the company's agreement is signed, one person prepares the release sheet and someone else approves it ('Approved: the company can be paid')",
       "module": "bulma",
-      "evidence": "vendor/bulma/docs/en/operator-guide.md:112 (the agreement stages come before paying the company); vendor/bulma/docs/en/operator-guide.md:130; window text vendor/bulma/src/web/Release.tsx:122"
+      "evidence": "vendor/bulma/docs/en/operator-guide.md:116 (the agreement stages come before paying the company); vendor/bulma/docs/en/operator-guide.md:134; window text vendor/bulma/src/web/Release.tsx:122"
     },
     {
       "says": "The operator pays the company from its own bank; Bulma never moves money",
@@ -76,27 +76,27 @@
     {
       "says": "Books a payment only when its reference matches exactly one investor",
       "module": "goten",
-      "evidence": "vendor/goten/src/lib/reconcile.ts:314"
+      "evidence": "vendor/goten/src/lib/reconcile.ts:324"
     },
     {
       "says": "Anything else waits for a person",
       "module": "goten",
-      "evidence": "vendor/goten/src/components/Reconciliation.tsx:157"
+      "evidence": "vendor/goten/src/components/Reconciliation.tsx:165"
     },
     {
       "says": "Shows a suggested match with a score and reasons",
       "module": "goten",
-      "evidence": "vendor/goten/src/components/Reconciliation.tsx:525"
+      "evidence": "vendor/goten/src/components/Reconciliation.tsx:592"
     },
     {
       "says": "Flags over-payments and withdrawals as refunds",
       "module": "goten",
-      "evidence": "vendor/goten/src/lib/reconcile.ts:387"
+      "evidence": "vendor/goten/src/lib/reconcile.ts:472"
     },
     {
       "says": "Works out fees, refunds and the amount to wire at the close",
       "module": "goten",
-      "evidence": "vendor/goten/src/components/Allocation.tsx:428"
+      "evidence": "vendor/goten/src/components/Allocation.tsx:447"
     },
     {
       "says": "If a self-check fails, it shows no figures at all",
@@ -106,17 +106,17 @@
     {
       "says": "Exit waterfall with hurdle, catch-up and carry, step by step",
       "module": "goten",
-      "evidence": "vendor/goten/src/lib/waterfall.ts:159"
+      "evidence": "vendor/goten/src/lib/waterfall.ts:306"
     },
     {
       "says": "Investors + carry + exit costs = proceeds, to the penny",
       "module": "goten",
-      "evidence": "vendor/goten/src/lib/waterfall.ts:227"
+      "evidence": "vendor/goten/src/lib/waterfall.ts:267"
     },
     {
-      "says": "Film figures computed by the pinned Goten engines",
+      "says": "Film figures are the Senzu round: Goten's sample and frozen results at goten.ref, with Bulma's demo pack and Trunks' demo pack (plan 50)",
       "module": "goten",
-      "evidence": "vegeta-labs/vegeta-design@1349f3a films/cut_17/data/cut17_fixture.json:3 (gotenRef 91879ea; re-run on v1.5.0 e113c56 with the same inputs on 2026-11-26: every figure identical, only a new empty platformFee field)"
+      "evidence": "site-src/senzu.json (scripts/senzu-standard.mjs --check); the films record its hash in site-src/films.json; design repo films/cut_18/data/senzu.json"
     },
     {
       "says": "Links each email to the deal, the investor and the contact in your directory (the ledger: see the next claim)",
@@ -184,5 +184,5 @@
       "evidence": "vendor/trunks/src/web/CaseE3.tsx:517"
     }
   ],
-  "bulma": "dbaf90b1f31331e61eefaa42bed476577df66063"
+  "bulma": "edba6b9121ebb73650f080070f45604adeadae82"
 }

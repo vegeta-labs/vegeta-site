@@ -1,6 +1,6 @@
 # Operator guide
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/operator-guide.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/operator-guide.md
 
 The operator runs a Bulma instance: it deploys it, configures it and reviews what leads and investors do in it. This page lists the guides and the review work in the app. Leads and investors have their own guides: see [Use Bulma](https://vegeta-ops.vercel.app/docs/bulma.md).
 
@@ -17,7 +17,7 @@ Read [who does what](https://vegeta-ops.vercel.app/docs/bulma/build/responsibili
 | [Due-diligence note](https://vegeta-ops.vercel.app/docs/bulma/build/due-diligence.md) | For anyone deciding whether to rely on this software. |
 | [Release notes](https://vegeta-ops.vercel.app/docs/bulma/release-notes.md) | What changed in each version, including gates, warnings and calculations. |
 
-A real instance sends mail through your own SMTP server. Until one is set up, registration, password resets and other steps that send a link are refused: see [sending mail](https://vegeta-ops.vercel.app/docs/bulma/build/real-mode.md#sending-mail).
+A real instance sends mail through your own SMTP server. Until one is set up, registration, password resets and other steps that send a link are refused: see [sending mail](https://vegeta-ops.vercel.app/docs/bulma/build/real-mode.md#sending-mail). Once it is, look now and then at **Mail that could not be sent** on an admin's **Home**: it names who did not get a mail, why, and what to do.
 
 ## Roles
 
@@ -40,6 +40,10 @@ Your work appears as sections on **Home**, plus **Deal review**, **Content appro
 - **Mail wording waiting for approval** (approver, on **Content approval**): an admin's new wording for mail to investors.
 
 Admin sections: **Instance mode**, **Changes waiting for an admin**, **Regime packs**, **Platform fee**, **Deal settings**, **Switches**, **Deal sheet**, **Investment certificate**, **Mail to investors**, **Receiving accounts**, **Audit log**, **How long things are kept** and, in the sandbox, **Sandbox outbox**.
+
+**Instance mode** is filled in with the operator profile that is saved. If another admin changed it after you opened the page, your change is refused: what you typed stays, with the saved value beside it, and sending again replaces it. Typing in an old date again does not confirm anything anew; the second admin sees every answer before approving.
+
+In the real mode, **Mail that could not be sent** comes first on **Home**. It shows the address, the kind of mail, the reason and what to do, never the subject, the text or the deal.
 
 **Switches** also holds the number of reminders, **Days between payment reminders (0 for none)**, the **Address for complaints**, the working days to answer a proposed new amount and to reconfirm changed terms, and the note on fees shown when a deal is cancelled. Urgent mails, such as those telling an investor not to pay, have fixed words that nobody can edit.
 

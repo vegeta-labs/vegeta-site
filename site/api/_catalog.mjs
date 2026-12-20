@@ -340,8 +340,8 @@ export default {
      "“Did my payment arrive?”"
     ],
     [
-     "an-mt103-for-a-payment-you-cannot-see",
-     "An MT103 for a payment you cannot see"
+     "an-mt103-for-part-of-the-money",
+     "An MT103 for part of the money"
     ],
     [
      "a-new-bank-account",
@@ -699,15 +699,15 @@ export default {
   },
   {
    "id": "spv-or-fund-for-investors",
-   "title": "SPV or fund: what the same £100,000 does in each",
+   "title": "SPV or fund: what the same £15,000 does in each",
    "desc": "A side-by-side look at how one investor's money moves through a single-deal vehicle and through a fund, from signature to payout.",
    "groups": [
     "For investors"
    ],
    "sections": [
     [
-     "on-the-day-he-signs",
-     "On the day he signs"
+     "on-the-day-of-signing",
+     "On the day of signing"
     ],
     [
      "when-the-cash-leaves",
@@ -1502,8 +1502,8 @@ export default {
      "Compare old predictions with what happened"
     ],
     [
-     "check-what-the-co-founders-have-actually-agreed",
-     "Check what the co-founders have actually agreed"
+     "check-what-the-founder-and-the-chief-scientist-have-actually",
+     "Check what the founder and the chief scientist have actually agreed"
     ],
     [
      "make-reference-calls-specific",
@@ -1880,8 +1880,8 @@ export default {
    ],
    "sections": [
     [
-     "the-investor-who-has-moved-banks",
-     "The investor who has moved banks"
+     "the-company-that-has-moved-banks",
+     "The company that has moved banks"
     ],
     [
      "four-signals-none-of-them-proof",

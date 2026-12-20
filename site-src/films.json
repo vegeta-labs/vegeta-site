@@ -1,0 +1,12 @@
+{
+  "about": "Plan 50: the films on the site and the data they were made from (site-src/senzu.json; the Goten and Trunks films also read site-src/blog-example.json). Made in the design repository: Cut 18 from its web exports, the Goten and Trunks films re-encoded for the web.",
+  "senzu": "01931f103a5cbd5776f8e0488a13c2dbceb3a03937f5d535d710bedbf1173070",
+  "example": "f3b40f01158c4593a148f18493909e730c415beb96d844bed2491218d16460ab",
+  "files": {
+    "vegeta-film.mp4": "5ac4e926c4ca2da134d5bc4b8ac4d6a67cf782f0592bddb2181af3ed24ad0a0c",
+    "vegeta-film-wide.mp4": "f2da3cd552bed7644fb538c7762cca93f758724560c87e73cd1bf5428dfa404b",
+    "goten-film.mp4": "59bf8e17372d0ef1bf2defddc1d3140b973db934047fcc968aaee9e1f41351ed",
+    "trunks-film.mp4": "c76708612d33c602cf88b9145f3903331b5a044064e1def3547af57a6fe8ec29"
+  },
+  "design": "vegeta-labs/vegeta-design@64e3221 (branch films/plan50-senzu)"
+}

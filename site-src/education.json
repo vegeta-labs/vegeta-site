@@ -35,20 +35,20 @@
         "card": 180,
         "scene": "The blue four-armed lead hauls a small handcart carrying one large crate, with dozens of small empty pouches tied to it on strings, while the paper-stack clerk walks behind.",
         "panel": {
-          "title": "One vehicle, one asset, forty investors",
+          "title": "One vehicle, one asset, four investors",
           "lift": 110
         },
-        "film": "Film: what £470,000 turns into in one SPV"
+        "film": "Film: what £45,900 turns into in one SPV"
       },
       "figures": [
         {
           "before": "Pooling is not diversifying",
           "alt": "The money in one deal.",
           "panel": {
-            "title": "What £470,000 turns into",
+            "title": "What £45,900 turns into",
             "stack": [
-              ["Buys shares in the company", "£450,000", 0.957],
-              ["Setting up and running", "£20,000", 0.043]
+              ["Buys shares in the company", "£45,000", 0.98],
+              ["Fees, 2% on top", "£900", 0.02]
             ]
           },
           "art": "F1_sacks_through_funnel_v2",
@@ -90,13 +90,14 @@
       },
       "figures": [
         {
-          "alt": "One line on the register, split among three sets of owners.",
+          "alt": "One line of 30,000 shares on the register, split among four investors.",
           "panel": {
-            "title": "One line on the register, three behind it",
+            "title": "One line on the register, four behind it",
             "stack": [
-              ["Goku", "120,000", 0.4],
-              ["Piccolo", "90,000", 0.3],
-              ["Other investors", "90,000", 0.3]
+              ["Goku", "6,666.666666", 0.2222],
+              ["Yamcha", "10,000", 0.3333],
+              ["Krillin", "3,333.333333", 0.1111],
+              ["Tien", "10,000", 0.3333]
             ]
           },
           "art": "F19_one_line_many_strings",
@@ -187,17 +188,17 @@
           "title": "Balance, ledger and entitlement are three separate things",
           "lift": 110
         },
-        "film": "Film: a shortfall of £20,025 that was three separate problems"
+        "film": "Film: a shortfall of £3,860 that was three separate problems"
       },
       "figures": [
         {
           "before": "The account and the ledger",
-          "alt": "What the account holds once the refund has gone back, and what is still outstanding.",
+          "alt": "What is booked to the four investors once the stray lines are set aside, and what is still outstanding.",
           "panel": {
-            "title": "After the refund goes back",
+            "title": "After the stray lines are set aside",
             "stack": [
-              ["Held in the account", "£269,975", 0.9],
-              ["Still outstanding", "£30,025", 0.1]
+              ["Booked to the four investors", "£45,900", 0.818],
+              ["Still outstanding from Yamcha", "£10,200", 0.182]
             ]
           },
           "art": "F5_refund_hatch_v2",
@@ -214,12 +215,18 @@
         },
         {
           "before": "After closing",
-          "alt": "An eligible beneficiary's bare-trust share and savings at one bank licence, and the part unprotected if that bank fails.",
+          "alt": "An eligible beneficiary's bare-trust share and savings at one bank licence share one limit; anything above it is unprotected if that bank fails.",
           "panel": {
             "title": "One limit per person, per licence",
-            "stack": [
-              ["Protected", "£120,000", 0.706],
-              ["Unprotected if that bank fails", "£49,975", 0.294]
+            "split": [
+              {
+                "head": "Protected, all deposits together",
+                "big": "£120,000"
+              },
+              {
+                "head": "Unprotected if that bank fails",
+                "big": "Above it"
+              }
             ]
           },
           "art": "F7_one_umbrella_rain"
@@ -245,9 +252,9 @@
         "screen": {
           "heading": "Against the target",
           "list": [
-            ["Target", "£512,500"],
-            ["If all signed arrives", "£107,500 short"],
-            ["With promises too", "£47,500 short"]
+            ["Target", "£56,100"],
+            ["If all signed arrives", "£30,600 short"],
+            ["With promises too", "£0 short, only if both pay in full"]
           ],
           "inset": 150
         },
@@ -257,33 +264,35 @@
       "figures": [
         {
           "before": "When there is too little",
-          "alt": "Adding a percentage cost to the raise compared with dividing by it.",
+          "alt": "Two ways to work out the target: add the fee when it is charged on top, divide when it comes out of the money paid in.",
           "panel": {
-            "title": "If costs are a percentage",
-            "compare": {
-              "heads": ["Add 2.5%", "Divide"],
-              "rows": [
-                ["Raised", "£512,500", "£512,820.51"],
-                ["Costs at 2.5%", "£12,812.50", "£12,820.51"],
-                ["Company short by", "£312.50", "Nothing"]
-              ]
-            }
+            "title": "Add the fee, or divide by what is left",
+            "split": [
+              {
+                "head": "Fee on top",
+                "lines": ["Target = amount + fee", "Simple addition is right"]
+              },
+              {
+                "head": "Fee out of the money paid in",
+                "lines": ["Target = amount ÷ (1 − fee rate)", "Adding would leave the company short"]
+              }
+            ]
           },
           "art": "F8_jug_at_the_mark"
         },
         {
           "before": "When there is too much",
-          "alt": "The same fixed cost as a share of a larger and a smaller raise.",
+          "alt": "A fixed minimum fee as a share of a larger and a smaller raise.",
           "panel": {
-            "title": "£12,500 weighs more on a small raise",
+            "title": "A £500 minimum weighs more on a small raise",
             "split": [
               {
-                "head": "On a £500,000 raise",
-                "big": "2.5%"
+                "head": "From £10,000 raised",
+                "big": "5%"
               },
               {
-                "head": "On a £250,000 raise",
-                "big": "5%"
+                "head": "Below £10,000",
+                "big": "Above 5%"
               }
             ]
           },
@@ -291,14 +300,14 @@
         },
         {
           "before": "Set your dates backwards",
-          "alt": "Two requests scaled by the same ratio, which is one allocation policy among several.",
+          "alt": "Two investments scaled by the same ratio, which is one allocation policy among several.",
           "panel": {
-            "title": "Scaling every ticket by 0.8",
+            "title": "Scaling every ticket by two thirds",
             "compare": {
               "heads": ["Asked", "Scaled"],
               "rows": [
-                ["Larger request", "£50,000", "£40,000"],
-                ["Smaller request", "£25,000", "£20,000"]
+                ["Larger request", "£15,000", "£10,000"],
+                ["Smaller request", "£10,000", "£6,666.67"]
               ]
             }
           },
@@ -361,19 +370,19 @@
       "figures": [
         {
           "before": "Hurdles and catch-up",
-          "alt": "Carry when profit is measured against paid-in capital, and against the money that bought shares.",
+          "alt": "Carry when profit is measured against the money that bought shares, and against everything investors paid in.",
           "panel": {
             "title": "Same deal, a different definition",
             "split": [
               {
-                "head": "Against paid-in capital",
-                "big": "£88,500",
-                "lines": ["£400,000 comes back first", "Profit £590,000"]
+                "head": "Against money in shares",
+                "big": "£26,700",
+                "lines": ["£45,000 comes back first", "Profit £133,500"]
               },
               {
-                "head": "Against money in shares",
-                "big": "£91,500",
-                "lines": ["£380,000 comes back first", "Profit £610,000"]
+                "head": "Against paid-in capital",
+                "big": "£26,520",
+                "lines": ["£45,900 comes back first", "Profit £132,600"]
               }
             ]
           },
@@ -407,27 +416,27 @@
             "title": "Closing note",
             "paper": true,
             "rows": [
-              ["Accepted", "£40,000"],
-              ["Invested after costs", "£39,024"],
-              ["Ordinary shares", "12,195"],
-              ["Price per share", "£3.20"]
+              ["Accepted and invested", "£10,000"],
+              ["Paid, with 2% on top", "£10,200"],
+              ["Ordinary shares", "6,666.666666"],
+              ["Price per share", "£1.50"]
             ]
           },
           "art": "F12_stamped_card"
         },
         {
           "before": "&quot;Do I need to do anything?&quot;",
-          "alt": "The first ratio is cash in hand and the second is mostly an estimate.",
+          "alt": "On the £10,200 Goku paid, the first ratio is cash in hand and the second is mostly an estimate.",
           "panel": {
             "title": "Cash in hand against an estimate",
             "split": [
               {
                 "head": "DPI: cash in hand",
-                "big": "0.2"
+                "big": "0"
               },
               {
-                "head": "TVPI: mostly estimate",
-                "big": "1.8"
+                "head": "TVPI: an estimate, before exit costs and carry",
+                "big": "1.96"
               }
             ]
           },
@@ -435,14 +444,14 @@
         },
         {
           "before": "&quot;When do I get my money, and what do I tell my accountant?&quot;",
-          "alt": "A runway worked out on the page.",
+          "alt": "The holding figures that come from the vehicle's own records.",
           "panel": {
-            "title": "A runway with its sum shown",
+            "title": "What the vehicle's records add",
             "bigSize": 56,
             "big": [
-              ["£640,000", "Cash"],
-              ["£80,000", "Spent a month"],
-              ["About 8", "Months at this rate"]
+              ["30,000", "Shares held"],
+              ["0.9%", "Of the company"],
+              ["£45,000", "Valued at cost"]
             ]
           },
           "art": "F14_candle_with_rings_v2",
@@ -540,12 +549,13 @@
       },
       "figures": [
         {
-          "alt": "Relief larger than the tax bill it can be set against.",
+          "alt": "From what Goku pays to the relief he can claim under SEIS.",
           "panel": {
-            "title": "Relief only comes off tax you owe",
+            "title": "Relief comes from the subscription, not the payment",
             "bars": [
-              ["Relief under SEIS", "£10,000", 1],
-              ["Tax bill this year", "£7,000", 0.7]
+              ["Goku pays", "£10,200", 1],
+              ["Subscribed for shares", "£10,000", 0.9804],
+              ["Relief under SEIS", "£5,000", 0.4902]
             ]
           },
           "art": "F21_coupon_over_small_bill",
@@ -553,15 +563,15 @@
           "full": true
         },
         {
-          "alt": "What is actually lost on a failed £20,000 investment under each scheme, if the relief is kept and the loss relieved at 40%.",
+          "alt": "What is actually lost on Goku's £10,000 subscription under each scheme, if the relief is kept and the loss relieved at 40%.",
           "panel": {
-            "title": "If a £20,000 investment fails",
+            "title": "If Goku's £10,000 investment fails",
             "compare": {
               "heads": ["SEIS", "EIS"],
               "rows": [
-                ["Income Tax relief", "£10,000", "£6,000"],
-                ["Loss relief at 40%", "£4,000", "£5,600"],
-                ["Money actually lost", "£6,000", "£8,400"]
+                ["Income Tax relief", "£5,000", "£3,000"],
+                ["Loss relief at 40%", "£2,000", "£2,800"],
+                ["Money actually lost", "£3,000", "£4,200"]
               ]
             }
           },
@@ -598,12 +608,12 @@
         {
           "alt": "One line on the register for the nominee, made up of four investors' share counts.",
           "panel": {
-            "title": "The nominee's line: 75,000 shares",
+            "title": "The nominee's line: 30,000 shares",
             "stack": [
-              ["Goku", "30,000", 0.4],
-              ["Piccolo", "20,000", 0.2667],
-              ["Krillin", "15,000", 0.2],
-              ["Tien", "10,000", 0.1333]
+              ["Tien", "10,000", 0.3333],
+              ["Yamcha", "10,000", 0.3333],
+              ["Goku", "6,666.666666", 0.2222],
+              ["Krillin", "3,333.333333", 0.1111]
             ]
           },
           "art": "F96_one_tag_four_crates_v2",
@@ -645,7 +655,7 @@
           "alt": "When the five years for due diligence records start and end.",
           "panel": {
             "title": "The clock starts at the end",
-            "timeline": ["Passports uploaded", "Relationship ends, 30 June 2031", "Kept until the end of June 2036"]
+            "timeline": ["Passports uploaded, September–October 2026", "Relationship ends, 15 November 2032", "Kept until November 2037"]
           },
           "art": "F98_hourglass_at_the_door",
           "before": "The records with no fixed period",
@@ -690,12 +700,12 @@
           "full": true
         },
         {
-          "alt": "How much of a £120,000 payment to a false account the reimbursement rules can return.",
+          "alt": "Goku's £10,200 payment against the £85,000 most that the reimbursement rules can return.",
           "panel": {
-            "title": "Of £120,000 sent to the false account",
+            "title": "Goku's £10,200 against the £85,000 limit",
             "stack": [
-              ["Comes back, at most", "£85,000", 0.7083],
-              ["Does not, at least", "£35,000", 0.2917]
+              ["His payment", "£10,200", 0.12],
+              ["Room left under the limit", "£74,800", 0.88]
             ]
           },
           "art": "F101_net_too_small",
@@ -722,10 +732,10 @@
         {
           "alt": "The two payments that make up the whole distribution.",
           "panel": {
-            "title": "£965,500 distributed in two payments",
+            "title": "£178,500 distributed in two payments",
             "stack": [
-              ["First payment", "£884,000", 0.9156],
-              ["Second, a year later", "£81,500", 0.0844]
+              ["First payment", "£160,500", 0.8992],
+              ["Second, a year later", "£18,000", 0.1008]
             ]
           },
           "art": "F102_pouches_and_locked_box",
@@ -736,7 +746,7 @@
           "alt": "The escrow money a company would lose if it were struck off too early.",
           "panel": {
             "title": "Struck off before the escrow ended",
-            "big": [["£80,000", "The right to it would be the Crown's"]]
+            "big": [["£18,000", "The right to it would be the Crown's"]]
           },
           "art": "F103_coin_left_in_the_drawer",
           "before": "Tax depends on the route",
@@ -772,10 +782,10 @@
         {
           "alt": "What the money Goku wired became: shares and a fee.",
           "panel": {
-            "title": "Goku wired £120,000",
+            "title": "Goku wired £10,200",
             "stack": [
-              ["Bought 58,800 shares", "£117,600", 0.98],
-              ["The 2% fee", "£2,400", 0.02]
+              ["Bought 6,666.666666 shares", "£10,000", 0.9804],
+              ["The 2% fee", "£200", 0.0196]
             ]
           },
           "art": "F105_two_slips_one_sheet",
@@ -800,7 +810,7 @@
       },
       "figures": [
         {
-          "alt": "Each promise in the side letters and when it is used.",
+          "alt": "Each promise on the register and when it is used.",
           "art": "F108_four_bookmarks",
           "before": "What the letter changes in the figures",
           "full": true,
@@ -808,25 +818,25 @@
             "title": "One line per promise",
             "paper": true,
             "rows": [
-              ["No deal fee", "At closing"],
-              ["Carry of 10%", "Every distribution"],
+              ["No cash fee", "At closing"],
               ["Quarterly report", "Each quarter"],
-              ["Terms no worse", "Each new letter"]
+              ["Transfer consent", "On a transfer request"]
             ]
           }
         },
         {
-          "alt": "What Goku is paid at exit with his letter and if it is missed.",
+          "alt": "What Goku pays at closing, the fees collected and the money sent to the company, on the standard terms and on his link's terms.",
           "art": "F109_two_purses",
           "before": "Promises about other investors",
           "full": true,
           "panel": {
-            "title": "Goku's exit at three times the money",
+            "title": "Goku's link at closing",
             "compare": {
-              "heads": ["With the letter", "Letter missed"],
+              "heads": ["Standard terms", "Goku's link"],
               "rows": [
-                ["Carry", "£20,000", "£40,000"],
-                ["Paid to Goku", "£280,000", "£260,000"]
+                ["Goku pays", "£10,200", "£10,000"],
+                ["Fees collected", "£900", "£700"],
+                ["Sent to the company", "£45,000", "£45,000"]
               ]
             }
           }
@@ -856,21 +866,21 @@
           "panel": {
             "title": "Who pays the costs",
             "rows": [
-              ["On top", "£102,000 wired, £100,000 in"],
-              ["Taken out", "£100,000 wired, £98,000 in"],
-              ["Company pays", "It receives £392,000"],
+              ["On top", "£10,200 wired, £10,000 in"],
+              ["Taken out", "Less than the amount wired is invested"],
+              ["Company pays", "It pays the fee itself"],
               ["Lead pays", "Bulma covers them"]
             ]
           }
         },
         {
-          "alt": "How the reserve for running costs changes over the years.",
+          "alt": "How the reserve for running costs is reported each year.",
           "art": "F111_seven_jars",
           "before": "How to show it to investors",
           "full": true,
           "panel": {
             "title": "The reserve for later years",
-            "timeline": ["£5,550 after set-up", "£4,900 end of year one", "£1,950 left, sold in year four"]
+            "timeline": ["Collected at closing", "Spent each year, shown", "What is left goes back"]
           }
         }
       ],
@@ -891,29 +901,28 @@
       },
       "figures": [
         {
-          "alt": "The shares held for each investor adding up to the nominee's holding.",
+          "alt": "The shares held for each investor adding up to the nominee's 30,000 shares, short only by rounding.",
           "art": "F112_balance_one_and_many",
           "before": "Tax certificates are a sequence, not a date",
           "full": true,
           "panel": {
-            "title": "200,000 shares on the register",
+            "title": "30,000 shares on the register",
             "stack": [
-              ["Goku", "50,000", 0.25],
-              ["Piccolo", "40,000", 0.2],
-              ["Krillin", "30,000", 0.15],
-              ["Tien", "25,000", 0.125],
-              ["Four others", "55,000", 0.275]
+              ["Goku", "6,666.666666", 0.2222],
+              ["Yamcha", "10,000", 0.3333],
+              ["Krillin", "3,333.333333", 0.1111],
+              ["Tien", "10,000", 0.3333]
             ]
           }
         },
         {
-          "alt": "The steps before an EIS certificate reaches an investor.",
+          "alt": "Suppose it were an EIS round: the steps before a certificate reaches an investor.",
           "art": "F113_stepping_stones",
           "before": "An update is not an offer",
           "full": true,
           "panel": {
             "title": "The steps before a certificate arrives",
-            "timeline": ["Shares issued, 10 March 2026", "Statement filed, 14 October", "HMRC authorises the company", "Certificates to investors"]
+            "timeline": ["Shares issued, 13 November 2026", "Statement submitted", "HMRC authorises the company", "Certificates to investors"]
           }
         }
       ],
@@ -980,19 +989,19 @@
       },
       "figures": [
         {
-          "alt": "An SPV takes the money at once and a fund calls it over years.",
+          "alt": "Tien's SPV takes his money at once; a fund calls another investor's commitment over years.",
           "panel": {
-            "title": "When £100,000 leaves",
+            "title": "When the same £15,000 leaves",
             "split": [
               {
-                "head": "SPV",
-                "big": "£100,000",
-                "lines": ["Taken at closing"]
+                "head": "Tien's SPV",
+                "big": "£15,300",
+                "lines": ["£15,000 plus the 2% fee, taken at closing"]
               },
               {
-                "head": "Fund, first year",
-                "big": "£20,000",
-                "lines": ["£80,000 still owed on call"]
+                "head": "A fund, first year",
+                "big": "£3,000",
+                "lines": ["£12,000 still owed on call"]
               }
             ]
           },
@@ -1001,15 +1010,15 @@
           "full": true
         },
         {
-          "alt": "How much is invested, and in how many companies, on each route.",
+          "alt": "How much is invested, and in how many companies, in Tien's SPV and in an example fund.",
           "panel": {
             "title": "What reaches companies",
             "compare": {
-              "heads": ["SPV", "Fund"],
+              "heads": ["Tien's SPV", "Example fund"],
               "rows": [
-                ["Invested", "£97,000", "£80,000"],
+                ["Invested", "£15,000", "£12,000"],
                 ["Companies", "1", "25"],
-                ["In each", "£97,000", "£3,200"]
+                ["In each", "£15,000", "£480"]
               ]
             }
           },
@@ -1126,13 +1135,13 @@
         {
           "alt": "The same sale held directly and through an SPV.",
           "panel": {
-            "title": "One £40m sale, two routes",
+            "title": "One sale at £6 a share, two routes",
             "compare": {
               "heads": ["Direct", "SPV"],
               "rows": [
-                ["Stake", "0.5%", "0.475%"],
-                ["Share of sale", "£200,000", "£190,000"],
-                ["Goku receives", "£200,000", "£156,000"]
+                ["Paid in", "£10,000", "£10,200"],
+                ["Share of sale", "£40,000.00", "£40,000.00"],
+                ["Goku receives", "£40,000.00", "£33,733.33"]
               ]
             }
           },
@@ -1233,8 +1242,8 @@
             "title": "One page, with dates",
             "rows": [
               ["Company", "Senzu Labs"],
-              ["Holding", "£10,000 via SPV, March"],
-              ["Told", "Compliance, February"],
+              ["Holding", "£5,000 via SPV, November"],
+              ["Told", "Compliance, before committing"],
               ["Approval", "Yes, recused from tender"]
             ],
             "paper": true
@@ -1260,13 +1269,13 @@
       },
       "figures": [
         {
-          "alt": "The stake shrinking over two more rounds.",
+          "alt": "The SPV's stake shrinking over two more rounds.",
           "panel": {
-            "title": "The 4%, after two more rounds",
+            "title": "The 0.9%, after two more rounds",
             "bars": [
-              ["Seed", "4.00%", 1],
-              ["Series A", "3.20%", 0.8],
-              ["Series B", "2.72%", 0.68]
+              ["This round", "0.90%", 1],
+              ["Bridge", "0.82%", 0.9091],
+              ["Series A", "0.60%", 0.6667]
             ]
           },
           "art": "F36_plane_on_plank",
@@ -1274,10 +1283,10 @@
           "full": true
         },
         {
-          "alt": "Twenty months of money with results due by month 14.",
+          "alt": "The runway, with results due early enough to leave time to raise before the cash runs out.",
           "panel": {
-            "title": "20 months of money, 14 to show results",
-            "timeline": ["Today: £1.4 million to spend", "Month 14: results due", "Month 20: cash ends"]
+            "title": "Results are due before the cash ends",
+            "timeline": ["Today: the round, less one-off costs", "Results due, leaving time to raise", "Cash ends"]
           },
           "art": "F37_torn_calendar",
           "before": "Third: the question that money will answer",
@@ -1931,9 +1940,9 @@
           "heading": "The new round",
           "list": [
             ["Raises", "£4m"],
-            ["Pre-money", "£16m"],
-            ["Post-money", "£20m"],
-            ["If the fund sits out", "10% to 8%"]
+            ["Price a share", "£3.00"],
+            ["Pre-money", "£11.0m"],
+            ["Post-money", "£15.0m"]
           ]
         },
         "screenBox": [40, 40, 1040, 800],
@@ -1941,13 +1950,13 @@
       },
       "figures": [
         {
-          "alt": "The blended multiple hides what the new money earned.",
+          "alt": "At a later sale at £6.00 a share, the blended multiple hides that the new money earned 2x.",
           "panel": {
-            "title": "Only the 5x is this decision",
+            "title": "Only the 2x is this decision",
             "rows": [
-              ["Original cheque", "16x"],
-              ["Follow-on", "5x"],
-              ["Reported together", "11.1x", "total"]
+              ["Original cheque, £1.50", "4x"],
+              ["Follow-on, £3.00", "2x"],
+              ["Reported together", "2x–4x", "total"]
             ]
           },
           "art": "F66_two_jars_blended",
@@ -1955,7 +1964,7 @@
           "full": true
         },
         {
-          "alt": "A reserve built up from the expected decisions.",
+          "alt": "A reserve for an illustrative fund, built up from the expected decisions.",
           "panel": {
             "title": "A reserve, from the bottom up",
             "rows": [
@@ -1986,10 +1995,10 @@
       },
       "figures": [
         {
-          "alt": "The deciding evidence arrives just before the cash ends.",
+          "alt": "The deciding evidence may arrive only just before the money runs out.",
           "panel": {
             "title": "Will the evidence arrive in time?",
-            "timeline": ["Round funds 14 months", "Month 12: first renewals", "Month 14: must raise again"]
+            "timeline": ["The round's money arrives", "First contracts end: reorders or not", "Money runs out: must raise again"]
           },
           "art": "F68_candle_and_letter",
           "before": "Price the follow-on as a stranger",
@@ -2106,7 +2115,7 @@
           "alt": "Budget lines that imply people.",
           "panel": {
             "title": "Read the budget as people",
-            "steps": ["Who has managed salespeople?", "Who handles implementations?", "Who has done the regulatory route?"]
+            "steps": ["Who has managed salespeople?", "Who handles customer trials?", "Who has done the regulatory route?"]
           },
           "art": "F75_four_hats",
           "before": "Compare old predictions with what happened",
@@ -2130,7 +2139,7 @@
             ]
           },
           "art": "F74_old_chart_new_chart",
-          "before": "Check what the co-founders have actually agreed",
+          "before": "Check what the founder and the chief scientist have actually agreed",
           "full": true
         }
       ],
@@ -2275,17 +2284,15 @@
       },
       "figures": [
         {
-          "alt": "Yield against the cost and margin per kilogram.",
+          "alt": "As the yield falls below the lab result, the running cost of each kilogram rises.",
           "panel": {
-            "title": "Per kg at £50, before fixed costs",
-            "compare": {
-              "heads": ["Running cost", "Margin"],
-              "rows": [
-                ["80% yield", "£40.00", "£10.00"],
-                ["64% yield", "£50.00", "£0.00"],
-                ["60% yield", "£53.33", "(£3.33)"]
-              ]
-            }
+            "title": "Running cost per kg as yield falls",
+            "rows": [
+              ["The lab result", "The same"],
+              ["80% of it", "A quarter higher"],
+              ["Two thirds of it", "Half as much again"],
+              ["Half of it", "Double"]
+            ]
           },
           "art": "F82_tank_waterline",
           "before": "Buy a narrow answer",
@@ -2319,14 +2326,10 @@
       },
       "figures": [
         {
-          "alt": "Runway with cuts and different bridge sizes.",
+          "alt": "How to work out runway after cuts: cash today, less the one-off cost, months at the old rate, then the new rate.",
           "panel": {
             "title": "Runway after the cuts",
-            "bars": [
-              ["No bridge", "about 2.9 months", 0.225],
-              ["Half the bridge", "about 7.9 months", 0.612],
-              ["Full bridge", "about 12.9 months", 1]
-            ]
+            "steps": ["Cash in the bank today", "Less the one-off cost of the cuts", "Old rate until the savings start", "New rate after that"]
           },
           "art": "F84_shorter_rope",
           "before": "Find out what actually changed",
@@ -2359,9 +2362,9 @@
         "screen": {
           "heading": "The test case",
           "list": [
-            ["Paid in", "£100,000"],
+            ["Invested", "£45,000"],
             ["Exit returns", "£180,000"],
-            ["Costs off first", "£4,000"]
+            ["Costs off first", "£1,500"]
           ]
         },
         "screenBox": [40, 40, 1040, 800],
@@ -2373,10 +2376,10 @@
           "panel": {
             "title": "Your own answer, worked out first",
             "rows": [
-              ["Proceeds after costs", "£176,000"],
-              ["Carry at 20%", "£15,200"],
-              ["Left for investors", "£160,800"],
-              ["Goku's 40% share", "£64,320", "total"]
+              ["Proceeds after costs", "£178,500"],
+              ["Carry at 20%", "£26,700"],
+              ["Left for investors", "£151,800"],
+              ["Goku's share", "£33,733.33", "total"]
             ],
             "paper": true
           },
@@ -2411,14 +2414,15 @@
       },
       "figures": [
         {
-          "alt": "How a lead's activity grew over two years.",
+          "alt": "How a lead's activity grew after her first SPV.",
           "panel": {
             "title": "Nothing changed on any single day",
             "compare": {
               "heads": ["First SPV", "Now"],
               "rows": [
-                ["People", "3", "60"],
-                ["Paid", "No fee", "Fee, carry"]
+                ["People", "3", "Many more"],
+                ["Deals", "One", "Several"],
+                ["Paid", "Fee, carry", "The same"]
               ]
             }
           },
@@ -2616,11 +2620,11 @@
             "split": [
               {
                 "head": "PSCs of the SPV",
-                "lines": ["Goku 40%", "Piccolo 30%"]
+                "lines": ["Yamcha 33.3%", "Tien 33.3%"]
               },
               {
                 "head": "Not PSCs",
-                "lines": ["Krillin 20%", "Tien 10%"]
+                "lines": ["Goku 22.2%", "Krillin 11.1%"]
               }
             ]
           },

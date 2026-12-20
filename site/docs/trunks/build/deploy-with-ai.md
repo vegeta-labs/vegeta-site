@@ -1,6 +1,6 @@
 # Deploy with an AI coding assistant
 
-> Trunks v0.5.0. Source: https://github.com/vegeta-labs/trunks/blob/9f80db3c131c38e1f418336b839a23583456d220/docs/en/deploy-with-ai.md
+> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/deploy-with-ai.md
 
 An AI coding assistant (one that can run commands on your machine) can deploy the Trunks demo from these documents:
 a fresh assistant did so in a test, with the prompt below. For a real deployment it can run the commands while a person

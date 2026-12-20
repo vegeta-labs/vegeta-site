@@ -908,15 +908,15 @@ a:hover > .arrow {
   background: #e39a6c;
 }
 .bar--capital {
-  width: 47.5%;
+  width: 42%;
   animation-delay: 1.5s !important;
 }
 .bar--pref {
-  width: 27.9%;
+  width: 19.7%;
   animation-delay: 1.62s !important;
 }
 .bar--catch {
-  width: 7%;
+  width: 4.9%;
   animation-delay: 1.74s !important;
 }
 .bar--split {
@@ -2407,13 +2407,13 @@ html:not(.js) .subnav {
   transform-origin: left center;
 }
 .exit-flow__bar--capital {
-  width: 47.5%;
+  width: 42%;
 }
 .exit-flow__bar--hurdle {
-  width: 27.9%;
+  width: 19.7%;
 }
 .exit-flow__bar--catchup {
-  width: 7%;
+  width: 4.9%;
   background: #e39a6c;
 }
 .exit-flow__bar--split {

@@ -34,12 +34,12 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
       import {displayName} from ${JSON.stringify(resolve(trunks, 'src/web/presentation.ts'))};
       const rec = (decisions) => reconcile({commitments: sample.SAMPLE_COMMITMENTS, lines: sample.SAMPLE_BANK,
         decisions, asOf: sample.SAMPLE_SETTINGS.asOf, thresholdDays: sample.SAMPLE_SETTINGS.agedThresholdDays}).result;
-      const line = sample.SAMPLE_BANK.find(x => x.id === 't03');
-      const commitment = sample.SAMPLE_COMMITMENTS.find(x => x.id === 'c03');
+      const line = sample.SAMPLE_BANK.find(x => x.id === 'b03');
+      const commitment = sample.SAMPLE_COMMITMENTS.find(x => x.id === 's01');
       const expected = ${readFileSync(join(goten, 'src/lib/sample.expected.json'), 'utf8')};
       const holdings = expected.allocation.filter(x=>x.invested>0).map(x=>({id:x.id,
         name:sample.SAMPLE_COMMITMENTS.find(c=>c.id===x.id).name,capital:x.invested}));
-      globalThis.illustrationSource = {displayName, sample, expected, before:rec({}), after:rec({t03:decide(line,commitment)}),
+      globalThis.illustrationSource = {displayName, sample, expected, before:rec({}), after:rec({b03:decide(line,commitment)}),
         exit:distribute({holdings,...sample.SAMPLE_EXIT}).result};
     `,
     )
@@ -60,8 +60,8 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
   }
   const commits = sample.SAMPLE_COMMITMENTS
   const receipt = (id) => sample.SAMPLE_BANK.find((l) => l.id === id)
-  const person = commits.find((c) => c.id === 'c03')
-  const candidate = before.lines.find((l) => l.line.id === 't03').candidates[0]
+  const person = commits.find((c) => c.id === 's01')
+  const candidate = before.lines.find((l) => l.line.id === 'b03').candidates[0]
   if (candidate.commitmentId !== person.id) fail('illustrations: the sample reconciliation candidate changed')
   const bankRow = (id, ref, state) => {
     const l = receipt(id)
@@ -70,7 +70,7 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
   const allocation = expected.allocation.filter((r) => r.invested > 0)
   const capital = allocation.reduce((sum, r) => sum + r.invested, 0)
   const fee = sample.SAMPLE_FEES.find((f) => f.id === 'f1')
-  if (fee.kind !== 'percent' || fee.payer !== 'investors') fail('illustrations: the platform fee terms changed')
+  if (fee.kind !== 'percent' || fee.payer !== 'investors') fail('illustrations: the investor fee terms changed')
   const companyFees = sample.SAMPLE_FEES.filter((f) => f.payer === 'company')
   if (companyFees.some((f) => f.kind !== 'fixed')) fail('illustrations: company fees need a new source mapping')
   const terms = sample.SAMPLE_EXIT
@@ -78,16 +78,16 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
   const carryRate = terms.carry.k / 100
   const remaining = terms.proceeds - exit.costsPaid - exit.returnOfCapital - exit.hurdlePaid - exit.catchUpTranche
   const details = snapshot?.details ?? {}
-  const email = details.E0001
-  const checked = details.E0024
+  const email = details.E3002
+  const checked = details.E3028
   const fields = Object.fromEntries((email?.fields ?? []).map((f) => [f.field, f.value]))
-  const excerpt = /I transferred .*? with the reference NW-001/.exec(email?.text ?? '')?.[0]
-  if (!excerpt) fail('illustrations: E0001 excerpt changed; review the extraction illustration')
+  const excerpt = /On \d+ \w+ \d{4} I sent £[\d,.]+ for my Senzu Labs round subscription/.exec(email?.text ?? '')?.[0]
+  if (!excerpt) fail('illustrations: E3002 excerpt changed; review the extraction illustration')
   const label = email?.labels.find((l) => l.source === 'model' && l.adopted)
   const links = checked?.e3.links
   const reply = email?.e3.replies.find((r) => r.templateId === 'payment_received')
-  if (!reply || reply.status !== 'draft' || !reply.checkOk) fail('illustrations: E0001 no longer has the checked payment_received draft')
-  if (!links?.authenticatedSender || links?.ledger !== 'not_received') fail('illustrations: E0024 authentication or ledger changed')
+  if (!reply || reply.status !== 'draft' || !reply.checkOk) fail('illustrations: E3002 no longer has the checked payment_received draft')
+  if (!links?.authenticatedSender || links?.ledger !== 'not_received') fail('illustrations: E3028 authentication or ledger changed')
   // States after human approval and ledger wording come from the released UI, not invented snapshot states.
   const ui = readFileSync(join(trunks, 'src/web/CaseE3.tsx'), 'utf8')
   const approved = /approved: '([^']+)'/.exec(ui)?.[1]
@@ -155,8 +155,8 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
       'Needs your review ·',
       before.pendingSuggestions,
       after.pendingSuggestions,
-      ...bankRow('t01', receipt('t01').reference, 'Matched automatically'),
-      ...bankRow('t03', 'no reference', 'Needs review Confirmed by you'),
+      ...bankRow('b01', receipt('b01').reference, 'Matched automatically'),
+      ...bankRow('b03', 'no reference', 'Needs review Confirmed by you'),
       person.name,
       person.reference,
       'score',
@@ -164,11 +164,11 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
       '—',
       candidate.reasons.join(', '),
       `Confirm ${person.name} ✓ Confirmed by you`,
-      ...bankRow('t04', receipt('t04').reference, 'Matched automatically'),
+      ...bankRow('b05', receipt('b05').reference, 'Matched automatically'),
     ],
     allocation: [
       'Closing allocation',
-      'Platform fee ·',
+      `${fee.label} ·`,
       pct(fee.value),
       'Investor Received Fee Invested',
       ...expected.allocation
@@ -179,9 +179,7 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
           money(r.fees.f1),
           money(r.invested),
         ]),
-      'and',
-      allocation.length - 4,
-      'more investors ·',
+      ...(allocation.length > 4 ? ['and', allocation.length - 4, 'more investors ·'] : []),
       money(capital),
       'invested',
       'Wire to company',
@@ -226,7 +224,7 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
     ],
     read: [
       'Incoming mail Read-only',
-      ...['E0001', 'E0045', 'E0053', 'E0225'].flatMap((id) => {
+      ...['E3002', 'E3006', 'E3008', 'E3012'].flatMap((id) => {
         const d = details[id]
         return [d?.fromName, id, d?.subject, ...(d?.e3.adopted.map(named) ?? [undefined]), d?.e3.risk.final]
       }),
@@ -298,13 +296,13 @@ export function checkIllustrations({ html, css, goten, trunks, snapshot, fail })
   const dateText = email.text.slice(extractedDate.originalStart, extractedDate.originalEnd)
   const replyMoney = /We have received ([A-Z]{3} [\d,.]+)/.exec(reply.text)?.[1]
   const descriptions = {
-    reconciliation: `A ${money(receipt('t03').amount)} receipt from ${receipt('t03').payer} with no reference is suggested for ${person.name}, score ${candidate.score}, because the payer name and amount match. A person confirms it; receipts waiting for review go from ${before.pendingSuggestions} to ${after.pendingSuggestions}.`,
-    allocation: `Closing allocation with a ${pct(fee.value)} platform fee. ${money(capital)} is invested and ${money(capital - companyFees.reduce((sum, f) => sum + f.value, 0))} is wired to the company.`,
+    reconciliation: `A ${money(receipt('b03').amount)} receipt from ${receipt('b03').payer} with no reference is suggested for ${person.name}, score ${candidate.score}, because the payer name and amount match. A person confirms it; receipts waiting for review go from ${before.pendingSuggestions} to ${after.pendingSuggestions}.`,
+    allocation: `Closing allocation with a ${pct(fee.value)} ${fee.label.toLowerCase()}. ${money(capital)} is invested and ${money(capital - companyFees.reduce((sum, f) => sum + f.value, 0))} is wired to the company.`,
     exit: `A ${pounds(terms.proceeds)} exit less ${pounds(exit.costsPaid)} costs: capital, preferred return, lead catch-up and the carry split are distributed in order. Investors receive ${money(exit.investorsTotal)}; carry to the lead is ${money(exit.carry)}.`,
     read: 'Four sample emails arrive, then each receives a category and a risk level.',
-    understand: `${email.fromName.split(' ')[0]} transferred ${fields.amount} on ${dateText} with reference ${fields.reference}. Code reads the amount, date and reference. The model classifies it as ${named(label.classId)} with ${label.confidence} confidence.`,
+    understand: `${email.fromName} writes that he sent ${fields.amount} on ${dateText}, and gives the reference ${fields.reference}${/left the reference off the transfer/.test(email.text) ? ', which he left off the transfer' : ''}. Code reads the amount, date and reference. The model classifies it as ${named(label.classId)} with ${label.confidence} confidence.`,
     check: `${links.contact.name} is an authenticated sender, linked to commitment ${links.commitment.reference} and ${links.deal}. Imported Goten ledger says not fully received. The rules compute ${checked.e3.risk.computed} risk.`,
-    prepare: `The ${named(reply.templateId)} draft tells ${email.fromName.split(' ')[0]} her ${replyMoney} commitment is paid in full. A person approves the reply and copies the text to send from their own mail client.`,
+    prepare: `The ${named(reply.templateId)} draft tells ${email.fromName} that ${replyMoney} has arrived and the full amount due is paid. A person approves the reply and copies the text to send from their own mail client.`,
   }
   const keys = { '/goten/': ['reconciliation', 'allocation', 'exit'], '/trunks/': ['read', 'understand', 'check', 'prepare'] }
   for (const [url, names] of Object.entries(keys)) {

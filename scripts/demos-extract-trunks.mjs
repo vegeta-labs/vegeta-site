@@ -1,5 +1,5 @@
 // Demos page (plan 42, brief v3.1): extract the text of each Trunks scene from the static demo the site itself serves
-// (site/trunks/demo, the locked v0.5.0 package of trunks-demo.lock), so every drawn panel reads exactly as the demo a
+// (site/trunks/demo, the locked package of trunks-demo.lock), so every drawn panel reads exactly as the demo a
 // reader opens. Serves the site with scripts/site-preview.mjs, and for each scene in site-src/demos-trunks.steps.json opens
 // a fresh browser at the fixed clock and time zone, opens the scene's case (#case=…) or the list, runs its steps and
 // serialises its panel and heading at 1440 and 375 wide (scripts/demos-serialise.mjs).

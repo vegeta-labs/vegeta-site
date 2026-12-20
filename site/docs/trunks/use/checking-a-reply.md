@@ -1,6 +1,6 @@
 # Check and send a reply
 
-> Trunks v0.5.0. Source: https://github.com/vegeta-labs/trunks/blob/9f80db3c131c38e1f418336b839a23583456d220/docs/en/use/checking-a-reply.md
+> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/use/checking-a-reply.md
 
 Trunks prepares a reply from a fixed template. You check it, approve it, copy it and send it from your own mail client. Trunks never sends email.
 
@@ -81,7 +81,7 @@ A reviewer can close a case only when it has finished processing, any verificati
 
 Trunks normally addresses the reply to the sender of the email.
 
-When the sender's name matches a contact but the address does not, or the domain looks like a known contact's domain, the reply has no recipient. The panel says **This sender's name or domain imitates a known contact, so this reply has no allowed recipient.** The reply cannot be approved. On the look-alike case in the demo, **Northwind Robotics - change of bank account**, the sender is ethan.clarke@northwind-robotlcs.example, which is not the real company address.
+When the sender's name matches a contact but the address does not, or the domain looks like a known contact's domain, the reply has no recipient. The panel says **This sender's name or domain imitates a known contact, so this reply has no allowed recipient.** The reply cannot be approved. On the look-alike case in the demo, **Senzu Labs round - updated bank details**, the sender is korin@senzu-iabs.example, which is not the real company address (korin@senzu-labs.example).
 
 Contact the person through the details you already hold, as the verification task tells you to.
 

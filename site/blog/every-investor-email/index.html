@@ -88,7 +88,7 @@
             </p>
             <h1 class="article__title">Every investor email, ready for a person</h1>
             <p class="article__lede">What Trunks prepares for each kind of email an SPV or syndicate receives, and what a person still decides.</p>
-            <p class="article__date">Updated 20 November 2026</p>
+            <p class="article__date">Updated 21 December 2026</p>
             <p class="article__way">
               <a href="/explore/" data-back>Explore</a>
             </p>
@@ -141,7 +141,7 @@
             height="1130"
             tabindex="-1"
             poster="/media/blog/inbox.webp"
-            aria-label="Trunks inbox with four investor emails. The first, Did my payment arrive? from Son Goku, is selected."
+            aria-label="Trunks inbox with four emails. The first, Has my Senzu Labs round payment arrived? from Son Goku, is selected."
           >
             <source src="/media/blog/inbox.mp4" type="video/mp4" />
           </video>
@@ -159,52 +159,52 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="/trunks/demo/#case=E0001">Has my payment arrived?</a></td>
+                <td><a href="/trunks/demo/#case=E3002">Has my payment arrived?</a></td>
                 <td>Finds the commitment, checks the ledger, and drafts the reply that fits what has arrived</td>
                 <td>Checks it against the ledger and sends it</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0024">A payment confirmation is attached</a></td>
+                <td><a href="/trunks/demo/#case=E3003">A payment confirmation is attached</a></td>
                 <td>
                   Reads the UETR, amount and value date from an MT103 or pacs.008 file, and shows it as the sender&rsquo;s confirmation, not proof of receipt
                 </td>
                 <td>Checks the bank statement</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0035">Paid from someone else&rsquo;s account</a></td>
+                <td><a href="/trunks/demo/#case=E3001">Paid without the reference</a></td>
                 <td>Finds the investor and the commitment, and asks you to check the payment in the ledger</td>
                 <td>Checks the payment</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0045">KYC documents</a></td>
+                <td><a href="/trunks/demo/#case=E3006">KYC documents</a></td>
                 <td>Code spots likely ID documents, keeps them from any model and transfers them to your KYC folder or webhook</td>
                 <td>Does the KYC check; Trunks never does</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0053">A withdrawal</a> or <a href="/trunks/demo/#case=E0063">a change of commitment</a></td>
+                <td>A withdrawal, a change of commitment or <a href="/trunks/demo/#case=E3008">a change to the fees</a></td>
                 <td>An acknowledgement that commits to nothing. For a withdrawal, a check for the investor&rsquo;s consent</td>
                 <td>Decides, and makes the change</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0082">Closing numbers</a> or <a href="/trunks/demo/#case=E0090">documents to sign</a></td>
+                <td><a href="/trunks/demo/#case=E3009">Closing numbers</a> or <a href="/trunks/demo/#case=E3010">documents to sign</a></td>
                 <td>An acknowledgement, in the deal team&rsquo;s or the legal team&rsquo;s queue</td>
                 <td>Reviews them and runs the closing</td>
               </tr>
               <tr>
                 <td>
-                  <a href="/trunks/demo/#case=E0112">Tax certificates</a>, <a href="/trunks/demo/#case=E0201">bank letters</a>,
-                  <a href="/trunks/demo/#case=E0120">exit timing</a>, <a href="/trunks/demo/#case=E0209">portal access</a>
+                  <a href="/trunks/demo/#case=E3015">Tax certificates</a>, <a href="/trunks/demo/#case=E3017">bank letters</a>,
+                  <a href="/trunks/demo/#case=E3016">exit timing</a>, <a href="/trunks/demo/#case=E3019">portal access</a>
                 </td>
                 <td>A reply saying what happens next</td>
                 <td>Issues the certificate or letter, or makes the change</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0144">A complaint</a></td>
+                <td><a href="/trunks/demo/#case=E3020">A complaint</a></td>
                 <td>An apology saying a senior colleague will reply, in the ops lead&rsquo;s queue</td>
                 <td>Replies</td>
               </tr>
               <tr>
-                <td><a href="/trunks/demo/#case=E0225">New bank details</a> or <a href="/trunks/demo/#case=E0105">a new email address</a></td>
+                <td><a href="/trunks/demo/#case=E3012">New bank details</a> or <a href="/trunks/demo/#case=E3014">a new email address</a></td>
                 <td>A fixed acknowledgement, high risk, and a verification task. Nothing from the email is applied to any record</td>
                 <td>Calls the number on file; a second person approves</td>
               </tr>
@@ -215,14 +215,14 @@
         <p>Three emails show it in more detail, from routine to dangerous.</p>
         <h2 id="did-my-payment-arrive">&ldquo;Did my payment arrive?&rdquo;</h2>
         <p>
-          Goku asks whether the payment for Senzu Labs has arrived. The question is short. By hand, someone works out who is asking, finds the commitment, opens
-          the ledger and writes back, then does it again for the next investor.
+          Son Goku asks whether the payment for the Senzu Labs round has arrived. The question is short. By hand, someone works out who is asking, finds the
+          commitment, opens the ledger and writes back, then does it again for the next investor.
         </p>
         <p>Trunks does the lookup and code picks the reply from your records:</p>
         <ul>
           <li>
-            <strong>Paid in full:</strong> &ldquo;We have received GBP 10,000.00 for Senzu Labs (reference SEN-001). Your commitment of GBP 10,000.00 is paid in
-            full.&rdquo;
+            <strong>Paid in full:</strong> &ldquo;We have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due
+            (GBP 10,200.00).&rdquo;
           </li>
           <li>
             <strong>Not in full, and a payment date under five working days old:</strong> a reply saying bank transfers can take a few working days to arrive.
@@ -240,19 +240,20 @@
             height="1130"
             loading="lazy"
             decoding="async"
-            alt="Trunks reply to Son Goku, from the ledger: We have received GBP 10,000.00 for Senzu Labs (reference SEN-001). Your commitment of GBP 10,000.00 is paid in full. Approved, with a button to copy the text."
+            alt="Trunks reply to Son Goku, from the ledger: We have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due (GBP 10,200.00). Approved, with a button to copy the text."
           />
         </figure>
-        <h2 id="an-mt103-for-a-payment-you-cannot-see">An MT103 for a payment you cannot see</h2>
+        <h2 id="an-mt103-for-part-of-the-money">An MT103 for part of the money</h2>
         <p>
-          Yamcha paid from a bank abroad. The money is not in your ledger, so Yamcha sends the bank&rsquo;s MT103. By hand, someone opens the file, finds the
-          investor and the deal, compares the amount and works out what to say. An MT103 shows what the bank was told to send, not what arrived, so replying
+          Yamcha owes GBP 25,500.00 and sends the bank&rsquo;s MT103 for the first GBP 15,300.00. By hand, someone opens the file, finds the investor and the
+          deal, compares the amount and works out what to say. An MT103 shows what the bank was told to send, not what arrived, so replying
           &ldquo;received&rdquo; on the strength of it would be wrong.
         </p>
         <p>
           From a text MT103 or a pacs.008 file, Trunks reads the UETR, the amount and the value date, and links the commitment. If the email states one amount
           and the file shows another, the case goes to high risk. Only your imported ledger can show a payment as received, so nothing in the email can make the
-          reply say the money has arrived.
+          reply say the money has arrived. Here the ledger shows the commitment not fully received, and the payment date is recent, so the reply says bank
+          transfers can take a few working days to arrive.
         </p>
         <p>
           The account numbers in the file normally count as a change of bank details. Trunks sets that aside only when it can check them: a valid MT103 text
@@ -262,7 +263,7 @@
         </p>
         <p>
           The person gets a case showing who paid, for which deal and how much, with the UETR ready if the bank needs to trace it. They check the bank
-          statement. Once the payment is in the ledger and imported, &ldquo;Relink with the latest directory&rdquo; updates the case and the reply.
+          statement. Once the balance is in the ledger and imported, &ldquo;Relink with the latest directory&rdquo; updates the case and the reply.
         </p>
         <figure class="article__media">
           <img
@@ -271,7 +272,7 @@
             height="1130"
             loading="lazy"
             decoding="async"
-            alt="Trunks payment confirmation from Yamcha: GBP 1,000.00, reference SEN-005, with its value date and UETR. Not in your ledger yet: the sender's confirmation, not proof of receipt."
+            alt="Trunks payment confirmation from Yamcha: GBP 15,300.00, reference BU-GTBER3, with its value date and UETR. Not fully received in your ledger: the sender's confirmation, not proof of receipt."
           />
         </figure>
         <h2 id="a-new-bank-account">A new bank account</h2>
@@ -344,7 +345,7 @@
         <h2 id="try-it">Try it</h2>
         <p>
           Every row in the table above opens in <a href="/trunks/demo/">the Trunks demo</a>.
-          <a href="/trunks/demo/#case=E1012">An MT103 with an account number on your list</a> is there too. Trunks v0.5.0 runs on your own server with Docker.
+          <a href="/trunks/demo/#case=E3005">An MT103 with an account number on your list</a> is there too. Trunks v0.5.1 runs on your own server with Docker.
         </p>
         <p>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7sInr8uvQMiUPaVoDEmFGGu79NCoCVDUbqTYnYjxEr1VrDQ/viewform?usp=pp_url&amp;entry.12889902=Trunks"

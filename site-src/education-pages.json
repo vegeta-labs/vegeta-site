@@ -2,27 +2,27 @@
   "what-an-spv-is": {
     "title": "What an SPV is, and what it leaves you holding",
     "summary": "An SPV is defined by its purpose rather than by a legal form, so the useful question is what your money turns into at each step.",
-    "digest": "d5d4bdaf61ac4d7c3aee487a80c3149e2961b2e9b3a680de459da48052a392c1",
+    "digest": "5879f9749e2b4c1ffb0530fdd82accbd05718123578745f9a621e8703fe6f9c9",
     "labels": [
-      "Film: what £470,000 turns into in one SPV",
-      "The money in one deal. What £470,000 turns into. Buys shares in the company: £450,000. Setting up and running: £20,000.",
+      "Film: what £45,900 turns into in one SPV",
+      "The money in one deal. What £45,900 turns into. Buys shares in the company: £45,000. Fees, 2% on top: £900.",
       "New shares compared with existing shares. Same vehicle, two different deals. New shares: The money reaches the company: EIS relief possible. Existing UK shares: The money reaches the seller: Stamp duty, usually 0.5%: No EIS relief."
     ]
   },
   "bare-trust-nominee": {
     "title": "Bare trusts: one name on the register, many owners behind it",
     "summary": "How a UK nominee holding works, what the law treats you as owning, and the parts that are decided by the documents instead of by the label.",
-    "digest": "63b3956e12a41ef0b326bac26dad507c0d9f9c81773099e3fc8de6be1b3d7243",
+    "digest": "486cc6f17b2c40db15897bf2810ee597656a3c50f32ab66f9025b064c7699e20",
     "labels": [
       "In a lamplit cellar one huge barrel shows a single small plate at its front and three taps of different sizes along its side, and the green checker looks at the plate with one eye and the taps with the other. The nominee holds the name. Investors hold the value.",
-      "One line on the register, split among three sets of owners. One line on the register, three behind it. Goku: 120,000. Piccolo: 90,000. Other investors: 90,000.",
+      "One line of 30,000 shares on the register, split among four investors. One line on the register, four behind it. Goku: 6,666.666666. Yamcha: 10,000. Krillin: 3,333.333333. Tien: 10,000.",
       "The four records a lead should be able to produce. In the file before closing. Signed trust terms for each investor. A schedule that matches the register. The decision process for a sale. The registration position."
     ]
   },
   "uk-nominee-or-delaware-lp": {
     "title": "UK nominee or Delaware partnership: start with the investor list",
     "summary": "For a lead deciding where to set up a vehicle: the names on your investor list, more than the location of the company, usually narrow the choice.",
-    "digest": "76a767879baab87d2c3e32562dd75b2214e219a7892ad5ab71e950591e93c955",
+    "digest": "0d22a0506d1758ec51d4d6e8293ae450212f8b1c491ca9f5ada0b223c686d1ef",
     "labels": [
       "At dusk the blue four-armed lead stands at a railway points lever where one track forks in two, reading a very long list, while the clerk waits on a handcar and the checker looks down both tracks at once. The investor list usually narrows the choice.",
       "What each form means for an investor. What each form gives an investor. UK nominee: A nominee holds the shares: EIS look-through: yes: No Schedule K-1. Delaware LP: The partnership holds them: EIS look-through: no: A Schedule K-1.",
@@ -32,29 +32,29 @@
   "tracing-spv-cash": {
     "title": "Where an SPV's money actually is",
     "summary": "A bank balance, a ledger and a legal entitlement are three separate things. Most cash problems in a closing come from treating them as one.",
-    "digest": "540b67777db96dca5376732ebbf8ccf06c7e3c8b584b888d659b064fdf98c3aa",
+    "digest": "58ec3b971bfb83d66eb0c89785d9a7018c42e71bb1ab295fd1c85bf8153122c4",
     "labels": [
-      "Film: a shortfall of £20,025 that was three separate problems",
-      "What the account holds once the refund has gone back, and what is still outstanding. After the refund goes back. Held in the account: £269,975. Still outstanding: £30,025.",
+      "Film: a shortfall of £3,860 that was three separate problems",
+      "What is booked to the four investors once the stray lines are set aside, and what is still outstanding. After the stray lines are set aside. Booked to the four investors: £45,900. Still outstanding from Yamcha: £10,200.",
       "The four stages at which the same questions apply. The same questions at each stage. Investors pay in. The money waits for closing. It goes out to the company. Proceeds come back.",
-      "An eligible beneficiary's bare-trust share and savings at one bank licence, and the part unprotected if that bank fails. One limit per person, per licence. Protected: £120,000. Unprotected if that bank fails: £49,975."
+      "An eligible beneficiary's bare-trust share and savings at one bank licence share one limit; anything above it is unprotected if that bank fails. One limit per person, per licence. Protected, all deposits together: £120,000. Unprotected if that bank fails: Above it."
     ]
   },
   "closing-book": {
     "title": "The closing book: what to tell a founder when they ask how much you have",
     "summary": "A single total hides the only thing a founder needs to know, which is how much of the money will actually arrive and when.",
-    "digest": "7963af3f09814740f86ef3ba389f039cd8bffad6a505538c018746ff1fa41317",
+    "digest": "6e505a56e8c24f4e7dcefb6b8bc83dabed04e3f037fe4132fedb30e3ccf3ba24",
     "labels": [
       "At night three huge glass jars stand on a table, one packed with coins, one half full of sealed envelopes and one holding a single crumpled scrap, under a wall board showing the same three amounts. A single total hides what will actually arrive.",
-      "Adding a percentage cost to the raise compared with dividing by it. If costs are a percentage. Raised: Add 2.5% £512,500, Divide £512,820.51. Costs at 2.5%: Add 2.5% £12,812.50, Divide £12,820.51. Company short by: Add 2.5% £312.50, Divide Nothing.",
-      "The same fixed cost as a share of a larger and a smaller raise. £12,500 weighs more on a small raise. On a £500,000 raise: 2.5%. On a £250,000 raise: 5%.",
-      "Two requests scaled by the same ratio, which is one allocation policy among several. Scaling every ticket by 0.8. Larger request: Asked £50,000, Scaled £40,000. Smaller request: Asked £25,000, Scaled £20,000."
+      "Two ways to work out the target: add the fee when it is charged on top, divide when it comes out of the money paid in. Add the fee, or divide by what is left. Fee on top: Target = amount + fee: Simple addition is right. Fee out of the money paid in: Target = amount ÷ (1 − fee rate): Adding would leave the company short.",
+      "A fixed minimum fee as a share of a larger and a smaller raise. A £500 minimum weighs more on a small raise. From £10,000 raised: 5%. Below £10,000: Above 5%.",
+      "Two investments scaled by the same ratio, which is one allocation policy among several. Scaling every ticket by two thirds. Larger request: Asked £15,000, Scaled £10,000. Smaller request: Asked £10,000, Scaled £6,666.67."
     ]
   },
   "following-one-cheque": {
     "title": "Following one cheque from closing to exit",
     "summary": "How a £12m purchase and a £22m sale turn into one investor's 1.79x, and which documents explain each step.",
-    "digest": "5787a9b3f3b44ba7f038f543e349da09d43217c96bb0e4ea146b632a78b50de0",
+    "digest": "175ae4485b6afcfbdb7ac93f7cb34584c76fb071943b3a53462f9611b3da7759",
     "labels": [
       "Down a concrete stairwell the boulder pours a huge tub into the lead's bucket, the lead pours into the clerk's pail and the clerk into the checker's small cup, with water slopping on every step. One sale gives each level a different multiple.",
       "The investor's look-through interest, which is a useful number for shares the SPV actually owns. A percentage of a percentage. SPV's holding 40%. Investor in SPV 10%. Look-through 4%."
@@ -63,27 +63,27 @@
   "carry-on-an-spv-exit": {
     "title": "How carry is worked out when an SPV exits",
     "summary": "Carry is a percentage of profit, but the result depends on what counts as profit, what gets paid first, and which deals are counted together.",
-    "digest": "df9a2fb5144334e149561cd671753724b902ef3a3d23235190ee99038dd2d580",
+    "digest": "d61fc00a074c03f107b84babc7be16ebab12a241376b6f5d62ee806cc38d79b0",
     "labels": [
       "Film: how carry comes out of the profit on one exit",
-      "Carry when profit is measured against paid-in capital, and against the money that bought shares. Same deal, a different definition. Against paid-in capital: £88,500: £400,000 comes back first: Profit £590,000. Against money in shares: £91,500: £380,000 comes back first: Profit £610,000."
+      "Carry when profit is measured against the money that bought shares, and against everything investors paid in. Same deal, a different definition. Against money in shares: £26,700: £45,000 comes back first: Profit £133,500. Against paid-in capital: £26,520: £45,900 comes back first: Profit £132,600."
     ]
   },
   "five-questions-spv-investors-ask": {
     "title": "The five questions SPV investors keep asking, and how to answer them before they do",
     "summary": "Most investor email after closing comes down to the same five questions, so build your reporting around answering them.",
-    "digest": "5838128390b3e55d5e92d645f90d113d779c3b4dcaa47eef3eb648ab158749a8",
+    "digest": "7e87ced6a1814aeef009dd2e7e0725178c4a7615a8bf999354dc1f4b8d24a0b8",
     "labels": [
       "In a basement corridor five service bells ring on a wall board, and the blue lead silences four of them with his four hands while staring wearily at the fifth. Answer the same five questions before they ask.",
-      "What one closing note says. Closing note. Accepted: £40,000. Invested after costs: £39,024. Ordinary shares: 12,195. Price per share: £3.20.",
-      "The first ratio is cash in hand and the second is mostly an estimate. Cash in hand against an estimate. DPI: cash in hand: 0.2. TVPI: mostly estimate: 1.8.",
-      "A runway worked out on the page. A runway with its sum shown. Cash £640,000. Spent a month £80,000. Months at this rate About 8."
+      "What one closing note says. Closing note. Accepted and invested: £10,000. Paid, with 2% on top: £10,200. Ordinary shares: 6,666.666666. Price per share: £1.50.",
+      "On the £10,200 Goku paid, the first ratio is cash in hand and the second is mostly an estimate. Cash in hand against an estimate. DPI: cash in hand: 0. TVPI: an estimate, before exit costs and carry: 1.96.",
+      "The holding figures that come from the vehicle's own records. What the vehicle's records add. Shares held 30,000. Of the company 0.9%. Valued at cost £45,000."
     ]
   },
   "dpi-rvpi-tvpi": {
     "title": "DPI, RVPI and TVPI: reading the numbers on a fund statement",
     "summary": "Three ratios split a fund's reported return into money already received and value that is still only an estimate.",
-    "digest": "681556eaa24fd466eb5e77e9769eb084a6b05ceae0836e691c04e96532b547dd",
+    "digest": "285477f1b3f2baf1fcdf10193b0291c30e5eddf8f2b78fdf1461e83dbd5635f8",
     "labels": [
       "In a warehouse a small pile of real metal bars stands beside a much bigger stack that is only a painted cut-out on a wooden prop, and the green checker peers round behind it. Cash received is real; the rest is an estimate.",
       "A markup and a write-down change the residual value and the total, not the money already back. What a new mark moves. RVPI: Marked up 1.70x, Written down 0.50x. TVPI: Marked up 2.00x, Written down 0.80x. DPI: Marked up Unchanged, Written down Unchanged.",
@@ -94,98 +94,98 @@
   "seis-eis-through-a-syndicate": {
     "title": "SEIS and EIS through a syndicate: what the relief is worth and when it arrives",
     "summary": "UK tax relief can change the worst case on an early-stage investment, but it comes off a tax bill, it depends on paperwork the investor does not control, and it can be withdrawn for three years.",
-    "digest": "950affe00d8ecd2a8c933745f62c8a456f90bcb47f79dde4d9c3e0c712e98a3e",
+    "digest": "097d180542653cc79963f09d8b1504ae9246aa5efffef06ccd6fbe674eb7a8c5",
     "labels": [
       "At dawn the paper-stack clerk walks a low tightrope above a safety net with a large hole in it, while the blue lead holds a corner of the net and the green checker inspects the hole. Relief softens the worst case but can be undone.",
-      "Relief larger than the tax bill it can be set against. Relief only comes off tax you owe. Relief under SEIS: £10,000. Tax bill this year: £7,000.",
-      "What is actually lost on a failed £20,000 investment under each scheme, if the relief is kept and the loss relieved at 40%. If a £20,000 investment fails. Income Tax relief: SEIS £10,000, EIS £6,000. Loss relief at 40%: SEIS £4,000, EIS £5,600. Money actually lost: SEIS £6,000, EIS £8,400.",
+      "From what Goku pays to the relief he can claim under SEIS. Relief comes from the subscription, not the payment. Goku pays: £10,200. Subscribed for shares: £10,000. Relief under SEIS: £5,000.",
+      "What is actually lost on Goku's £10,000 subscription under each scheme, if the relief is kept and the loss relieved at 40%. If Goku's £10,000 investment fails. Income Tax relief: SEIS £5,000, EIS £3,000. Loss relief at 40%: SEIS £2,000, EIS £2,800. Money actually lost: SEIS £3,000, EIS £4,200.",
       "The stages before a SEIS certificate can be used. The wait for a SEIS certificate. Shares issued. Four months trading, or 70% spent. Statement filed. Certificate issued. Investor claims."
     ]
   },
   "second-close": {
     "title": "A second close: letting investors in after the shares have been issued",
     "summary": "In a UK nominee SPV a later close is a new share issue with its own date, price and paperwork, and the work is in keeping the investor schedule equal to the company's register.",
-    "digest": "21926882c536b676b2b512a1d535729fe80976092dee7750071fed3b35bc83c1",
+    "digest": "136dfa953f42da0cb8aecf183ff023c46ace62241d2ff2b83247627a18eaff9c",
     "labels": [
       "In a lakeside office the boulder pulls an extension leaf out of the end of a long bench while the blue lead, a clipboard in one hand, keeps a row of parcels in place on it. A second close adds shares. It does not re-cut the first.",
-      "One line on the register for the nominee, made up of four investors' share counts. The nominee's line: 75,000 shares. Goku: 30,000. Piccolo: 20,000. Krillin: 15,000. Tien: 10,000.",
+      "One line on the register for the nominee, made up of four investors' share counts. The nominee's line: 30,000 shares. Tien: 10,000. Yamcha: 10,000. Goku: 6,666.666666. Krillin: 3,333.333333.",
       "Three deadlines for the company, each counted from the allotment. Three deadlines from the allotment. Register the allotment: Within two months. Return of allotment, SH01: Within one month. Share certificate ready: Within two months."
     ]
   },
   "investor-onboarding-records": {
     "title": "Investor onboarding records: what to keep, who keeps it, and when it goes",
     "summary": "Onboarding a syndicate investor leaves five kinds of record behind, and each has its own owner, its own purpose and its own end date.",
-    "digest": "6a1d26343fe0fe13aa4ba8accf9e0a3f6b5c0827ef917611ad54419b255244ed",
+    "digest": "f660ad5265e67729373042dd7b470a0fd3e65d25a9ae18c56c1332243ff6e900",
     "labels": [
       "At night the paper-stack clerk sits on a stool with his chin in his hand, watching five hourglasses on a cabinet of five drawers, each with a different amount of sand left to run. Five records, five owners, five end dates.",
-      "When the five years for due diligence records start and end. The clock starts at the end. Passports uploaded. Relationship ends, 30 June 2031. Kept until the end of June 2036.",
+      "When the five years for due diligence records start and end. The clock starts at the end. Passports uploaded, September–October 2026. Relationship ends, 15 November 2032. Kept until November 2037.",
       "What a one-page schedule lists for each record of each investor. For each investor and each record. Where it is stored. Who is responsible. The event that starts its clock. The deletion date."
     ]
   },
   "bank-detail-change-requests": {
     "title": "When an email asks you to change bank details",
     "summary": "A request to pay a different account should never be settled from the inbox, and the UK rules that refund scam victims cover less of a syndicate's money than people assume.",
-    "digest": "53a6b6c3bf65f25431da0e842465f2fe23ac2839dda467cac58f79f07a2448a0",
+    "digest": "3b803f24db4e08c45654c63c1b01bd31397887dcb6316c34ea8cda1104d6ed26",
     "labels": [
       "At a desk by the lake the blue lead reaches for the telephone with one hand and holds a letter at arm's length with another, a pen in a third and the fourth flat on an open register. Never settle a change of account from the inbox.",
       "Four signals in an email that asks to change bank details. Four signals, none of them proof. A sender that is nearly right. Changed details. Pressure, and a reason not to phone. An attachment offered as proof.",
-      "How much of a £120,000 payment to a false account the reimbursement rules can return. Of £120,000 sent to the false account. Comes back, at most: £85,000. Does not, at least: £35,000."
+      "Goku's £10,200 payment against the £85,000 most that the reimbursement rules can return. Goku's £10,200 against the £85,000 limit. His payment: £10,200. Room left under the limit: £74,800."
     ]
   },
   "winding-up-an-spv": {
     "title": "After the exit: paying out and closing a UK SPV",
     "summary": "Paying the last pound and ending the vehicle can take a year longer than the sale, and the steps depend on whether there is a company to close.",
-    "digest": "175f515ed6d3be66fe7b7e28178ea68b09c8856ab25a1e1deb71b4153d22e1a4",
+    "digest": "6d6b1ab8fd7bb968072e321fd0b76d532248f78e0655f1e1a8ae3006793f2039",
     "labels": [
       "In an emptied room at dusk the paper-stack clerk carries the last box through the open door while the blue lead stands by the bare shelves with a key, a broom and a dustpan, one hand on the light switch. Empty the vehicle before you end it.",
-      "The two payments that make up the whole distribution. £965,500 distributed in two payments. First payment: £884,000. Second, a year later: £81,500.",
-      "The escrow money a company would lose if it were struck off too early. Struck off before the escrow ended. The right to it would be the Crown's £80,000."
+      "The two payments that make up the whole distribution. £178,500 distributed in two payments. First payment: £160,500. Second, a year later: £18,000.",
+      "The escrow money a company would lose if it were struck off too early. Struck off before the escrow ended. The right to it would be the Crown's £18,000."
     ]
   },
   "keeping-your-own-records": {
     "title": "The five records a syndicate lead should hold their own copy of",
     "summary": "Whatever system or provider runs the deal, the questions about it arrive years later and are addressed to the lead, so the answers need to sit in files the lead holds.",
-    "digest": "c7152513a30118ad38f9479d705b355df4e66d3840c3e0cdeb55d0df4622a86d",
+    "digest": "43cc9d3a2faafc14db7c4ad802464209cd614cf8f24b2ecc97305b498050707f",
     "labels": [
       "At night in a storeroom the blue lead kneels at an old open trunk of tied bundles of folders, holding up a lantern, reading an opened letter and lifting one bundle out. The question arrives years later. The answer is in your files.",
       "The five records a lead keeps a copy of. The five records. Investor list. Bank lines matched. Allocation. Each distribution. Decision log.",
-      "What the money Goku wired became: shares and a fee. Goku wired £120,000. Bought 58,800 shares: £117,600. The 2% fee: £2,400."
+      "What the money Goku wired became: shares and a fee. Goku wired £10,200. Bought 6,666.666666 shares: £10,000. The 2% fee: £200."
     ]
   },
   "side-letters": {
     "title": "Side letters: keeping track of what one investor was promised",
     "summary": "A side letter changes the terms for one investor, and it only works if the change reaches every calculation and every message that uses those terms.",
-    "digest": "0b6eff135e95ee01b1ee77de0d4e7f48fea88199acbd98505958efeb6aaaf4e3",
+    "digest": "eaf3058f704e6c4d9366bdc1eb75c9c6a1f0bfb048944d72260d6f86f903ce98",
     "labels": [
       "The blue lead holds up one small letter; three coloured threads run from it to three trays along the desk. A side letter works only if it reaches every calculation.",
-      "Each promise in the side letters and when it is used. One line per promise. No deal fee: At closing. Carry of 10%: Every distribution. Quarterly report: Each quarter. Terms no worse: Each new letter.",
-      "What Goku is paid at exit with his letter and if it is missed. Goku's exit at three times the money. Carry: With the letter £20,000, Letter missed £40,000. Paid to Goku: With the letter £280,000, Letter missed £260,000."
+      "Each promise on the register and when it is used. One line per promise. No cash fee: At closing. Quarterly report: Each quarter. Transfer consent: On a transfer request.",
+      "What Goku pays at closing, the fees collected and the money sent to the company, on the standard terms and on his link's terms. Goku's link at closing. Goku pays: Standard terms £10,200, Goku's link £10,000. Fees collected: Standard terms £900, Goku's link £700. Sent to the company: Standard terms £45,000, Goku's link £45,000."
     ]
   },
   "spv-costs": {
     "title": "SPV costs: who pays for the vehicle, and how to show it",
     "summary": "An SPV costs money to set up and keeps costing money every year until it is closed, so decide at the start who pays each cost and where the money for the later years will sit.",
-    "digest": "ac53fdef041ebc74c4b330ea51d9809dba96ec6360ae41de951887bfa1f86d8c",
+    "digest": "44bdd668a19e23b1205766ee538d91e263b0b5e84711c49c789e0af8e867773e",
     "labels": [
       "In the evening office the green checker tops up an oil lamp, one eye on the oil level and one on the can. An SPV costs money every year until it is closed.",
-      "Four ways to pay an SPV's costs and what each does to the amounts. Who pays the costs. On top: £102,000 wired, £100,000 in. Taken out: £100,000 wired, £98,000 in. Company pays: It receives £392,000. Lead pays: Bulma covers them.",
-      "How the reserve for running costs changes over the years. The reserve for later years. £5,550 after set-up. £4,900 end of year one. £1,950 left, sold in year four."
+      "Four ways to pay an SPV's costs and what each does to the amounts. Who pays the costs. On top: £10,200 wired, £10,000 in. Taken out: Less than the amount wired is invested. Company pays: It pays the fee itself. Lead pays: Bulma covers them.",
+      "How the reserve for running costs is reported each year. The reserve for later years. Collected at closing. Spent each year, shown. What is left goes back."
     ]
   },
   "investor-updates": {
     "title": "Investor updates after closing: where each figure comes from",
     "summary": "An update is only as good as the records behind it, so before it goes out, tie every figure in it to the record it came from.",
-    "digest": "c2e68332c2339809f8d2a85882bab384d55c1696018826bba3253e1d56ffb8c1",
+    "digest": "14a1e086ba757e4cc090bfd3ec78f734d225cf81b056283f8d70d602e05a7a0b",
     "labels": [
       "The green checker writes a letter at a desk, one eye on the open folder in its other hand and one on the page. Tie every figure to the record it came from.",
-      "The shares held for each investor adding up to the nominee's holding. 200,000 shares on the register. Goku: 50,000. Piccolo: 40,000. Krillin: 30,000. Tien: 25,000. Four others: 55,000.",
-      "The steps before an EIS certificate reaches an investor. The steps before a certificate arrives. Shares issued, 10 March 2026. Statement filed, 14 October. HMRC authorises the company. Certificates to investors."
+      "The shares held for each investor adding up to the nominee's 30,000 shares, short only by rounding. 30,000 shares on the register. Goku: 6,666.666666. Yamcha: 10,000. Krillin: 3,333.333333. Tien: 10,000.",
+      "Suppose it were an EIS round: the steps before a certificate reaches an investor. The steps before a certificate arrives. Shares issued, 13 November 2026. Statement submitted. HMRC authorises the company. Certificates to investors."
     ]
   },
   "capital-call-notice": {
     "title": "Reading a capital call notice, line by line",
     "summary": "A capital call notice should let the investor rebuild the amount asked for from their own commitment, and every line on it is there so they can check it before they pay.",
-    "digest": "354fa324619457fb43c5006c6ef4f0066970e872cd6e9d0bce56dcd0739fa39c",
+    "digest": "cdb26a0cdb56e69fdb4d312ae7aa2e023e663dbc8b72738d2897c214a747458c",
     "labels": [
       "The blue lead holds up a one-page notice, touches its brow with another hand and holds a pen in a third, a dish of coins on the desk; the rest of the team looks on. Every line on a call notice is there so you can check it.",
       "Piccolo's commitment split into what was called before, this notice and what is left. Piccolo's £200,000 commitment. Called before: £60,000. This notice: £28,000. Undrawn: £112,000.",
@@ -193,13 +193,13 @@
     ]
   },
   "spv-or-fund-for-investors": {
-    "title": "SPV or fund: what the same £100,000 does in each",
+    "title": "SPV or fund: what the same £15,000 does in each",
     "summary": "A side-by-side look at how one investor's money moves through a single-deal vehicle and through a fund, from signature to payout.",
-    "digest": "5c657b9bab9e46873821c8f5ac28e4d21e3f271edf8fc52151a59300d0ca6d3f",
+    "digest": "eb84a726160bbb4da1b407cac8d9689f2e039c126efde23dcd43bb09974077e8",
     "labels": [
       "On a misty jetty the blue lead holds two mooring lines, one to a single sturdy rowing boat with one heavy sack and one to a fleet of tiny paper boats, as the clerk folds another. Same money: one company now, many companies later.",
-      "An SPV takes the money at once and a fund calls it over years. When £100,000 leaves. SPV: £100,000: Taken at closing. Fund, first year: £20,000: £80,000 still owed on call.",
-      "How much is invested, and in how many companies, on each route. What reaches companies. Invested: SPV £97,000, Fund £80,000. Companies: SPV 1, Fund 25. In each: SPV £97,000, Fund £3,200."
+      "Tien's SPV takes his money at once; a fund calls another investor's commitment over years. When the same £15,000 leaves. Tien's SPV: £15,300: £15,000 plus the 2% fee, taken at closing. A fund, first year: £3,000: £12,000 still owed on call.",
+      "How much is invested, and in how many companies, in Tien's SPV and in an example fund. What reaches companies. Invested: Tien's SPV £15,000, Example fund £12,000. Companies: Tien's SPV 1, Example fund 25. In each: Tien's SPV £15,000, Example fund £480."
     ]
   },
   "what-fund-fees-really-cost": {
@@ -225,10 +225,10 @@
   "ways-to-own-a-private-company": {
     "title": "Seven ways to hold a private company, and whose name is on the register",
     "summary": "The route you take decides what you own, who votes, who can sell and what it costs, even when the company underneath is the same.",
-    "digest": "037f33a9d40b4e97e90399d8f950d9199b5de740da89d896e919f1216642ddf1",
+    "digest": "e069765db8477ee678c63dee2d1f571ab9e3179115632b5998a2315705a5cba9",
     "labels": [
       "One squat stone tower has seven different ways up, and the lead on a ladder, the clerk in a hoisted basket and the checker on a stair eye each other while the boulder works the rope. The route decides what you own and who votes.",
-      "The same sale held directly and through an SPV. One £40m sale, two routes. Stake: Direct 0.5%, SPV 0.475%. Share of sale: Direct £200,000, SPV £190,000. Goku receives: Direct £200,000, SPV £156,000.",
+      "The same sale held directly and through an SPV. One sale at £6 a share, two routes. Paid in: Direct £10,000, SPV £10,200. Share of sale: Direct £40,000.00, SPV £40,000.00. Goku receives: Direct £40,000.00, SPV £33,733.33.",
       "A listed vehicle priced below its net assets. Two separate figures. Net assets 100p. Share price 90p. Discount 10%."
     ]
   },
@@ -245,27 +245,27 @@
   "angel-investing-with-a-day-job": {
     "title": "Angel investing with a day job: three questions to clear first",
     "summary": "Your job is why founders want you and also where your conflicts come from, so sort out what you know, what you control and what you have promised before you invest.",
-    "digest": "9df8aaf5bedbc1f49aa1d0a1860a8176687b64eee82556041e8e433db74f6984",
+    "digest": "969499700ec11c83e1345cb09621b6fdde7390e8aeffedac1cfff3261990aa84",
     "labels": [
       "A strip of tape divides a desk in two, and the blue lead keeps his upper two hands on the padlocked work files on one side and his lower two on a small private folder on the other, watched by the green checker. Your job is also where your conflicts come from.",
       "What to do when a holding touches a decision at work. Before you commit. Disclose it to your employer. Step out of that decision. Tell anyone you introduce.",
-      "A dated one-page record of a holding. One page, with dates. Company: Senzu Labs. Holding: £10,000 via SPV, March. Told: Compliance, February. Approval: Yes, recused from tender."
+      "A dated one-page record of a holding. One page, with dates. Company: Senzu Labs. Holding: £5,000 via SPV, November. Told: Compliance, before committing. Approval: Yes, recused from tender."
     ]
   },
   "what-an-early-stage-cheque-buys": {
     "title": "What an early-stage cheque buys: a percentage, some months and one question",
     "summary": "Pre-seed, seed and Series A are loose labels, so judge an early deal by your stake after dilution, the runway it pays for and what that runway will prove.",
-    "digest": "7fb56385270aa61127228d3419a82e07c910de3563d40d41920a864302548b47",
+    "digest": "b4cf249f563b49a4b42711661b4ec2ef05fbdd5dd22d9e936c43add1f9bccb54",
     "labels": [
       "A mown grass airstrip runs straight into the lake, with a small old propeller plane at one end, while the clerk plants blank flags along it and the blue lead watches the water. Judge the stake, the runway and what it proves.",
-      "The stake shrinking over two more rounds. The 4%, after two more rounds. Seed: 4.00%. Series A: 3.20%. Series B: 2.72%.",
-      "Twenty months of money with results due by month 14. 20 months of money, 14 to show results. Today: £1.4 million to spend. Month 14: results due. Month 20: cash ends."
+      "The SPV's stake shrinking over two more rounds. The 0.9%, after two more rounds. This round: 0.90%. Bridge: 0.82%. Series A: 0.60%.",
+      "The runway, with results due early enough to leave time to raise before the cash runs out. Results are due before the cash ends. Today: the round, less one-off costs. Results due, leaving time to raise. Cash ends."
     ]
   },
   "late-stage-price-to-proceeds": {
     "title": "Late-stage deals: from headline valuation to the cash you receive",
     "summary": "A big valuation describes one class of share at one date, so work out what your own shares would receive at several sale prices before calling a price cheap.",
-    "digest": "844d59442eafd5c034cbf846c39a57fb4032e925336b3e782309178bd1d620ce",
+    "digest": "fd3db8cd8bedfe6b2d4595d192d9258cd2973a9e1a0caf8fc7188bd5f062a454",
     "labels": [
       "In an archive coins run down a wooden chute past deep upper trays that catch nearly all of them, and the paper-stack clerk holds a tiny tray at the bottom with a few coins while the blue lead admires a blank price tag. Work out what your own shares would receive.",
       "What an ordinary share receives at different sale prices. What each ordinary share receives. Sale at £100m: £0. Sale at £300m: £12.86. Sale at £500m: £25.00.",
@@ -285,7 +285,7 @@
   "from-ipo-to-distribution": {
     "title": "From IPO to distribution: why a listing day is not a payout",
     "summary": "Between a company listing and investors getting paid sit lock-ups, resale rules, sale decisions and the waterfall, and each can change the figure.",
-    "digest": "e1844b39383d5bcc6363b0e75bd650ef48c3118a07c9ad6b43f20476a70211cf",
+    "digest": "e7c90608c2fcbddfcf6196ccfbac9dcf1ecfcc1ba6777468de3524155c2814fb",
     "labels": [
       "Fireworks burst over the lake at night while the blue lead sits on a padlocked strongbox on the roof with his back to them, and the clerk tears a blank page off a calendar. A listing day is not a payout.",
       "The listing-day sum against what members receive. From the headline to the cash. 200,000 shares at £30: £6,000,000. Sold in the market: £4,200,000. Members receive: £3,620,000.",
@@ -315,7 +315,7 @@
   "portfolio-headlines": {
     "title": "What a portfolio headline does not tell you",
     "summary": "A large number in a press release can be true and still say little about what any investor in any fund has received.",
-    "digest": "d061117457d9291e3b6a2b8ae5fc33c1033f4c12df628478a3b78858a09d3b32",
+    "digest": "3685191ddbddce4951b7b0d3183552dbd1cf44825d3d03f7ce3d2c48833876bc",
     "labels": [
       "An enormous blank hot-air balloon fills the sky over a field, held down by thick ropes to far-off pegs, while the blue lead holds the one thin thread that reaches him. A true headline can say little about your money.",
       "From a company valuation to one fund's estimated stake. From the headline to your fund. Company valuation: £500m. Across all the firm's funds: £30m. Fund II, at 2%: £10m.",
@@ -397,20 +397,20 @@
   "follow-on-reserves": {
     "title": "Follow-on reserves: what the next cheque has to earn",
     "summary": "A follow-on should be judged at today's price, on what the new money will return, and not on how well the first cheque has done.",
-    "digest": "3aeb127100b1dca2e822d5fa68f8cc909e7c02af6477e4ef0877bb111fd8e6a0",
+    "digest": "b8fa9c4100c0229b8daa038d30b22942f7b249592168736742ff33ad5f97bacc",
     "labels": [
       "In an archive the blue lead lifts a big gleaming trophy off one pan of a brass balance, leaving a small bag of coins to be weighed against another, under a wall board of figures. Judge the new money, not the first cheque.",
-      "The blended multiple hides what the new money earned. Only the 5x is this decision. Original cheque: 16x. Follow-on: 5x. Reported together: 11.1x.",
-      "A reserve built up from the expected decisions. A reserve, from the bottom up. First investments: 20. Expected to raise again: 10. The fund would back: 5. At £400,000 each: £2m."
+      "At a later sale at £6.00 a share, the blended multiple hides that the new money earned 2x. Only the 2x is this decision. Original cheque, £1.50: 4x. Follow-on, £3.00: 2x. Reported together: 2x–4x.",
+      "A reserve for an illustrative fund, built up from the expected decisions. A reserve, from the bottom up. First investments: 20. Expected to raise again: 10. The fund would back: 5. At £400,000 each: £2m."
     ]
   },
   "investment-thesis": {
     "title": "Write an investment thesis you could lose an argument with",
     "summary": "A thesis earns its place when it rejects companies you would otherwise have liked, and when it can later be shown to be wrong.",
-    "digest": "5dd7a9b4e1b7744d3d49fe2eee1ce9b795e8c9ccf2fafd749904c344d10e7e37",
+    "digest": "42e6d433fdabf6b5867e5cc5a0320b5e2034108eb47c3216ba22ab0f2a6fd8fe",
     "labels": [
       "A thick upright wooden board has one oddly shaped slot, and the clerk tries to push a fat folder through it as the boulder drops another refused folder into an overflowing bin. A good thesis rejects companies you would like.",
-      "The deciding evidence arrives just before the cash ends. Will the evidence arrive in time?. Round funds 14 months. Month 12: first renewals. Month 14: must raise again.",
+      "The deciding evidence may arrive only just before the money runs out. Will the evidence arrive in time?. The round's money arrives. First contracts end: reorders or not. Money runs out: must raise again.",
       "Dated versions of a thesis, the old ones kept. Keep it dated. Set a review date. Log every company you see. Save a new version. Leave the old one intact."
     ]
   },
@@ -427,7 +427,7 @@
   "scout-agreement": {
     "title": "Reading a venture scout agreement before your first introduction",
     "summary": "“Scout” has no fixed legal meaning, so the agreement decides what you earn, what you may say and what you may do when the firm says no.",
-    "digest": "41e4a3c4f63dcc9cf4f922a1da0f32e933e5d14202790843a3cce773680f26fc",
+    "digest": "f25093d183deb8fbb9b026eeb1c30da5ec40f5a066b52a11e6bfcc3e12fbd8bf",
     "labels": [
       "The breathless paper-stack clerk reaches a hilltop to plant a small blank flag and finds a weathered flag already there, while the blue lead follows, reading a long contract through a magnifying glass. The agreement decides what a scout earns.",
       "Three meanings of the same phrase. Each could be called “5% carry”. 5% of the deal's profit: £37,500. 5% of the firm's carry: £7,500. 5% of whole-fund carry, fund loses money: £0.",
@@ -437,10 +437,10 @@
   "assessing-founders": {
     "title": "Assessing founders with evidence instead of charm",
     "summary": "Investors say the team matters most, but the checks that actually reveal a team are records, predictions and specific references.",
-    "digest": "cceac9d7906ca80f67c86bf16d9e6d0da6f3e79f9982b99473a955d075fcf483",
+    "digest": "4caf8409cfc5842f81ed9ac8d9a45bd13f47d8ec4c6a0cf9cc28fee26bbb7210",
     "labels": [
       "A bright spotlit stage stands empty with one microphone while the team has its back to it, the green checker comparing two blank sheets side by side at a row of old filing cabinets. Judge founders by records, not charm.",
-      "Budget lines that imply people. Read the budget as people. Who has managed salespeople?. Who handles implementations?. Who has done the regulatory route?.",
+      "Budget lines that imply people. Read the budget as people. Who has managed salespeople?. Who handles customer trials?. Who has done the regulatory route?.",
       "A forecast laid next to what happened. A forecast beside what happened. Predicted: 40: Customers. Reached: 22: And can say exactly why."
     ]
   },
@@ -457,7 +457,7 @@
   "accelerator-backed-rounds": {
     "title": "Investing alongside an accelerator: what the badge changes",
     "summary": "An accelerator's stake may be bigger than the headline, its effect on the company is hard to measure, and its rights may reach your allocation.",
-    "digest": "3061f59752710851e62245bde523a037dc1c0d4253d2ffcebc7b05431e50183f",
+    "digest": "8cb776d9097e2200e065cea3e4e3f7aa1fb79b6406ce12f2a262e8b46dd27c31",
     "labels": [
       "In a summer marquee a huge marrow sits on a trestle table with a large prize rosette pinned to it, and the green checker lifts the rosette to look underneath while the boulder holds a clipboard. An accelerator's stake may exceed the headline.",
       "The accelerator's two stakes before the new money, with the MFN SAFE following a $10m cap. At a $10m cap, before new money. Fixed SAFE: 7.00%. MFN SAFE: 3.75%.",
@@ -477,40 +477,40 @@
   "science-claim-diligence": {
     "title": "Checking a science claim you cannot judge yourself",
     "summary": "A syndicate lead does not need to out-think the founder on the science. The job is to find the one claim the price rests on and pay someone to try to break it.",
-    "digest": "7b73a4d6c812941e1829981c564eff5a148af3c544849a5606b24d1882652c12",
+    "digest": "1646ac57784d0280aab9c24a528f979ace537f1d91e7d8851e4e1e863f62807f",
     "labels": [
       "In a dim brewhouse the blue lead holds a small glass flask up beside a towering steel tank, while the green checker on a ladder keeps one eye on a blank dial and the other on the flask. Find the one claim the price rests on.",
-      "Yield against the cost and margin per kilogram. Per kg at £50, before fixed costs. 80% yield: Running cost £40.00, Margin £10.00. 64% yield: Running cost £50.00, Margin £0.00. 60% yield: Running cost £53.33, Margin (£3.33).",
+      "As the yield falls below the lab result, the running cost of each kilogram rises. Running cost per kg as yield falls. The lab result: The same. 80% of it: A quarter higher. Two thirds of it: Half as much again. Half of it: Double.",
       "What the written brief should say. Attack one sentence, in writing. The exact claim, with a number. What the reviewer has not seen. What else could explain it. The cheapest test to settle it."
     ]
   },
   "bridge-round-spv": {
     "title": "When a portfolio company asks the SPV for more money",
     "summary": "A bridge request is a new investment decision with its own arithmetic. An SPV that has already spent its money also has a practical problem to solve before it can say yes.",
-    "digest": "973b3615cd42ddf5c4d071d9f5cfa9241cfadec8a043209596e04fcadfc03e92",
+    "digest": "4f8afb90d749bcbcdff6854544e35db1bbcbb0c5a1213315e4976eaec947eb34",
     "labels": [
       "In grey rain a wooden footbridge stops halfway across a gorge, with the blue lead at its end holding out one plank and the clerk bringing two more along the walkway. A bridge request is a new investment decision.",
-      "Runway with cuts and different bridge sizes. Runway after the cuts. No bridge: about 2.9 months. Half the bridge: about 7.9 months. Full bridge: about 12.9 months.",
+      "How to work out runway after cuts: cash today, less the one-off cost, months at the old rate, then the new rate. Runway after the cuts. Cash in the bank today. Less the one-off cost of the cuts. Old rate until the savings start. New rate after that.",
       "Three questions before an SPV can follow on. Before the SPV can say yes. Does it have the right?. Can its documents take new money?. Who decides?."
     ]
   },
   "testing-a-fund-administrator": {
     "title": "How to test a fund administrator or system before you sign",
     "summary": "Sales demos show the deal that goes right, so bring the one that went wrong, then ask what would happen if you had to leave.",
-    "digest": "a0304b61dca170d5dbcd358b8f7d011fd14d124652a45044ade28f0d2be5c6a9",
+    "digest": "83a632120518f5ee72efb0b6eb96e96693879a53a0ca02ec98b807aaf2d9df55",
     "labels": [
       "At a polished showroom counter the blue lead presents a gleaming spotlit box, as the green checker sets down a battered string-tied bundle beside it, under a wall board of figures. Bring the deal that went wrong.",
-      "The answer to compare the supplier against. Your own answer, worked out first. Proceeds after costs: £176,000. Carry at 20%: £15,200. Left for investors: £160,800. Goku's 40% share: £64,320.",
+      "The answer to compare the supplier against. Your own answer, worked out first. Proceeds after costs: £178,500. Carry at 20%: £26,700. Left for investors: £151,800. Goku's share: £33,733.33.",
       "What a successor needs in the handover pack. What the pack must hold. Transaction history, bank evidence. Investor records, signed documents. The calculation method. Reconciliations."
     ]
   },
   "syndicate-lead-fca-permission": {
     "title": "Does a UK syndicate lead need FCA permission? Three separate questions",
     "summary": "Arranging a deal, running a vehicle and sending out a deal memo each sit under different UK rules, and being clear on one tells you nothing about the others.",
-    "digest": "5dca65afca1ec438aa53c68140dd4fd337a44a1afe891931107d1ad9fc15f2d9",
+    "digest": "a86b0588d520d00d8de303fb45fbbc7cf7ddb0993f0a6ac2ac8bee442b859b30",
     "labels": [
       "In an office corridor the blue lead stands in front of three identical closed doors with blank signs, scratching his head, while the boulder sits beside them holding a clipboard. Clearing one question says nothing about the others.",
-      "How a lead's activity grew over two years. Nothing changed on any single day. People: First SPV 3, Now 60. Paid: First SPV No fee, Now Fee, carry.",
+      "How a lead's activity grew after her first SPV. Nothing changed on any single day. People: First SPV 3, Now Many more. Deals: First SPV One, Now Several. Paid: First SPV Fee, carry, Now The same.",
       "The order of steps before sending a memo. Statements first, memo second. Hold the signed statement. Record it in a dated register. Check before each send. Send, with the risk warning."
     ]
   },
@@ -527,7 +527,7 @@
   "uk-carried-interest-tax": {
     "title": "How the UK taxes carried interest since April 2026",
     "summary": "UK carry now falls within income tax, and how much of it gets the lower effective rate depends on how long the investments were held.",
-    "digest": "6aa3c20f7e849bef2698229cafa1a3596a6fdf22717ce87a1b0395a3faa91115",
+    "digest": "5a0ca431eb7ef29fdb2f7acc7215e0ab63f26097440dc06eda31b4887ec994be",
     "labels": [
       "In a lamplit archive the blue lead holds a sealed envelope and looks across at a large hourglass with much of its sand still to run, beside the seated boulder, under a wall board of figures. Longer holding periods can reduce UK carry tax.",
       "How much carry qualifies at different value-weighted average holding periods. Qualifying carry, by average holding. Under 36 months: 0%. 38 months, under 39: 60%. 40 months or more: 100%.",
@@ -537,7 +537,7 @@
   "nsi-act-and-spvs": {
     "title": "UK national security screening and the SPV",
     "summary": "An SPV can trigger a mandatory filing under the UK's National Security and Investment Act, and putting a nominee or a holding company in the middle does not settle the question.",
-    "digest": "40f109e201ac32cfb33afbf1f7a9e25f0dea83cf79c3495bb6d1e8b77b241d42",
+    "digest": "9c8b8c6fdbb5ef1325bed0930f6dc2b267059e28466beadf608476e9aba4181e",
     "labels": [
       "At a rainy night checkpoint the paper-stack clerk stands on the green checker's shoulders to reach a painted band on a tall gauge post, while the boulder looks out of a sentry hut and the lead holds an umbrella. An SPV can trigger a mandatory filing.",
       "Who is treated as holding the shares under four structures. Who is treated as holding it. Company SPV takes 30%: The SPV. Nominee, twenty investors: Each about 1.5%. Nominee, lead directs votes: Maybe the lead. 18% and 10%, voting jointly: Each 28%.",
@@ -547,17 +547,17 @@
   "companies-house-identity-verification": {
     "title": "Companies House identity checks and the syndicate SPV",
     "summary": "Who has to verify their identity when a syndicate's SPV or nominee is a UK company, what applies now that the transition year has ended, and what the check leaves untouched.",
-    "digest": "dce517eb311bf4360e4f56e41ba8a3f680a38815b8ca8b70b5570b3a17a94578",
+    "digest": "c74cbd917d91dae58f148785131df70e90c046c14ac0e0fb1c4933fdc7c03703",
     "labels": [
       "In a hall by the lake the blue lead holds a token up to an empty counter hatch, with a folder, a cup and a badge in the other hands, while the boulder waits with both hands on a striped barrier. Directors and PSCs verify. Not every investor does.",
       "Three dates in the roll-out of identity verification. Where the dates stand. Rule starts, 18 November 2025. Transition year ends, 17 November 2026. Checks on filers, no earlier than November 2027.",
-      "Which of four investors hold more than 25% of the shares of the SPV. More than 25% of the shares. PSCs of the SPV: Goku 40%: Piccolo 30%. Not PSCs: Krillin 20%: Tien 10%."
+      "Which of four investors hold more than 25% of the shares of the SPV. More than 25% of the shares. PSCs of the SPV: Yamcha 33.3%: Tien 33.3%. Not PSCs: Goku 22.2%: Krillin 11.1%."
     ]
   },
   "who-may-be-shown-a-deal": {
     "title": "Who may be shown a deal: UK financial promotion exemptions, person by person",
     "summary": "Whether a lead may send a deal to someone depends on who that person is, how the message reaches them and what it says, and each exemption sets its own conditions.",
-    "digest": "471cbafdba92d0ffe76c15d6acd048336307666085e29e7f1c96173011c23abf",
+    "digest": "813d0357e6cce0464acf6e2efd0078af217c49718a56191d65fd628e2cd20c4e",
     "labels": [
       "Behind a glass counter the rock approver slides one of six cards into a tray while the green checker holds a stamp. Each person on the list needs their own exemption.",
       "How the Order sorts a message by the way it is sent. How the message is sent. Email or letter: Non-real time. A call they asked for: Solicited real time. A call nobody asked for: Unsolicited real time.",

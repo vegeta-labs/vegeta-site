@@ -1,6 +1,6 @@
 # Security model
 
-> Trunks v0.5.0. Source: https://github.com/vegeta-labs/trunks/blob/9f80db3c131c38e1f418336b839a23583456d220/docs/en/security-model.md
+> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/security-model.md
 
 This page describes what the software does to limit harm, and where its limits are. It does not replace your own
 security assessment.

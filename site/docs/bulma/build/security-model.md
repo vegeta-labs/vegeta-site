@@ -1,10 +1,10 @@
 # Security model
 
-> Bulma v0.4.0. Source: https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/docs/en/security-model.md
+> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/security-model.md
 
 This page describes what Bulma does to limit harm, and where its limits are. It does not replace your own security assessment, and nothing in it means an instance meets the operator's legal duties or is safe by itself.
 
-To report a vulnerability, see [SECURITY.md](https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/SECURITY.md). Which controls are the software's and which are yours is in [who does what](https://vegeta-ops.vercel.app/docs/bulma/build/responsibilities.md).
+To report a vulnerability, see [SECURITY.md](https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/SECURITY.md). Which controls are the software's and which are yours is in [who does what](https://vegeta-ops.vercel.app/docs/bulma/build/responsibilities.md).
 
 ## What it never does
 
@@ -23,7 +23,7 @@ To report a vulnerability, see [SECURITY.md](https://github.com/vegeta-labs/bulm
 | Ending sessions | Changing the password or turning on two-step sign-in raises the account's credential version, which ends older sessions. Disabling an account deletes its sessions. Links issued before a credential change stop working. |
 | CSRF | Every request that is not a `GET` must carry a token derived from the session, compared in constant time. |
 
-Behind a reverse proxy, set `TRUST_PROXY` to the proxy's address. Without it every visitor shares one address, and ten failed sign-ins lock out everyone: see [Try it](https://github.com/vegeta-labs/bulma/blob/dbaf90b1f31331e61eefaa42bed476577df66063/README.md#try-it).
+Behind a reverse proxy, set `TRUST_PROXY` to the proxy's address. Without it every visitor shares one address, and ten failed sign-ins lock out everyone: see [Try it](https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/README.md#try-it).
 
 ## Roles and access
 
