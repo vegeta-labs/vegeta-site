@@ -2,14 +2,14 @@
 
 > SPV and syndicate operations software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox.
 
-## Bulma v0.4.1: Use it
+## Bulma v0.4.2: Use it
 
 - [Overview](https://vegeta-ops.vercel.app/docs/bulma.md)
 - [Walk the sandbox](https://vegeta-ops.vercel.app/docs/bulma/use/getting-started.md)
 - [Lead guide](https://vegeta-ops.vercel.app/docs/bulma/use/lead-guide.md)
 - [Investor guide](https://vegeta-ops.vercel.app/docs/bulma/use/investor-guide.md)
 
-## Bulma v0.4.1: Run and build
+## Bulma v0.4.2: Run and build
 
 - [Overview](https://vegeta-ops.vercel.app/docs/bulma/build.md)
 - [Run locally and deploy](https://vegeta-ops.vercel.app/docs/bulma/build/run-and-deploy.md)
@@ -23,7 +23,7 @@
 - [Verification](https://vegeta-ops.vercel.app/docs/bulma/build/verification.md)
 - [Security model](https://vegeta-ops.vercel.app/docs/bulma/build/security-model.md)
 
-## Bulma v0.4.1: Releases
+## Bulma v0.4.2: Releases
 
 - [Release notes](https://vegeta-ops.vercel.app/docs/bulma/release-notes.md)
 

@@ -1,9 +1,9 @@
 {
   "format": "goten.allocation-request/1",
-  "handoff_id": "ho_7k8aSQ5SfI4JTAfls7JRXwv4",
-  "deal_id": "9fc77757-96b2-4741-b831-85e0e389dbb7",
+  "handoff_id": "ho_ljZphAcUOfs7B14D6IAdQAY9",
+  "deal_id": "6bdd08e7-513e-4c2f-9c8a-581a796d140a",
   "engine": "goten-rules/0.9",
-  "projection_hash": "sha256:688e59f380e1d707b5fce2a9835c50165082307f9c27fbae3e4ba00823288968",
+  "projection_hash": "sha256:4b87726d389e0b59915be7ee585d547a223ace8b61272c68a07eb3710e07f67e",
   "projection": {
     "currency": "GBP",
     "instrument": "equity",
@@ -21,7 +21,7 @@
     "deal_fees": [],
     "participants": [
       {
-        "id": "68c9ba6a-236a-466e-ab12-d10db18c4ef9",
+        "id": "707df9d6-efb5-48d2-a9d6-8219e134f3ec",
         "order": "1",
         "status": "active",
         "decision": "allocate",
@@ -39,7 +39,7 @@
         "scheme": "none"
       },
       {
-        "id": "94782077-2519-493a-add9-85f73f6b6bcc",
+        "id": "57ccf7ca-57b5-4ae8-afdd-b6e8342ae079",
         "order": "2",
         "status": "active",
         "decision": "allocate",
@@ -57,7 +57,7 @@
         "scheme": "none"
       },
       {
-        "id": "3584f0aa-b05f-451c-b732-42207192029f",
+        "id": "cacdd953-07a5-4b98-94a0-df906e32e1eb",
         "order": "3",
         "status": "active",
         "decision": "allocate",
@@ -75,7 +75,7 @@
         "scheme": "none"
       },
       {
-        "id": "81768969-b47c-4c3b-8318-6f503220fd38",
+        "id": "90ee0f6d-cf29-4c5a-9f48-c63233b55f74",
         "order": "4",
         "status": "active",
         "decision": "allocate",
@@ -97,27 +97,27 @@
   "bookkeeping": {
     "participants": [
       {
-        "id": "68c9ba6a-236a-466e-ab12-d10db18c4ef9",
+        "id": "707df9d6-efb5-48d2-a9d6-8219e134f3ec",
         "name": "Yamcha",
-        "email": "yamcha@run-8fbff52e.demo.invalid",
+        "email": "yamcha@run-a989b89c.demo.invalid",
         "money_held": "1530000"
       },
       {
-        "id": "94782077-2519-493a-add9-85f73f6b6bcc",
+        "id": "57ccf7ca-57b5-4ae8-afdd-b6e8342ae079",
         "name": "Tien",
-        "email": "tien@run-8fbff52e.demo.invalid",
+        "email": "tien@run-a989b89c.demo.invalid",
         "money_held": "1530000"
       },
       {
-        "id": "3584f0aa-b05f-451c-b732-42207192029f",
+        "id": "cacdd953-07a5-4b98-94a0-df906e32e1eb",
         "name": "Krillin",
-        "email": "krillin@run-8fbff52e.demo.invalid",
+        "email": "krillin@run-a989b89c.demo.invalid",
         "money_held": "510000"
       },
       {
-        "id": "81768969-b47c-4c3b-8318-6f503220fd38",
+        "id": "90ee0f6d-cf29-4c5a-9f48-c63233b55f74",
         "name": "Son Goku",
-        "email": "goku@run-8fbff52e.demo.invalid",
+        "email": "goku@run-a989b89c.demo.invalid",
         "money_held": "1020000"
       }
     ]

@@ -164,7 +164,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Upgrades and backups</h1>
-          <p class="docs__version">v0.4.1</p>
+          <p class="docs__version">v0.4.2</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>Run these from the folder holding <code>.env</code> and <code>secrets</code>. Compose reads <code>.env</code> on every command, so no setting has to be exported first.</p>
 <h2 id="what-to-back-up">What to back up<a class="docs__anchor" href="#what-to-back-up" aria-label="Link to this section">#</a></h2>
@@ -224,7 +224,7 @@ docker compose start maintenance</code></pre>
 </ol>
 <h2 id="upgrade">Upgrade<a class="docs__anchor" href="#upgrade" aria-label="Link to this section">#</a></h2>
 <pre tabindex="0"><code>git fetch --tags
-git checkout v0.4.1
+git checkout v0.4.2
 docker compose config -q
 docker compose build
 docker compose up -d

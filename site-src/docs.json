@@ -15,10 +15,10 @@
       "id": "bulma",
       "name": "Bulma",
       "role": "SPV Workspace",
-      "version": "v0.4.1",
+      "version": "v0.4.2",
       "source": {
         "repo": "https://github.com/vegeta-labs/bulma",
-        "ref": "edba6b9121ebb73650f080070f45604adeadae82",
+        "ref": "11161297fe616cd59d986efa95ca3ceb7da8a80e",
         "notes": "docs/en/RELEASE_NOTES.md"
       },
       "groups": [

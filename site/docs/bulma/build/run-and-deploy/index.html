@@ -170,7 +170,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Run locally and deploy your own copy</h1>
-          <p class="docs__version">v0.4.1</p>
+          <p class="docs__version">v0.4.2</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>This page starts a Bulma instance with Docker Compose, sets up a machine for development, and explains how to deploy and check your own copy. A new instance is always a sandbox, with fictional data and no email leaving it.</p>
 <p>There is no published image, so you build it from this repository.</p>
@@ -199,7 +199,7 @@
 <p>Get the code and choose a release. The <a href="/docs/bulma/release-notes/">release notes</a> list them; <code>git tag</code> shows the ones you have.</p>
 <pre tabindex="0"><code>git clone https://github.com/vegeta-labs/bulma.git
 cd bulma
-git checkout v0.4.1</code></pre>
+git checkout v0.4.2</code></pre>
 <p>Then run these from that folder.</p>
 <pre tabindex="0"><code>docker compose build
 mkdir -m 700 secrets &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/secrets:/out&quot; bulma-deal-room:local init-secrets /out

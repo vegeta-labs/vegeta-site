@@ -1,6 +1,6 @@
 # Run locally and deploy your own copy
 
-> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/run-and-deploy.md
+> Bulma v0.4.2. Source: https://github.com/vegeta-labs/bulma/blob/11161297fe616cd59d986efa95ca3ceb7da8a80e/docs/en/run-and-deploy.md
 
 This page starts a Bulma instance with Docker Compose, sets up a machine for development, and explains how to deploy and check your own copy. A new instance is always a sandbox, with fictional data and no email leaving it.
 
@@ -21,7 +21,7 @@ Get the code and choose a release. The [release notes](https://vegeta-ops.vercel
 ```
 git clone https://github.com/vegeta-labs/bulma.git
 cd bulma
-git checkout v0.4.1
+git checkout v0.4.2
 ```
 
 Then run these from that folder.

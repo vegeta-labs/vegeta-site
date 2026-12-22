@@ -1,6 +1,6 @@
 {
-  "bulma": "edba6b9121ebb73650f080070f45604adeadae82",
-  "version": "0.4.1",
+  "bulma": "11161297fe616cd59d986efa95ca3ceb7da8a80e",
+  "version": "0.4.2",
   "steps": "845177b03d24f42ea8ef9af17a2f565babb1a33e2a0beae8c70fd45af6925183",
   "scenes": {
     "M2": {
@@ -81,7 +81,7 @@
         ["Account", "Sort code: 10-20-30, Account number: 11112222 (version 1, as checked)"],
         ["Amount", "£45,000.00"],
         ["Final amounts", "Confirmed by the lead on 2026-11-13"],
-        ["Fingerprint", "sha256:568b67111281425e8526e2d5ff4d698024e054c5ee710483eac7b00339e4fc40"],
+        ["Fingerprint", "sha256:ae2c62dbc0b6457962e06ebe6a7f5369cd153eabe3c2186ce484ec2ef86bc682"],
         ["Money recorded by hand, not matched to a bank line", "4"],
         "‹Approve the release sheet›"
       ],
@@ -94,7 +94,7 @@
         ["Account", "Sort code: 10-20-30, Account number: 11112222 (version 1, as checked)"],
         ["Amount", "£45,000.00"],
         ["Final amounts", "Confirmed by the lead on 2026-11-13"],
-        ["Fingerprint", "sha256:568b67111281425e8526e2d5ff4d698024e054c5ee710483eac7b00339e4fc40"],
+        ["Fingerprint", "sha256:ae2c62dbc0b6457962e06ebe6a7f5369cd153eabe3c2186ce484ec2ef86bc682"],
         ["Money recorded by hand, not matched to a bank line", "4"],
         "‹Approve the release sheet›"
       ]

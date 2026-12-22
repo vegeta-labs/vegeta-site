@@ -1,6 +1,6 @@
 # Upgrades and backups
 
-> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/upgrade-and-backup.md
+> Bulma v0.4.2. Source: https://github.com/vegeta-labs/bulma/blob/11161297fe616cd59d986efa95ca3ceb7da8a80e/docs/en/upgrade-and-backup.md
 
 Run these from the folder holding `.env` and `secrets`. Compose reads `.env` on every command, so no setting has to be exported first.
 
@@ -48,7 +48,7 @@ Before it says so, it reads the dump and the files archive back. Move the settin
 
 ```
 git fetch --tags
-git checkout v0.4.1
+git checkout v0.4.2
 docker compose config -q
 docker compose build
 docker compose up -d

@@ -1,6 +1,6 @@
 {
   "goten": "b9dfa69b592cb3b372372413153a717aa0cd5ddf",
-  "steps": "c5ca0d7ed0e9f46b676505265bbb304e64a38c9929e25af2be64c54c1ab740a0",
+  "steps": "c39b53b807c5f035347b155f501f83e92b71b69f4981e9b1ac48b11a2435c76e",
   "clock": "2026-11-13T12:00:00+00:00",
   "controls": [
     "1. Reconciliation",
@@ -317,7 +317,7 @@
     "G21": {
       "state": "An allocation request exported by Bulma, imported into an empty deal.",
       "wide": [
-        "Hand-off ho_7k8aSQ5SfI4JTAfls7JRXwv4 for deal 9fc77757-96b2-4741-b831-85e0e389dbb7: 4 to allocate.",
+        "Hand-off ho_ljZphAcUOfs7B14D6IAdQAY9 for deal 6bdd08e7-513e-4c2f-9c8a-581a796d140a: 4 to allocate.",
         "Yamcha: commitment 25000.00 GBP, cash due 25500.00 GBP, money held 15300.00 GBP",
         "Tien: commitment 15000.00 GBP, cash due 15300.00 GBP, money held 15300.00 GBP",
         "Krillin: commitment 5000.00 GBP, cash due 5100.00 GBP, money held 5100.00 GBP",
@@ -334,7 +334,7 @@
       ],
       "head": "Allocation hand-off (JSON)",
       "narrow": [
-        "Hand-off ho_7k8aSQ5SfI4JTAfls7JRXwv4 for deal 9fc77757-96b2-4741-b831-85e0e389dbb7: 4 to allocate.",
+        "Hand-off ho_ljZphAcUOfs7B14D6IAdQAY9 for deal 6bdd08e7-513e-4c2f-9c8a-581a796d140a: 4 to allocate.",
         "Yamcha: commitment 25000.00 GBP, cash due 25500.00 GBP, money held 15300.00 GBP",
         "Tien: commitment 15000.00 GBP, cash due 15300.00 GBP, money held 15300.00 GBP",
         "Krillin: commitment 5000.00 GBP, cash due 5100.00 GBP, money held 5100.00 GBP",

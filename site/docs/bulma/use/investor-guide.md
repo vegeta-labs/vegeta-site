@@ -1,6 +1,6 @@
 # Investor guide: from an invitation to your investment documents
 
-> Bulma v0.4.1. Source: https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/docs/en/use/investor-guide.md
+> Bulma v0.4.2. Source: https://github.com/vegeta-labs/bulma/blob/11161297fe616cd59d986efa95ca3ceb7da8a80e/docs/en/use/investor-guide.md
 
 You can see a deal only if you were invited, and only after a few checks. The exact steps, warnings and wording come from the operator who runs the instance, so yours may differ a little from this page.
 
@@ -20,7 +20,7 @@ Click **Create an account**: first and last name, email, and a password of at le
 
 On **Home**, the **Eligibility** card lists your steps in order, marked **(done)** or **(next)**. These are needed before you can see a deal. Depending on the operator, they include:
 
-- **Statement** (called **Classification** under some operators): choose **High net worth**, **Sophisticated** or **None of these**, answer the questions and type your full name to sign. A qualifying statement lasts 12 months. If it does not qualify, you cannot continue for 12 months, unless the operator reopens it.
+- **Statement** (called **Classification** under some operators): choose **High net worth**, **Sophisticated** or **None of these**, answer the questions and type your full name to sign. A qualifying statement counts up to the end of the day before the same date a year later, in UK time (signed on 14 September 2026, it counts up to the end of 13 September 2027). If it does not qualify, you cannot continue until that same time, unless the operator reopens it.
 - **Assessment**: multiple-choice questions, and every answer must be right. You can try again, with different questions; after the second failed attempt, each further try waits 24 hours.
 - **A risk warning** to read and confirm.
 - **A waiting period** under some operators' rules: you click **Ask to see deals**, which starts a wait of at least 24 hours. You then read a **Before you go on** warning addressed to you and choose **Continue** or **Leave**, then go on with the statement and the assessment. When the wait is over, you choose **Continue** or **Leave** again.

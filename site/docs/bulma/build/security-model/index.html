@@ -182,10 +182,10 @@
           </details>
           <p class="docs__kicker"><a href="/docs/bulma/">Bulma</a></p>
           <h1 class="docs__title">Security model</h1>
-          <p class="docs__version">v0.4.1</p>
+          <p class="docs__version">v0.4.2</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>This page describes what Bulma does to limit harm, and where its limits are. It does not replace your own security assessment, and nothing in it means an instance meets the operator&#39;s legal duties or is safe by itself.</p>
-<p>To report a vulnerability, see <a href="https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/SECURITY.md">SECURITY.md</a>. Which controls are the software&#39;s and which are yours is in <a href="/docs/bulma/build/responsibilities/">who does what</a>.</p>
+<p>To report a vulnerability, see <a href="https://github.com/vegeta-labs/bulma/blob/11161297fe616cd59d986efa95ca3ceb7da8a80e/SECURITY.md">SECURITY.md</a>. Which controls are the software&#39;s and which are yours is in <a href="/docs/bulma/build/responsibilities/">who does what</a>.</p>
 <h2 id="what-it-never-does">What it never does<a class="docs__anchor" href="#what-it-never-does" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>It never moves money, holds shares or runs a wallet. Money is recorded by a person after it happened at the bank.</li>
@@ -225,7 +225,7 @@
 <td>Every request that is not a <code>GET</code> must carry a token derived from the session, compared in constant time.</td>
 </tr>
 </tbody></table></div>
-<p>Behind a reverse proxy, set <code>TRUST_PROXY</code> to the proxy&#39;s address. Without it every visitor shares one address, and ten failed sign-ins lock out everyone: see <a href="https://github.com/vegeta-labs/bulma/blob/edba6b9121ebb73650f080070f45604adeadae82/README.md#try-it">Try it</a>.</p>
+<p>Behind a reverse proxy, set <code>TRUST_PROXY</code> to the proxy&#39;s address. Without it every visitor shares one address, and ten failed sign-ins lock out everyone: see <a href="https://github.com/vegeta-labs/bulma/blob/11161297fe616cd59d986efa95ca3ceb7da8a80e/README.md#try-it">Try it</a>.</p>
 <h2 id="roles-and-access">Roles and access<a class="docs__anchor" href="#roles-and-access" aria-label="Link to this section">#</a></h2>
 <p>There are three staff roles: admin, reviewer and approver. A role counts only once its holder has a proven email address, a password that is not temporary, and two-step sign-in turned on. Leads and investors have no role; they need a signed-in account with a proven email address.</p>
 <p>Access to one deal is decided again for that deal. A reviewer or approver who leads, works on or receives carry from a deal, or is in its syndicate, cannot review or approve it. In the real mode, role changes and some other changes wait for a second admin: see <a href="/docs/bulma/build/real-mode/">What the real mode asks for</a>.</p>
