@@ -1,6 +1,6 @@
 # Backup and upgrade
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/backup-and-upgrade.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/backup-and-upgrade.md
 
 ## What to back up
 
@@ -100,6 +100,13 @@ When you are satisfied, either keep the restored project as your deployment, or 
    git fetch --tags
    git checkout <release tag>
    docker compose build
+   ```
+
+   If the release notes say the parser's AppArmor profile changed (as in v0.5.2), load the new profile on the host
+   before starting:
+
+   ```sh
+   sudo cp deploy/apparmor/trunks-parser /etc/apparmor.d/ && sudo apparmor_parser -r -W /etc/apparmor.d/trunks-parser
    ```
 
 4. Start it:

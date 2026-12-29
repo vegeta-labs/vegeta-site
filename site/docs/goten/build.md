@@ -1,6 +1,6 @@
 # Run and build Goten
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/build/README.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/build/README.md
 
 Goten is a static single-page app with no server: React 19, TypeScript and Vite. Everything is calculated in the browser. These pages are for developers and for anyone working with an AI coding agent.
 
@@ -32,4 +32,4 @@ When you work with an AI coding agent:
 - Have the agent run the checks in [Verification](https://vegeta-ops.vercel.app/docs/goten/build/verification.md) before you rely on a change.
 - Keep money calculations in `src/lib` and whole-number arithmetic throughout, as described in [Architecture](https://vegeta-ops.vercel.app/docs/goten/build/architecture.md). Keep the Python oracle independent: if a rule changes, rewrite it from the written rules rather than from the TypeScript.
 
-Limits that matter when you extend it: one currency per deal, one investment and one exit. Each investor can have their own fee terms and carry rate; the hurdle, catch-up and years held are the same for the whole deal. See the [README](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/README.md) for scope and the [requirements](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/01_PRD.md) for the full rule list. What each release contains is in the [release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md).
+Limits that matter when you extend it: one currency per deal, one investment and one exit. Each investor can have their own fee terms and carry rate; the hurdle, catch-up and years held are the same for the whole deal. See the [README](https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/README.md) for scope and the [requirements](https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/01_PRD.md) for the full rule list. What each release contains is in the [release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md).

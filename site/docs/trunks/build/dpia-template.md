@@ -1,6 +1,6 @@
 # Data protection impact assessment (DPIA): template
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/dpia-template.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/dpia-template.md
 
 **For the organisation that deploys Trunks** (the controller). The structure follows the usual UK GDPR
 DPIA steps.

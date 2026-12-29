@@ -301,6 +301,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/glossary",
+      "destination": "/blog/glossary/",
+      "permanent": true
+    },
+    {
       "source": "/docs/goten",
       "destination": "/docs/goten/",
       "permanent": true
@@ -653,6 +658,16 @@
     {
       "source": "/blog/who-may-be-shown-a-deal",
       "destination": "/blog/who-may-be-shown-a-deal/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/one-deal-to-certificate",
+      "destination": "/blog/one-deal-to-certificate/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/your-own-investor-list",
+      "destination": "/blog/your-own-investor-list/",
       "permanent": true
     }
   ],

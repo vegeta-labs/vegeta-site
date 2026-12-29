@@ -1,6 +1,6 @@
 # Accounts in payment messages
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/payment-messages.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/payment-messages.md
 
 An IBAN or UK account in an attachment normally adds the `bank_details` label: the reply is limited to `safe_ack`, and
 a verification task opens. A structurally valid MT103 or pacs.008 is the exception, when every condition below holds.

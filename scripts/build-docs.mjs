@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
 import { docHubCards } from './hub-cards.mjs'
+import { blogLlms } from './blog-md.mjs'
 import { pathToFileURL } from 'node:url'
 import { Marked } from 'marked'
 
@@ -418,6 +419,8 @@ ${columns}
       '<meta name="color-scheme" content="light dark" />',
       '<meta name="color-scheme" content="light dark" />\n    <meta name="robots" content="noindex" />',
     )
+  // plan 51 A: the blog articles' Markdown (scripts/blog-md.mjs) after the docs
+  llms.push(...blogLlms())
   const text = `# Vegeta\n\n> ${spec.llms}\n${llms.join('\n')}\n`
   return { pages, outside, markdown, llms: text, notFound }
 }

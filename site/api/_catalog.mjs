@@ -170,6 +170,14 @@ export default {
    ]
   },
   {
+   "id": "glossary",
+   "title": "Glossary",
+   "desc": "The terms our articles use, each with the article that explains it.",
+   "groups": [
+    "About the project"
+   ]
+  },
+  {
    "id": "from-deal-to-payment",
    "title": "Start a deal and bring your investors in",
    "desc": "Set up and submit your deal for review. Once approved, go live, invite investors and follow their progress from commitment to payment instructions.",
@@ -2178,6 +2186,94 @@ export default {
     [
      "keep-the-record-per-message",
      "Keep the record per message"
+    ]
+   ]
+  },
+  {
+   "id": "your-own-investor-list",
+   "title": "Your own investor list, before the first deal",
+   "desc": "Who belongs on a syndicate lead's list, how to keep it so you can show why each message could go out, and how to read each deal for who really invests.",
+   "groups": [
+    "Leads and GPs"
+   ],
+   "sections": [
+    [
+     "start-with-people-you-know",
+     "Start with people you know"
+    ],
+    [
+     "write-down-why-each-person-is-there",
+     "Write down why each person is there"
+    ],
+    [
+     "what-each-kind-of-investor-needs",
+     "What each kind of investor needs"
+    ],
+    [
+     "group-by-route-as-well",
+     "Group by route as well"
+    ],
+    [
+     "emailing-the-list",
+     "Emailing the list"
+    ],
+    [
+     "read-each-deal-for-what-people-did",
+     "Read each deal for what people did"
+    ],
+    [
+     "when-the-list-is-enough",
+     "When the list is enough"
+    ],
+    [
+     "keeping-it-in-bulma",
+     "Keeping it in Bulma"
+    ]
+   ]
+  },
+  {
+   "id": "one-deal-to-certificate",
+   "title": "One deal, from first look to investment certificate",
+   "desc": "The checkpoints between finding a company and an investor holding their certificate: who acts at each, where a deal can stop, and what comes after.",
+   "groups": [
+    "Operations"
+   ],
+   "sections": [
+    [
+     "1-find-and-assess-the-company",
+     "1. Find and assess the company"
+    ],
+    [
+     "2-agree-the-allocation-and-the-vehicle",
+     "2. Agree the allocation and the vehicle"
+    ],
+    [
+     "3-set-up-the-deal-and-pass-review",
+     "3. Set up the deal and pass review"
+    ],
+    [
+     "4-decide-who-may-be-shown-it",
+     "4. Decide who may be shown it"
+    ],
+    [
+     "5-commit-check-sign-and-pay",
+     "5. Commit, check, sign and pay"
+    ],
+    [
+     "6-match-the-money",
+     "6. Match the money"
+    ],
+    [
+     "7-close",
+     "7. Close"
+    ],
+    [
+     "8-the-certificate",
+     "8. The certificate"
+    ],
+    [
+     "after-the-certificate",
+     "After the certificate"
     ]
    ]
   }

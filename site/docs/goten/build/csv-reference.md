@@ -1,6 +1,6 @@
 # CSV reference
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/build/csv-reference.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/build/csv-reference.md
 
 Everything here comes from `src/lib/csv.ts`, `src/lib/money.ts`, `src/lib/validate.ts`, `src/lib/reconcile.ts` and `src/lib/exports.ts`. Sample files for each import are in `fixtures/`. For operations staff, see [Prepare and import your CSV files](https://vegeta-ops.vercel.app/docs/goten/use/import-csv.md).
 

@@ -14,6 +14,7 @@
     "site:preview": "node scripts/site-preview.mjs 4181",
     "lint": "oxlint --deny-warnings --ignore-pattern site/site.js --ignore-pattern site/explore.js --ignore-pattern site/trunks/demo --ignore-pattern site/bulma/demo --ignore-pattern vendor",
     "docs:fetch": "node scripts/fetch-docs.mjs",
+    "blog:build": "node scripts/build-education.mjs && node scripts/blog-md.mjs && node scripts/build-docs.mjs",
     "explore:build": "node scripts/build-explore.mjs",
     "test:explore": "node --test scripts/explore.test.mjs",
     "eval:explore": "node scripts/eval-explore.mjs site-src/explore-eval-dev.json"

@@ -1,6 +1,6 @@
 # Use Trunks
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/use/README.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/use/README.md
 
 Trunks is the operations inbox of Vegeta. For each email that arrives in a shared operations mailbox, it picks a category, pulls out the key facts, links the email to deals and people, flags risk and prepares a reply. You check the reply, copy it and send it from your own mail client.
 

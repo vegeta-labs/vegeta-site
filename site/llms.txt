@@ -51,7 +51,7 @@
 
 - [Release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md)
 
-## Trunks v0.5.1: Use it
+## Trunks v0.5.2: Use it
 
 - [Overview](https://vegeta-ops.vercel.app/docs/trunks.md)
 - [Walk the demo](https://vegeta-ops.vercel.app/docs/trunks/use/getting-started.md)
@@ -61,7 +61,7 @@
 - [Roles](https://vegeta-ops.vercel.app/docs/trunks/use/roles.md)
 - [Limits and help](https://vegeta-ops.vercel.app/docs/trunks/use/limits-and-help.md)
 
-## Trunks v0.5.1: Run and build
+## Trunks v0.5.2: Run and build
 
 - [Overview](https://vegeta-ops.vercel.app/docs/trunks/build.md)
 - [Quick start](https://vegeta-ops.vercel.app/docs/trunks/build/quickstart.md)
@@ -77,6 +77,83 @@
 - [Retention](https://vegeta-ops.vercel.app/docs/trunks/build/retention.md)
 - [Backup and upgrade](https://vegeta-ops.vercel.app/docs/trunks/build/backup-and-upgrade.md)
 
-## Trunks v0.5.1: Releases
+## Trunks v0.5.2: Releases
 
 - [Release notes](https://vegeta-ops.vercel.app/docs/trunks/release-notes.md)
+
+## Blog: Bulma, Goten and Trunks
+
+- [Start a deal and bring your investors in](https://vegeta-ops.vercel.app/blog/from-deal-to-payment.md): Set up and submit your deal for review. Once approved, go live, invite investors and follow their progress from commitment to payment instructions.
+- [Close your deal, with a certificate for each investor](https://vegeta-ops.vercel.app/blog/close-your-deal.md): Decide for anyone who has not paid in full, confirm the final amounts, and follow the deal until the company is paid and each investor has their documents.
+- [The money work on an SPV, ready for a person to check](https://vegeta-ops.vercel.app/blog/from-bank-statement-to-exit.md): What Goten prepares at each step of the money work on an SPV, from bank statement to exit, and what a person still decides.
+- [Every investor email, ready for a person](https://vegeta-ops.vercel.app/blog/every-investor-email.md): What Trunks prepares for each kind of email an SPV or syndicate receives, and what a person still decides.
+
+## Blog: Operations
+
+- [What an SPV is, and what it leaves you holding](https://vegeta-ops.vercel.app/blog/what-an-spv-is.md): An SPV is defined by its purpose rather than by a legal form, so the useful question is what your money turns into at each step.
+- [Bare trusts: one name on the register, many owners behind it](https://vegeta-ops.vercel.app/blog/bare-trust-nominee.md): How a UK nominee holding works, what the law treats you as owning, and the parts that are decided by the documents instead of by the label.
+- [UK nominee or Delaware partnership: start with the investor list](https://vegeta-ops.vercel.app/blog/uk-nominee-or-delaware-lp.md): For a lead deciding where to set up a vehicle: the names on your investor list, more than the location of the company, usually narrow the choice.
+- [Where an SPV's money actually is](https://vegeta-ops.vercel.app/blog/tracing-spv-cash.md): A bank balance, a ledger and a legal entitlement are three separate things. Most cash problems in a closing come from treating them as one.
+- [The closing book: what to tell a founder when they ask how much you have](https://vegeta-ops.vercel.app/blog/closing-book.md): A single total hides the only thing a founder needs to know, which is how much of the money will actually arrive and when.
+- [Following one cheque from closing to exit](https://vegeta-ops.vercel.app/blog/following-one-cheque.md): How a £12m purchase and a £22m sale turn into one investor's 1.79x, and which documents explain each step.
+- [How carry is worked out when an SPV exits](https://vegeta-ops.vercel.app/blog/carry-on-an-spv-exit.md): Carry is a percentage of profit, but the result depends on what counts as profit, what gets paid first, and which deals are counted together.
+- [The five questions SPV investors keep asking, and how to answer them before they do](https://vegeta-ops.vercel.app/blog/five-questions-spv-investors-ask.md): Most investor email after closing comes down to the same five questions, so build your reporting around answering them.
+- [DPI, RVPI and TVPI: reading the numbers on a fund statement](https://vegeta-ops.vercel.app/blog/dpi-rvpi-tvpi.md): Three ratios split a fund's reported return into money already received and value that is still only an estimate.
+- [SEIS and EIS through a syndicate: what the relief is worth and when it arrives](https://vegeta-ops.vercel.app/blog/seis-eis-through-a-syndicate.md): UK tax relief can change the worst case on an early-stage investment, but it comes off a tax bill, it depends on paperwork the investor does not control, and it can be withdrawn for three years.
+- [A second close: letting investors in after the shares have been issued](https://vegeta-ops.vercel.app/blog/second-close.md): In a UK nominee SPV a later close is a new share issue with its own date, price and paperwork, and the work is in keeping the investor schedule equal to the company's register.
+- [Investor onboarding records: what to keep, who keeps it, and when it goes](https://vegeta-ops.vercel.app/blog/investor-onboarding-records.md): Onboarding a syndicate investor leaves five kinds of record behind, and each has its own owner, its own purpose and its own end date.
+- [When an email asks you to change bank details](https://vegeta-ops.vercel.app/blog/bank-detail-change-requests.md): A request to pay a different account should never be settled from the inbox, and the UK rules that refund scam victims cover less of a syndicate's money than people assume.
+- [After the exit: paying out and closing a UK SPV](https://vegeta-ops.vercel.app/blog/winding-up-an-spv.md): Paying the last pound and ending the vehicle can take a year longer than the sale, and the steps depend on whether there is a company to close.
+- [The five records a syndicate lead should hold their own copy of](https://vegeta-ops.vercel.app/blog/keeping-your-own-records.md): Whatever system or provider runs the deal, the questions about it arrive years later and are addressed to the lead, so the answers need to sit in files the lead holds.
+- [Side letters: keeping track of what one investor was promised](https://vegeta-ops.vercel.app/blog/side-letters.md): A side letter changes the terms for one investor, and it only works if the change reaches every calculation and every message that uses those terms.
+- [SPV costs: who pays for the vehicle, and how to show it](https://vegeta-ops.vercel.app/blog/spv-costs.md): An SPV costs money to set up and keeps costing money every year until it is closed, so decide at the start who pays each cost and where the money for the later years will sit.
+- [Investor updates after closing: where each figure comes from](https://vegeta-ops.vercel.app/blog/investor-updates.md): An update is only as good as the records behind it, so before it goes out, tie every figure in it to the record it came from.
+- [Reading a capital call notice, line by line](https://vegeta-ops.vercel.app/blog/capital-call-notice.md): A capital call notice should let the investor rebuild the amount asked for from their own commitment, and every line on it is there so they can check it before they pay.
+- [One deal, from first look to investment certificate](https://vegeta-ops.vercel.app/blog/one-deal-to-certificate.md): The checkpoints between finding a company and an investor holding their certificate: who acts at each, where a deal can stop, and what comes after.
+
+## Blog: For investors
+
+- [SPV or fund: what the same £15,000 does in each](https://vegeta-ops.vercel.app/blog/spv-or-fund-for-investors.md): A side-by-side look at how one investor's money moves through a single-deal vehicle and through a fund, from signature to payout.
+- [Two and twenty, followed through a fund's whole life](https://vegeta-ops.vercel.app/blog/what-fund-fees-really-cost.md): A fund's headline terms tell you little about what investors pay or how the manager gets paid. The fee schedule and the waterfall tell you.
+- [Committing to a venture fund: the promise behind the first payment](https://vegeta-ops.vercel.app/blog/committing-to-a-venture-fund.md): A fund commitment is a promise to hand over money on demand for years, so plan for the whole figure rather than the first call.
+- [Seven ways to hold a private company, and whose name is on the register](https://vegeta-ops.vercel.app/blog/ways-to-own-a-private-company.md): The route you take decides what you own, who votes, who can sell and what it costs, even when the company underneath is the same.
+- [Before your first angel cheque: size the portfolio, not the deal](https://vegeta-ops.vercel.app/blog/before-your-first-angel-cheque.md): Angel returns are lopsided enough that the number of investments you can afford matters as much as your choice of the first one.
+- [Angel investing with a day job: three questions to clear first](https://vegeta-ops.vercel.app/blog/angel-investing-with-a-day-job.md): Your job is why founders want you and also where your conflicts come from, so sort out what you know, what you control and what you have promised before you invest.
+- [What an early-stage cheque buys: a percentage, some months and one question](https://vegeta-ops.vercel.app/blog/what-an-early-stage-cheque-buys.md): Pre-seed, seed and Series A are loose labels, so judge an early deal by your stake after dilution, the runway it pays for and what that runway will prove.
+- [Late-stage deals: from headline valuation to the cash you receive](https://vegeta-ops.vercel.app/blog/late-stage-price-to-proceeds.md): A big valuation describes one class of share at one date, so work out what your own shares would receive at several sale prices before calling a price cheap.
+- [Buying a venture stake second-hand: the price is the easy part](https://vegeta-ops.vercel.app/blog/buying-a-stake-second-hand.md): A secondary hands you someone else's position, so budget for what comes with it, and look past the discount to what you are really taking on.
+- [From IPO to distribution: why a listing day is not a payout](https://vegeta-ops.vercel.app/blog/from-ipo-to-distribution.md): Between a company listing and investors getting paid sit lock-ups, resale rules, sale decisions and the waterfall, and each can change the figure.
+- [Did it beat the market? How a public market equivalent works](https://vegeta-ops.vercel.app/blog/public-market-equivalent.md): A multiple shows that an investment made money. A public market equivalent shows whether the same cash, on the same dates, would have done better in an index.
+- [What a fund's track record can and cannot tell you](https://vegeta-ops.vercel.app/blog/reading-a-track-record.md): Past returns in venture carry real information, but only if you look at what was known when the decision was made.
+- [What a portfolio headline does not tell you](https://vegeta-ops.vercel.app/blog/portfolio-headlines.md): A large number in a press release can be true and still say little about what any investor in any fund has received.
+- [How a venture fund of funds works, from both sides of the table](https://vegeta-ops.vercel.app/blog/how-a-fund-of-funds-works.md): A fund of funds trades an extra layer of cost for selection and access, which changes the sums for its investors and the conversation for the managers it backs.
+- [Rolling funds: a subscription that adds exposure, not liquidity](https://vegeta-ops.vercel.app/blog/rolling-funds.md): A rolling fund takes money each quarter, but what you own and when you can leave work very differently from a monthly subscription.
+- [Investing with an independent sponsor: follow the fees and the carry](https://vegeta-ops.vercel.app/blog/independent-sponsor-deals.md): Independent sponsors raise equity one acquisition at a time, and the same deal can pay the sponsor three different ways.
+
+## Blog: Leads and GPs
+
+- [Raising a fund or staying deal by deal: the sums for a lead](https://vegeta-ops.vercel.app/blog/fund-or-deal-by-deal-economics.md): Fee income, carry and the long tail of vehicles work very differently in the two models. A lead should run the numbers before picking one.
+- [Running a one-person investment firm: what to settle before the first close](https://vegeta-ops.vercel.app/blog/one-person-investment-firm.md): “Solo GP” describes who makes the decisions, not who does the work, and a one-person firm stands or falls on how the rest gets done.
+- [Budget a first fund at its first close, not its target](https://vegeta-ops.vercel.app/blog/first-fund-first-close.md): A first-time fund runs on the money that has actually closed, and a smaller figure changes the budget, the portfolio and the strategy.
+- [How big must a winner be? Sizing a venture portfolio](https://vegeta-ops.vercel.app/blog/how-big-must-a-winner-be.md): A few companies produce most venture returns, so a portfolio has to be built to catch one and to own enough of it to matter.
+- [Follow-on reserves: what the next cheque has to earn](https://vegeta-ops.vercel.app/blog/follow-on-reserves.md): A follow-on should be judged at today's price, on what the new money will return, and not on how well the first cheque has done.
+- [Write an investment thesis you could lose an argument with](https://vegeta-ops.vercel.app/blog/investment-thesis.md): A thesis earns its place when it rejects companies you would otherwise have liked, and when it can later be shown to be wrong.
+- [Where your deals really come from: a sourcing log for syndicate leads](https://vegeta-ops.vercel.app/blog/deal-sourcing-log.md): A short log tells a syndicate lead which relationships produce investable deals, and where the rest fall away.
+- [Reading a venture scout agreement before your first introduction](https://vegeta-ops.vercel.app/blog/scout-agreement.md): “Scout” has no fixed legal meaning, so the agreement decides what you earn, what you may say and what you may do when the firm says no.
+- [Assessing founders with evidence instead of charm](https://vegeta-ops.vercel.app/blog/assessing-founders.md): Investors say the team matters most, but the checks that actually reveal a team are records, predictions and specific references.
+- [How to test a network-effects claim in a pitch deck](https://vegeta-ops.vercel.app/blog/network-effects-test.md): If half the users vanished tomorrow, would the rest be worse off? That question separates a network effect from ordinary growth.
+- [Investing alongside an accelerator: what the badge changes](https://vegeta-ops.vercel.app/blog/accelerator-backed-rounds.md): An accelerator's stake may be bigger than the headline, its effect on the company is hard to measure, and its rights may reach your allocation.
+- [Backing a venture studio spinout: what to check that a normal startup doesn't need](https://vegeta-ops.vercel.app/blog/venture-studio-spinouts.md): When a company is built by a studio, the questions are who owns what, who pays whom and who is really running the business.
+- [Checking a science claim you cannot judge yourself](https://vegeta-ops.vercel.app/blog/science-claim-diligence.md): A syndicate lead does not need to out-think the founder on the science. The job is to find the one claim the price rests on and pay someone to try to break it.
+- [When a portfolio company asks the SPV for more money](https://vegeta-ops.vercel.app/blog/bridge-round-spv.md): A bridge request is a new investment decision with its own arithmetic. An SPV that has already spent its money also has a practical problem to solve before it can say yes.
+- [How to test a fund administrator or system before you sign](https://vegeta-ops.vercel.app/blog/testing-a-fund-administrator.md): Sales demos show the deal that goes right, so bring the one that went wrong, then ask what would happen if you had to leave.
+- [Your own investor list, before the first deal](https://vegeta-ops.vercel.app/blog/your-own-investor-list.md): Who belongs on a syndicate lead's list, how to keep it so you can show why each message could go out, and how to read each deal for who really invests.
+
+## Blog: UK rules
+
+- [Does a UK syndicate lead need FCA permission? Three separate questions](https://vegeta-ops.vercel.app/blog/syndicate-lead-fca-permission.md): Arranging a deal, running a vehicle and sending out a deal memo each sit under different UK rules, and being clear on one tells you nothing about the others.
+- [Professional, high net worth, sophisticated: three UK labels that do different jobs](https://vegeta-ops.vercel.app/blog/professional-client-explained.md): Being able to receive a private deal memo does not make someone a professional client, and signing to become one gives up protections worth reading about first.
+- [How the UK taxes carried interest since April 2026](https://vegeta-ops.vercel.app/blog/uk-carried-interest-tax.md): UK carry now falls within income tax, and how much of it gets the lower effective rate depends on how long the investments were held.
+- [UK national security screening and the SPV](https://vegeta-ops.vercel.app/blog/nsi-act-and-spvs.md): An SPV can trigger a mandatory filing under the UK's National Security and Investment Act, and putting a nominee or a holding company in the middle does not settle the question.
+- [Companies House identity checks and the syndicate SPV](https://vegeta-ops.vercel.app/blog/companies-house-identity-verification.md): Who has to verify their identity when a syndicate's SPV or nominee is a UK company, what applies now that the transition year has ended, and what the check leaves untouched.
+- [Who may be shown a deal: UK financial promotion exemptions, person by person](https://vegeta-ops.vercel.app/blog/who-may-be-shown-a-deal.md): Whether a lead may send a deal to someone depends on who that person is, how the message reaches them and what it says, and each exemption sets its own conditions.

@@ -1,6 +1,6 @@
 # Prepare and import your CSV files
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/import-csv.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/import-csv.md
 
 Goten takes four kinds of CSV file. Most deals need only the first two: the rest of the data carries over from step to step.
 

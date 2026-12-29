@@ -6734,3 +6734,119 @@ html:not(.js) .demos .subnav {
     display: none;
   }
 }
+/* plan 51 C: the glossary, one row per term (term | definition and its article) */
+.glossary {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.glossary__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 8px 40px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 140px;
+}
+.glossary dt {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.glossary dt span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.glossary dd {
+  margin: 0;
+}
+.glossary dd p {
+  margin: 0;
+  line-height: 1.6;
+}
+.glossary .glossary__more {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.glossary__more span {
+  margin-right: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .glossary__entry {
+    grid-template-columns: 1fr;
+  }
+}
+/* plan 51 B: the checkpoints of one deal, drawn as a numbered row that links to each section */
+.article .checkpoints {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 36px 0 44px;
+  padding: 0;
+  list-style: none;
+  counter-reset: checkpoint;
+  border-top: 1px solid var(--line);
+}
+.article .checkpoints li {
+  position: relative;
+  margin: 0;
+  padding: 16px 28px 18px 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: checkpoint;
+}
+.article .checkpoints li::before {
+  content: counter(checkpoint, decimal-leading-zero);
+  content: counter(checkpoint, decimal-leading-zero) / '';
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.article .checkpoints li:not(:nth-child(4n)):not(:last-child)::after {
+  content: '→';
+  content: '→' / '';
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.article .checkpoints a {
+  display: block;
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.article .checkpoints a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article .checkpoints__who {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.article .checkpoints__module {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 760px) {
+  .article .checkpoints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .article .checkpoints li:not(:nth-child(4n)):not(:last-child)::after {
+    content: none;
+  }
+}

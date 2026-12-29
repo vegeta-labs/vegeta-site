@@ -1,6 +1,6 @@
 # Trunks — Operations Inbox: run and build (administrator documentation)
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/README.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/README.md
 
 Trunks is the Operations Inbox product in Vegeta, software for SPV and syndicate operations teams. It is an open-source, self-hosted, **read-only** email agent for investment-operations inboxes. For each
 inbound email it:

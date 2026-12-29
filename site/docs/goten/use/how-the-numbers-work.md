@@ -1,6 +1,6 @@
 # How the numbers work
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/how-the-numbers-work.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/how-the-numbers-work.md
 
 These are the rules Goten uses, in plain language. The examples come from the built-in sample, the Senzu Labs round.
 

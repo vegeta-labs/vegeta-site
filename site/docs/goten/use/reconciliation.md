@@ -1,6 +1,6 @@
 # Reconciliation: match receipts and chase the rest
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/reconciliation.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/reconciliation.md
 
 Reconciliation compares your bank statement with your investor list, so you know who has paid, who is short and which receipts are not part of the deal.
 

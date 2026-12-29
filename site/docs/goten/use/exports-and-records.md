@@ -1,6 +1,6 @@
 # Exports, the activity log and where your data is stored
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/exports-and-records.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/exports-and-records.md
 
 ## Exports
 

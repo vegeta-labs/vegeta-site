@@ -976,6 +976,75 @@
       "updated": "27 November 2026"
     },
     {
+      "slug": "one-deal-to-certificate",
+      "category": "1-operations",
+      "hero": {
+        "art": "E58_eight_cards_one_string_v3",
+        "top": 130,
+        "card": 200,
+        "scene": "The blue four-armed lead pins the eighth of a row of cards joined by one string, a single folder held to its chest.",
+        "panel": {
+          "title": "Eight checkpoints"
+        }
+      },
+      "figures": [
+        {
+          "alt": "A reviewer sends the deal back to the lead.",
+          "art": "F120_sent_back_through_the_glass",
+          "before": "4. Decide who may be shown it",
+          "full": true,
+          "panel": {
+            "title": "Set up the deal and pass review",
+            "rows": [
+              ["Sent back", "Nothing goes to investors"],
+              ["Approved", "30 days for the lead to confirm"],
+              ["Not confirmed", "Back to draft"]
+            ]
+          }
+        },
+        {
+          "alt": "A payment with no reference is set apart until a person decides.",
+          "art": "F121_payment_with_no_reference",
+          "before": "7. Close",
+          "full": true,
+          "panel": {
+            "title": "A payment with no reference",
+            "rows": [
+              ["Full reference", "Booked to that investor"],
+              ["No reference", "Suggestions with reasons"],
+              ["Until a person decides", "Booked to nobody"]
+            ]
+          }
+        },
+        {
+          "alt": "Goku keeps his own copy of his documents.",
+          "art": "F122_goku_files_his_own",
+          "before": "After the certificate",
+          "full": true,
+          "panel": {
+            "title": "Goku's page",
+            "rows": [
+              ["Final investment", "£10,000"],
+              ["Shares", "6,666.666666 at £1.50"],
+              ["SEIS or EIS", "His certificate comes later"]
+            ]
+          }
+        }
+      ],
+      "checkpoints": [
+        ["The lead", ""],
+        ["The lead and the company", ""],
+        ["The lead, then a reviewer", "Bulma"],
+        ["The lead", ""],
+        ["Each investor, with a reviewer", "Bulma"],
+        ["The operator", "Goten · Trunks"],
+        ["Lead, reviewers and operator", "Bulma · Goten"],
+        ["The operator", "Bulma"]
+      ],
+      "next": ["tracing-spv-cash", "closing-book"],
+      "updated": "24 December 2026"
+    },
+    {
       "slug": "spv-or-fund-for-investors",
       "category": "2-investors",
       "hero": {
@@ -2399,6 +2468,51 @@
         }
       ],
       "next": ["tracing-spv-cash", "one-person-investment-firm"]
+    },
+    {
+      "slug": "your-own-investor-list",
+      "category": "3-leads",
+      "hero": {
+        "art": "E57_said_and_paid",
+        "top": 30,
+        "card": 150,
+        "scene": "The green checker holds a clipboard with a long list in one hand and a tray with a few coins in the other, one eye on each.",
+        "panel": {
+          "title": "Committed £55,000, invested £45,000"
+        }
+      },
+      "figures": [
+        {
+          "alt": "When each person's statement was signed.",
+          "art": "F118_date_on_the_card",
+          "before": "What each kind of investor needs",
+          "full": true,
+          "panel": {
+            "title": "Why each person is on the list",
+            "rows": [
+              ["Goku, high net worth", "Signed 14 Sep 2026"],
+              ["Krillin, high net worth", "Signed 31 Oct 2026"],
+              ["No statement yet", "Ask, do not send"]
+            ]
+          }
+        },
+        {
+          "alt": "Three investors paid in full; one paid part.",
+          "art": "F119_four_purses",
+          "before": "When the list is enough",
+          "full": true,
+          "panel": {
+            "title": "What each person did",
+            "rows": [
+              ["Goku, Krillin, Tien", "Paid in full"],
+              ["Yamcha", "£15,300 of £25,500"],
+              ["Said yes", "Four out of four"]
+            ]
+          }
+        }
+      ],
+      "next": ["who-may-be-shown-a-deal", "deal-sourcing-log"],
+      "updated": "24 December 2026"
     },
     {
       "slug": "syndicate-lead-fca-permission",

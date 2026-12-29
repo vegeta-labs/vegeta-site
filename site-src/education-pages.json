@@ -192,6 +192,17 @@
       "A call of £100,000 split equally three ways, one penny short. £100,000 across three equal commitments. Each investor £33,333.33. In total £99,999.99. Short 1p."
     ]
   },
+  "one-deal-to-certificate": {
+    "title": "One deal, from first look to investment certificate",
+    "summary": "The checkpoints between finding a company and an investor holding their certificate: who acts at each, where a deal can stop, and what comes after.",
+    "digest": "99c5eb7aed3a6f5c52f60b40f9193154eeae3aaadcae2708015ff2b885b3881b",
+    "labels": [
+      "The blue four-armed lead pins the eighth of a row of cards joined by one string, a single folder held to its chest. Eight checkpoints.",
+      "A reviewer sends the deal back to the lead. Set up the deal and pass review. Sent back: Nothing goes to investors. Approved: 30 days for the lead to confirm. Not confirmed: Back to draft.",
+      "A payment with no reference is set apart until a person decides. A payment with no reference. Full reference: Booked to that investor. No reference: Suggestions with reasons. Until a person decides: Booked to nobody.",
+      "Goku keeps his own copy of his documents. Goku's page. Final investment: £10,000. Shares: 6,666.666666 at £1.50. SEIS or EIS: His certificate comes later."
+    ]
+  },
   "spv-or-fund-for-investors": {
     "title": "SPV or fund: what the same £15,000 does in each",
     "summary": "A side-by-side look at how one investor's money moves through a single-deal vehicle and through a fund, from signature to payout.",
@@ -502,6 +513,16 @@
       "At a polished showroom counter the blue lead presents a gleaming spotlit box, as the green checker sets down a battered string-tied bundle beside it, under a wall board of figures. Bring the deal that went wrong.",
       "The answer to compare the supplier against. Your own answer, worked out first. Proceeds after costs: £178,500. Carry at 20%: £26,700. Left for investors: £151,800. Goku's share: £33,733.33.",
       "What a successor needs in the handover pack. What the pack must hold. Transaction history, bank evidence. Investor records, signed documents. The calculation method. Reconciliations."
+    ]
+  },
+  "your-own-investor-list": {
+    "title": "Your own investor list, before the first deal",
+    "summary": "Who belongs on a syndicate lead's list, how to keep it so you can show why each message could go out, and how to read each deal for who really invests.",
+    "digest": "b13f9810c70ebc09af31089d3c730f9ece957241547f9acb9fc711a9108d8f5a",
+    "labels": [
+      "The green checker holds a clipboard with a long list in one hand and a tray with a few coins in the other, one eye on each. Committed £55,000, invested £45,000.",
+      "When each person's statement was signed. Why each person is on the list. Goku, high net worth: Signed 14 Sep 2026. Krillin, high net worth: Signed 31 Oct 2026. No statement yet: Ask, do not send.",
+      "Three investors paid in full; one paid part. What each person did. Goku, Krillin, Tien: Paid in full. Yamcha: £15,300 of £25,500. Said yes: Four out of four."
     ]
   },
   "syndicate-lead-fca-permission": {

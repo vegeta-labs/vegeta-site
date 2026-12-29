@@ -99,7 +99,7 @@ export function renderExplore({
     if (e.keys !== undefined && !/^[A-Za-z0-9 ]+$/.test(e.keys)) problems.push(`${id}: keys are plain words`)
     // an article's section headings with their ids (plan 44 rethink: an AI answer can point at the section that answers)
     let heads = []
-    if (!e.title && !e.form && /^\/blog\/[a-z0-9-]+\/$/.test(url) && !/^\/blog\/(operations|investors|leads|uk-rules)\/$/.test(url)) {
+    if (!e.title && !e.form && /^\/blog\/[a-z0-9-]+\/$/.test(url) && !/^\/blog\/(operations|investors|leads|uk-rules|glossary)\/$/.test(url)) {
       const body = /<article class="article">([\s\S]*)<\/article>/.exec(readFileSync(fileOf(site, url), 'utf8'))?.[1] ?? ''
       heads = [...body.matchAll(/<h2 id="([a-z0-9-]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], words(m[2]).replace(/"/g, '')]) // no straight quotes: Prettier would switch the attribute to single quotes
       if (!heads.length) problems.push(`${id}: ${url} has no section headings with ids`)

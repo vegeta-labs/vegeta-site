@@ -1,12 +1,12 @@
 # Verification
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/build/verification.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/build/verification.md
 
 Goten's calculations are checked in several independent ways. All the commands below run from the repository root after `npm install`. CI on the public repository runs everything except the benchmarks on every pull request and on every push to `main` and `release`; the full mutation run is a separate weekly job.
 
 The counts each check reports grow as tests are added. The figures for the current release are at the end of its entry in the [release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md); the output of each command should match them on that release's own commit; later commits may have more.
 
-The [test plan](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/04_TEST_PLAN.md) lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.
+The [test plan](https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/04_TEST_PLAN.md) lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.
 
 ## Quick checks
 
@@ -36,7 +36,7 @@ Runs the unit tests and then `scripts/check-coverage.mjs`, which reads the JSON 
 
 ## The independent oracle
 
-`scripts/oracle/` is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in [SCHEMA](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/scripts/oracle/SCHEMA.md).
+`scripts/oracle/` is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in [SCHEMA](https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/scripts/oracle/SCHEMA.md).
 
 ```bash
 npm run oracle:selfcheck

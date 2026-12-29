@@ -1,6 +1,6 @@
 # Walk the sample deal
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/getting-started.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/getting-started.md
 
 Go through all three steps with the built-in Senzu Labs round. It has 4 investors and 8 bank lines, in pounds.
 

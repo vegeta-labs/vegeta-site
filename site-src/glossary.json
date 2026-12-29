@@ -1,0 +1,419 @@
+{
+  "_note": "Plan 51 C: the glossary page /blog/glossary/, built by scripts/build-education.mjs. Only terms an article explains; each definition says only what that article says, rechecked against the sources listed. checked = the date the whole page was checked.",
+  "checked": "2026-12-24",
+  "title": "Glossary",
+  "line": "The terms our articles use, each with the article that explains it.",
+  "terms": [
+    {
+      "term": "Bare trust",
+      "definition": "A trust in which the trustee holds the assets in its name as legal owner while the beneficiary has the right to all of the capital and income; for UK capital gains tax the assets are treated as the beneficiary's.",
+      "where": "UK",
+      "structure": "Nominee SPV",
+      "article": "bare-trust-nominee",
+      "anchor": "two-kinds-of-ownership",
+      "sources": ["https://www.gov.uk/trusts-taxes/types-of-trust", "https://www.legislation.gov.uk/ukpga/1992/12/section/60"]
+    },
+    {
+      "term": "Capital call",
+      "aka": "Drawdown",
+      "definition": "A fund's request for part of an investor's commitment, which the manager draws in instalments as investments and costs come up; in a deal-by-deal SPV investors usually pay once before closing, so the payment instructions are in effect the only call.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "capital-call-notice",
+      "anchor": "why-a-fund-sends-notices-at-all",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "Carried interest",
+      "aka": "Carry",
+      "definition": "The lead's or manager's share of the profit on an investment; the rate alone does not settle the amount, because the documents decide what counts as profit, what is paid back to investors first and whether deals are counted together.",
+      "where": "General",
+      "article": "carry-on-an-spv-exit",
+      "anchor": "",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "Catch-up (carry)",
+      "definition": "After investors have reached the hurdle, the term that sends returns above it to the lead until the lead holds the agreed share of all profit paid so far; with a full catch-up, a hurdle changes the order of payment on a good exit but not the amount.",
+      "where": "General",
+      "article": "carry-on-an-spv-exit",
+      "anchor": "hurdles-and-catch-up",
+      "sources": []
+    },
+    {
+      "term": "Catch-up (later close)",
+      "definition": "The extra amount a fund asks of an investor who joins at a later close: their share of the calls already made, often with an amount that works like interest, so that early and late investors end up level.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "capital-call-notice",
+      "anchor": "investors-who-joined-later",
+      "sources": []
+    },
+    {
+      "term": "Certified sophisticated investor",
+      "definition": "Under article 50 of the Financial Promotion Order, an investor who holds a certificate signed by an authorised firm within the last three years saying they understand the risks of a kind of investment, and who has also signed a statement within the last 12 months.",
+      "where": "UK",
+      "article": "who-may-be-shown-a-deal",
+      "anchor": "two-more-routes",
+      "sources": ["https://www.legislation.gov.uk/uksi/2005/1529/article/50"]
+    },
+    {
+      "term": "Clawback",
+      "definition": "A manager's promise to repay at the end any carry received beyond what is due, which matters where carry is paid deal by deal before later losses are known; it is only as good as the manager's ability to pay.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "carry-on-an-spv-exit",
+      "anchor": "whether-losses-elsewhere-count",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "Collective investment scheme",
+      "definition": "Under section 235 of the Financial Services and Markets Act 2000, arrangements in which participants share in the profits or income from property without day-to-day control of its management, and either their contributions and profits are pooled or the property is managed as a whole by an operator; calling a vehicle an SPV or a bare trust does not answer the question.",
+      "where": "UK",
+      "article": "syndicate-lead-fca-permission",
+      "anchor": "question-two-is-the-vehicle-a-collective-investment-scheme",
+      "sources": ["https://www.legislation.gov.uk/ukpga/2000/8/section/235"]
+    },
+    {
+      "term": "Customer due diligence",
+      "definition": "The checks the UK Money Laundering Regulations 2017 require of a relevant person, such as a regulated nominee firm: identifying each investor, verifying their identity and assessing the purpose and intended nature of the relationship.",
+      "where": "UK",
+      "article": "investor-onboarding-records",
+      "anchor": "who-the-money-laundering-regulations-apply-to",
+      "sources": ["https://www.legislation.gov.uk/uksi/2017/692/regulation/28"]
+    },
+    {
+      "term": "DPI",
+      "definition": "Distributions to paid-in: the value of what an investor has received back, which can include shares and other in-kind distributions as well as cash, divided by what they have actually paid in; distributions already made stay counted, so DPI does not fall unless more capital is paid in.",
+      "where": "General",
+      "article": "dpi-rvpi-tvpi",
+      "anchor": "the-three-ratios",
+      "sources": ["https://ilpa.org/wp-content/uploads/2025/04/ILPA-Performance-Template-Definitions-Granular-Methodology-v1.1.pdf"]
+    },
+    {
+      "term": "EIS",
+      "definition": "The Enterprise Investment Scheme: a UK scheme that gives individuals Income Tax relief, set against tax they owe, on new shares they subscribe for in a qualifying company, subject to conditions that run for at least three years; shares held through a nominee can qualify, shares held through a partnership cannot.",
+      "where": "UK",
+      "article": "seis-eis-through-a-syndicate",
+      "anchor": "the-relief-reduces-tax-you-already-owe",
+      "sources": [
+        "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors",
+        "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm16040"
+      ]
+    },
+    {
+      "term": "Escrow",
+      "definition": "Part of a sale price that is not paid out at completion but kept in escrow for a set period, for example in case the buyer makes a claim under the sale agreement; investors receive it, if it is released, in a later payment.",
+      "where": "General",
+      "article": "winding-up-an-spv",
+      "anchor": "the-last-distribution-is-rarely-the-first-one",
+      "sources": []
+    },
+    {
+      "term": "Feeder",
+      "definition": "A vehicle that pools investors' money to reach one named fund, in whose register it appears as the limited partner; unlike a fund of funds it does not select a portfolio of funds.",
+      "where": "General",
+      "article": "how-a-fund-of-funds-works",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "Financial promotion",
+      "definition": "In the UK, a message sent in the course of business that invites or encourages someone to invest; it may only be made by an authorised person, with an authorised person's approval, or under an exemption.",
+      "where": "UK",
+      "article": "who-may-be-shown-a-deal",
+      "anchor": "",
+      "sources": ["https://www.legislation.gov.uk/ukpga/2000/8/section/21"]
+    },
+    {
+      "term": "First close",
+      "definition": "The first closing of a fund's raise; the amount committed by then is what the manager actually has to run the fund on, and fundraising usually continues to later closes.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "first-fund-first-close",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "Follow-on reserves",
+      "definition": "Capital a fund holds back to invest again in companies it already backs when they raise later rounds; a single-deal SPV usually has none, so a follow-on needs new commitments or a new vehicle.",
+      "where": "General",
+      "article": "follow-on-reserves",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "Fund of funds",
+      "definition": "A fund that raises money and commits it to other funds rather than to companies, so its investors pay an extra layer of fees and carry in return for selection and access.",
+      "where": "General",
+      "article": "how-a-fund-of-funds-works",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "High net worth individual",
+      "definition": "Under article 48 of the UK Financial Promotion Order, an individual who has signed the prescribed high net worth statement, which sets income and net asset conditions, within the 12 months ending on the day of the communication, so that an unauthorised person may send them promotions of certain unlisted investments with the required warnings.",
+      "where": "UK",
+      "article": "syndicate-lead-fca-permission",
+      "anchor": "question-three-who-can-you-send-the-memo-to",
+      "sources": ["https://www.legislation.gov.uk/uksi/2005/1529/article/48"]
+    },
+    {
+      "term": "Hurdle",
+      "aka": "Preferred return",
+      "definition": "A set return that investors must receive before the lead or manager takes any carry; its rate, compounding and start date come from the documents.",
+      "where": "General",
+      "article": "carry-on-an-spv-exit",
+      "anchor": "hurdles-and-catch-up",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "IRR",
+      "definition": "Internal rate of return: an annual rate of return that, unlike DPI, RVPI and TVPI, takes account of when money went in and came out; it needs reading with the multiples, since a high early IRR can rest on very little money returned.",
+      "where": "General",
+      "article": "dpi-rvpi-tvpi",
+      "anchor": "multiples-ignore-time",
+      "sources": []
+    },
+    {
+      "term": "Limited partner",
+      "definition": "An investor in a limited partnership fund, holding an interest in the partnership and often a duty to fund future calls; under Delaware law a buyer of that interest becomes a limited partner only as the agreement provides or with the consent of all partners.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "buying-a-stake-second-hand",
+      "anchor": "two-different-purchases",
+      "sources": ["https://delcode.delaware.gov/title6/c017/sc07/index.html"]
+    },
+    {
+      "term": "Limited partnership",
+      "definition": "A partnership used for funds and some SPVs, in which the partnership holds the investments and each investor holds an interest in the partnership, owning a proportion of all its assets rather than particular shares; for that reason UK EIS and SEIS relief does not look through it.",
+      "where": "General",
+      "article": "uk-nominee-or-delaware-lp",
+      "anchor": "what-each-form-gives-an-investor",
+      "sources": ["https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm16040"],
+      "structure": "Fund"
+    },
+    {
+      "term": "Management fee",
+      "definition": "A yearly fee a fund manager charges as a percentage of a base, such as commitments or the cost of investments still held, and is paid whether or not the fund makes money; it is separate from carry, which is a share of profit.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "what-fund-fees-really-cost",
+      "anchor": "two-kinds-of-money-for-two-different-purposes",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "Members' voluntary liquidation",
+      "definition": "A way to close a solvent UK company: the directors declare that it can pay its debts in full within a stated period of no more than 12 months, the shareholders pass a winding-up resolution and an authorised insolvency practitioner is appointed as liquidator.",
+      "where": "UK",
+      "structure": "Company SPV",
+      "article": "winding-up-an-spv",
+      "anchor": "shape-two-the-spv-is-a-company",
+      "sources": ["https://www.legislation.gov.uk/ukpga/1986/45/section/89", "https://www.legislation.gov.uk/ukpga/1986/45/section/90"]
+    },
+    {
+      "term": "Most favoured nation clause",
+      "aka": "MFN",
+      "definition": "A promise, usually in a side letter, that if another investor who meets the clause's own test (for example, investing the same or less) gets better terms, the holder gets them too; its wording and carve-outs decide how far it reaches.",
+      "where": "General",
+      "article": "side-letters",
+      "anchor": "promises-about-other-investors",
+      "sources": []
+    },
+    {
+      "term": "Nominee",
+      "definition": "The person or company that holds shares in its own name for investors, so the company's register shows one holder while the nominee's records show who owns what; HMRC notes that bare trustees are often called nominees, but the nominee is the holder and the bare trust is the arrangement that gives investors the value.",
+      "where": "UK",
+      "structure": "Nominee SPV",
+      "article": "bare-trust-nominee",
+      "anchor": "two-kinds-of-ownership",
+      "sources": ["https://www.gov.uk/hmrc-internal-manuals/trust-registration-service-manual/trsm10030"]
+    },
+    {
+      "term": "Person with significant control",
+      "aka": "PSC",
+      "definition": "Broadly, someone who holds more than 25% of a UK company's shares or voting rights, can appoint or remove a majority of its directors, or otherwise has significant influence or control; PSCs must verify their identity with Companies House, and a share held by a nominee counts as held by the person behind it.",
+      "where": "UK",
+      "article": "companies-house-identity-verification",
+      "anchor": "who-has-to-verify",
+      "sources": ["https://www.gov.uk/guidance/people-with-significant-control-pscs"]
+    },
+    {
+      "term": "Post-money valuation",
+      "definition": "A company's value after a round, equal to the pre-money valuation plus the new money raised; a new investor's percentage is their investment divided by it.",
+      "where": "General",
+      "article": "what-an-spv-is",
+      "anchor": "following-the-money-through-one-deal",
+      "sources": []
+    },
+    {
+      "term": "Pre-money valuation",
+      "definition": "A company's value before the new money in a round; adding the amount raised gives the post-money valuation.",
+      "where": "General",
+      "article": "what-an-spv-is",
+      "anchor": "following-the-money-through-one-deal",
+      "sources": []
+    },
+    {
+      "term": "Pro rata right",
+      "aka": "Pro-rata participation right",
+      "definition": "A right to buy into a company's later rounds so as to keep one's percentage ownership; it is negotiated holder by holder, and where investors come in through an SPV the SPV, not each investor, holds it.",
+      "where": "General",
+      "article": "accelerator-backed-rounds",
+      "anchor": "rights-that-reach-your-allocation",
+      "sources": []
+    },
+    {
+      "term": "Professional client",
+      "definition": "Under chapter 3 of the FCA's Conduct of Business Sourcebook, a client a regulated firm may treat with fewer protections than a retail client: per se professionals such as banks and funds qualify by what they are, while an individual can only become an elective professional client, after the firm's own assessment and a written warning. It answers a different question from the high net worth and sophisticated investor statements, which decide who may be sent a promotion.",
+      "where": "UK",
+      "article": "professional-client-explained",
+      "anchor": "two-ways-to-be-professional",
+      "sources": ["https://handbook.fca.org.uk/handbook/cobs3"]
+    },
+    {
+      "term": "Public market equivalent",
+      "aka": "PME",
+      "definition": "A comparison that runs an investment's actual cash flows, on their actual dates, through a public market index; in the Kaplan-Schoar version a result above 1 means the investment did better than the index on that measure.",
+      "where": "General",
+      "article": "public-market-equivalent",
+      "anchor": "the-kaplan-schoar-calculation",
+      "sources": ["https://www.nber.org/papers/w9807"]
+    },
+    {
+      "term": "Recallable distribution",
+      "definition": "A distribution that the fund's agreement lets it add back to the investor's undrawn commitment and call again.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "committing-to-a-venture-fund",
+      "anchor": "a-commitment-on-a-timeline",
+      "sources": ["https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"]
+    },
+    {
+      "term": "Reconciliation",
+      "definition": "Comparing the bank account with the ledger of who is entitled to what, line by line against named investors, and explaining every difference before money moves on.",
+      "where": "General",
+      "article": "tracing-spv-cash",
+      "anchor": "a-shortfall-made-of-three-separate-problems",
+      "sources": []
+    },
+    {
+      "term": "Rolling fund",
+      "definition": "A series of quarterly funds sold as a continuing subscription, in which an investor takes part only in the investments made by the quarterly funds they join.",
+      "where": "US",
+      "article": "rolling-funds",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "RVPI",
+      "definition": "Residual value to paid-in: the estimated value of what is still held divided by what the investor has paid in; it rests on valuations, not cash received.",
+      "where": "General",
+      "article": "dpi-rvpi-tvpi",
+      "anchor": "the-three-ratios",
+      "sources": ["https://ilpa.org/wp-content/uploads/2025/04/ILPA-Performance-Template-Definitions-Granular-Methodology-v1.1.pdf"]
+    },
+    {
+      "term": "SAFE",
+      "definition": "Simple agreement for future equity: a right to shares later rather than shares now; under Y Combinator's post-money form the starting percentage at the cap is the investment divided by the post-money cap, and later priced rounds still dilute it.",
+      "where": "US",
+      "structure": "US companies",
+      "article": "before-your-first-angel-cheque",
+      "anchor": "read-one-document-of-each-kind",
+      "sources": ["https://www.ycombinator.com/safe"]
+    },
+    {
+      "term": "Scout",
+      "definition": "A person who introduces companies to a venture firm, or in some arrangements invests the firm's money within a set budget; the word has no fixed legal meaning, so the scout agreement decides what they earn and may do.",
+      "where": "General",
+      "article": "scout-agreement",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "Second close",
+      "definition": "In a deal-by-deal nominee SPV, letting investors in after the first shares have been issued: the company issues more shares to the same nominee, held for the new investors, and for SEIS or EIS this is a separate share issue with its own dates.",
+      "where": "UK",
+      "structure": "Nominee SPV",
+      "article": "second-close",
+      "anchor": "what-a-second-close-is-here",
+      "sources": ["https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"]
+    },
+    {
+      "term": "Secondary",
+      "definition": "A sale of an existing stake between holders, in which the company or fund receives nothing and the buyer steps into the seller's place.",
+      "where": "General",
+      "article": "buying-a-stake-second-hand",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "SEIS",
+      "definition": "The Seed Enterprise Investment Scheme: the UK scheme for the earliest companies, with tighter limits than EIS on the company's size, age and money raised and a higher rate of Income Tax relief; investors claim only once the company has obtained a compliance certificate (SEIS3) for them.",
+      "where": "UK",
+      "article": "seis-eis-through-a-syndicate",
+      "anchor": "the-company-s-situation-decides-the-scheme",
+      "sources": ["https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"]
+    },
+    {
+      "term": "Self-certified sophisticated investor",
+      "definition": "Under article 50A of the UK Financial Promotion Order, an individual who has signed the prescribed statement within the 12 months ending on the day of the communication, saying they meet one of its conditions, so that an unauthorised person may send them promotions of certain unlisted investments with the required warnings.",
+      "where": "UK",
+      "article": "syndicate-lead-fca-permission",
+      "anchor": "question-three-who-can-you-send-the-memo-to",
+      "sources": ["https://www.legislation.gov.uk/uksi/2005/1529/article/50A", "https://www.legislation.gov.uk/uksi/2024/301/made"]
+    },
+    {
+      "term": "Side letter",
+      "definition": "A separate agreement with one investor that adds to or changes the main documents for that investor, typically on fees or carry, information, rights or promises about other investors' terms.",
+      "where": "General",
+      "article": "side-letters",
+      "anchor": "what-a-side-letter-is",
+      "sources": []
+    },
+    {
+      "term": "SPV",
+      "aka": "Special purpose vehicle",
+      "definition": "Special purpose vehicle: a structure set up for one transaction and ring-fenced from everything else; the label says nothing about its legal form, which for a syndicate deal may be a limited company, a nominee holding shares on bare trust or a limited partnership.",
+      "where": "General",
+      "article": "what-an-spv-is",
+      "anchor": "",
+      "sources": []
+    },
+    {
+      "term": "Stamp duty on shares",
+      "definition": "UK tax on buying existing shares, usually 0.5% where they are transferred by stock transfer form for more than £1,000, with Stamp Duty Reserve Tax applying to electronic purchases.",
+      "where": "UK",
+      "article": "buying-a-stake-second-hand",
+      "anchor": "tax-at-closing",
+      "sources": ["https://www.gov.uk/tax-buy-shares"]
+    },
+    {
+      "term": "TVPI",
+      "definition": "Total value to paid-in: distributions plus the estimated value still held, divided by what the investor has paid in; it equals DPI plus RVPI when they share a date and basis, and like them ignores how long the money took.",
+      "where": "General",
+      "article": "dpi-rvpi-tvpi",
+      "anchor": "the-three-ratios",
+      "sources": ["https://ilpa.org/wp-content/uploads/2025/04/ILPA-Performance-Template-Definitions-Granular-Methodology-v1.1.pdf"]
+    },
+    {
+      "term": "Undrawn commitment",
+      "definition": "The part of an investor's commitment to a fund that has not yet been called; it stays a live obligation until the fund's documents say otherwise.",
+      "where": "General",
+      "structure": "Fund",
+      "article": "committing-to-a-venture-fund",
+      "anchor": "what-you-have-promised",
+      "sources": []
+    },
+    {
+      "term": "Voluntary strike-off",
+      "aka": "Striking off",
+      "definition": "A way to close a UK company in which the directors apply to the registrar, a notice is published in the Gazette, and after two months the company may be struck off the register and is dissolved when a second notice appears.",
+      "where": "UK",
+      "structure": "Company SPV",
+      "article": "winding-up-an-spv",
+      "anchor": "shape-two-the-spv-is-a-company",
+      "sources": ["https://www.legislation.gov.uk/ukpga/2006/46/section/1003"]
+    }
+  ]
+}

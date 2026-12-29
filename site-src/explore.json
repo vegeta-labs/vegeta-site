@@ -76,6 +76,10 @@
     "cat-uk-rules": {
       "url": "/blog/uk-rules/"
     },
+    "glossary": {
+      "url": "/blog/glossary/",
+      "keys": "glossary terms definitions jargon meaning SPV carry hurdle nominee bare trust DPI TVPI SEIS EIS"
+    },
     "from-deal-to-payment": {
       "url": "/blog/from-deal-to-payment/"
     },
@@ -273,6 +277,14 @@
     "who-may-be-shown-a-deal": {
       "url": "/blog/who-may-be-shown-a-deal/",
       "keys": "high net worth sophisticated self certified professional investor exemption financial promotion"
+    },
+    "your-own-investor-list": {
+      "url": "/blog/your-own-investor-list/",
+      "keys": "investor list contacts network first deal angels family offices email consent statement"
+    },
+    "one-deal-to-certificate": {
+      "url": "/blog/one-deal-to-certificate/",
+      "keys": "deal lifecycle start to finish checkpoints steps timeline close certificate"
     }
   },
   "modules": [
@@ -311,7 +323,7 @@
       ]
     }
   ],
-  "project": ["home", "faq", "blog", "docs", "demos", "changelog", "policy", "feedback"],
+  "project": ["home", "faq", "blog", "glossary", "docs", "demos", "changelog", "policy", "feedback"],
   "roles": [
     {
       "id": "lead",

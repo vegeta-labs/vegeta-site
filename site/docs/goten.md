@@ -1,6 +1,6 @@
 # Use Goten
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/README.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/README.md
 
 Goten is the deal calculations module of Vegeta. It takes one SPV or syndicate deal through three steps in your browser: payment reconciliation, closing allocation and exit distribution.
 

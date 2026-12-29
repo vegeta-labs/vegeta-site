@@ -1,6 +1,6 @@
 # Closing allocation
 
-> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/use/closing-allocation.md
+> Goten v1.6.0. Source: https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/use/closing-allocation.md
 
 The allocation works out what each investor invests, pays in fees and gets back, what is wired to the company, and whether the deal can close.
 
@@ -69,7 +69,7 @@ Choose **Equity (shares)**, **Convertible (no shares yet)** or **Fund units (no 
 
 Another tool, such as Bulma, can send the allocation as a file. Under **Allocation hand-off (JSON)**, choose the file with **Import hand-off request**. It replaces every allocation input: investors, fees, minimum, share price, cap, instrument and platform fee. The page then lists what the request sent, including anyone **Not in this allocation**. Refunds outside the allocation, such as over-payments or money from people not in it, are not part of the request or the result: the sending tool keeps track of them.
 
-Click **Export result** to save the result file for the same request, and give it back to the tool that sent it. **Export result** works even when the deal cannot close: the file then gives only the reasons and the investors concerned, so the sender knows what to fix. An allocation imported from a request is not tied to reconciliation: it does not go out of date when reconciliation changes, and **Change who pays a fee** is not available for it. If you change any allocation input or the currency after the import, the export is disabled, because the sender only accepts a result for the inputs it sent: import the request again. A request that cannot be read, has an unknown field, or is in a different currency from the deal is refused, with the reasons, and **Nothing was imported**. The file is read and written on your computer only; nothing is sent anywhere. The format is in [docs/formats/allocation-handoff-v1.md](https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/formats/allocation-handoff-v1.md).
+Click **Export result** to save the result file for the same request, and give it back to the tool that sent it. **Export result** works even when the deal cannot close: the file then gives only the reasons and the investors concerned, so the sender knows what to fix. An allocation imported from a request is not tied to reconciliation: it does not go out of date when reconciliation changes, and **Change who pays a fee** is not available for it. If you change any allocation input or the currency after the import, the export is disabled, because the sender only accepts a result for the inputs it sent: import the request again. A request that cannot be read, has an unknown field, or is in a different currency from the deal is refused, with the reasons, and **Nothing was imported**. The file is read and written on your computer only; nothing is sent anywhere. The format is in [docs/formats/allocation-handoff-v1.md](https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/formats/allocation-handoff-v1.md).
 
 ## What you should see
 

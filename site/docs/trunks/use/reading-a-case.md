@@ -1,6 +1,6 @@
 # Read a case
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/use/reading-a-case.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/use/reading-a-case.md
 
 Each inbound email becomes one case. Read it in this order: what the email says, what kind of email Trunks thinks it is, the facts it pulled out, who and what it linked it to, and why it rated the risk as it did.
 

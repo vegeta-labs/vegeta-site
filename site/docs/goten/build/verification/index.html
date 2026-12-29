@@ -175,7 +175,7 @@
           <div class="docs__body" id="text" tabindex="-1">
 <p>Goten&#39;s calculations are checked in several independent ways. All the commands below run from the repository root after <code>npm install</code>. CI on the public repository runs everything except the benchmarks on every pull request and on every push to <code>main</code> and <code>release</code>; the full mutation run is a separate weekly job.</p>
 <p>The counts each check reports grow as tests are added. The figures for the current release are at the end of its entry in the <a href="/docs/goten/release-notes/">release notes</a>; the output of each command should match them on that release&#39;s own commit; later commits may have more.</p>
-<p>The <a href="https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/docs/en/04_TEST_PLAN.md">test plan</a> lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.</p>
+<p>The <a href="https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/docs/en/04_TEST_PLAN.md">test plan</a> lists every case with a hand-worked sample deal. The commands read the test IDs in test names and report by them.</p>
 <h2 id="quick-checks">Quick checks<a class="docs__anchor" href="#quick-checks" aria-label="Link to this section">#</a></h2>
 <pre tabindex="0"><code>npm run typecheck
 npm run lint
@@ -188,7 +188,7 @@ npm run check:tokens</code></pre>
 <pre tabindex="0"><code>npm run coverage:check</code></pre>
 <p>Runs the unit tests and then <code>scripts/check-coverage.mjs</code>, which reads the JSON report and fails unless every case due at the current milestone actually ran and passed. It does not search the source text. The current milestone is in <code>docs/milestone.txt</code>. It prints a line such as <code>milestone M6: N cases due, N passed</code>, where the two numbers must be equal.</p>
 <h2 id="the-independent-oracle">The independent oracle<a class="docs__anchor" href="#the-independent-oracle" aria-label="Link to this section">#</a></h2>
-<p><code>scripts/oracle/</code> is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in <a href="https://github.com/vegeta-labs/goten/blob/b9dfa69b592cb3b372372413153a717aa0cd5ddf/scripts/oracle/SCHEMA.md">SCHEMA</a>.</p>
+<p><code>scripts/oracle/</code> is a separate Python implementation written from the written rules alone, using only the standard library. It does not share code with the TypeScript. Its case format is in <a href="https://github.com/vegeta-labs/goten/blob/1b0b3e1733ac2def362564dccc06941a8e72735f/scripts/oracle/SCHEMA.md">SCHEMA</a>.</p>
 <pre tabindex="0"><code>npm run oracle:selfcheck</code></pre>
 <p>Checks the oracle against the hand calculations in the test plan. It prints <code>selfcheck: N passed, 0 failed</code>.</p>
 <p><code>npm test</code> then runs the TypeScript engines and the oracle on the hand-calculated cases and on 1,800 generated cases, and compares them field by field.</p>

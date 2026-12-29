@@ -24,6 +24,7 @@ import { PRODUCTS as DEMO_MODULES } from './build-demos.mjs'
 import { computeExample } from './blog-example.mjs'
 import { digest, labelsIn } from './education-digest.mjs'
 import { NOT_FOUND, releasesOf, renderDocs } from './build-docs.mjs'
+import { blogArticles, blogMarkdownPath } from './blog-md.mjs'
 import { FEEDBACK_FORM, FORM_URLS, ROLE_OF_CATEGORY, formUrl } from './feedback-form.mjs'
 import { renderExplore } from './build-explore.mjs'
 import { createHash } from 'node:crypto'
@@ -33,6 +34,29 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { runInNewContext } from 'node:vm'
+// entities in the blog pages, for the plan 51 word check (kept apart from scripts/blog-md.mjs on purpose)
+const ENTITY = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ldquo: '“',
+  rdquo: '”',
+  lsquo: '‘',
+  rsquo: '’',
+  pound: '£',
+  mdash: '—',
+  ndash: '–',
+  hellip: '…',
+  times: '×',
+  divide: '÷',
+}
+const unentity = (t) =>
+  t.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
+    e[0] !== '#' ? (ENTITY[e] ?? m) : String.fromCodePoint(/x/i.test(e[1]) ? parseInt(e.slice(2), 16) : Number(e.slice(1))),
+  )
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 // a date a reader sees, like 7 November 2026: a real calendar day, no leading zero
@@ -90,12 +114,14 @@ const EDUCATION = JSON.parse(read('site-src/education.json'))
 const EDU_URLS = EDUCATION.articles.map((a) => `/blog/${a.slug}/`)
 // the education articles cite primary and authoritative sources: only these hosts, over https
 const EDU_SOURCES =
-  /^https:\/\/(www\.legislation\.gov\.uk|www\.gov\.uk|handbook\.fca\.org\.uk|api-handbook\.fca\.org\.uk|www\.fca\.org\.uk|ilpa\.org|www\.investor\.gov|www\.sec\.gov|www\.nber\.org|conference\.nber\.org|www\.ycombinator\.com|www\.law\.cornell\.edu|delcode\.delaware\.gov|rodneywhitecenter\.wharton\.upenn\.edu|nvca\.org|www\.prarulebook\.co\.uk|www\.irs\.gov|www\.fscs\.org\.uk|www\.cambridgeassociates\.com|econpapers\.repec\.org|ideas\.repec\.org|www\.theaic\.co\.uk|www\.privateequityvaluation\.com|www\.nasa\.gov|www\.jstor\.org|www\.bakerdonelson\.com|www\.angelcapitalassociation\.org|media\.mcguirewoods\.com|eprints\.lse\.ac\.uk|academic\.oup\.com|ico\.org\.uk|www\.psr\.org\.uk|www\.ncsc\.gov\.uk|www\.business\.gov\.uk|www\.wearepay\.uk|www\.ukfinance\.org\.uk)\//
+  /^https:\/\/(www\.legislation\.gov\.uk|www\.gov\.uk|handbook\.fca\.org\.uk|api-handbook\.fca\.org\.uk|www\.fca\.org\.uk|ilpa\.org|www\.investor\.gov|www\.sec\.gov|www\.nber\.org|conference\.nber\.org|www\.ycombinator\.com|www\.law\.cornell\.edu|delcode\.delaware\.gov|rodneywhitecenter\.wharton\.upenn\.edu|nvca\.org|www\.prarulebook\.co\.uk|www\.irs\.gov|www\.fscs\.org\.uk|www\.cambridgeassociates\.com|econpapers\.repec\.org|ideas\.repec\.org|www\.theaic\.co\.uk|www\.privateequityvaluation\.com|www\.nasa\.gov|www\.jstor\.org|www\.bakerdonelson\.com|www\.angelcapitalassociation\.org|media\.mcguirewoods\.com|eprints\.lse\.ac\.uk|academic\.oup\.com|ico\.org\.uk|www\.psr\.org\.uk|www\.ncsc\.gov\.uk|www\.business\.gov\.uk|www\.wearepay\.uk|www\.ukfinance\.org\.uk|www\.british-business-bank\.co\.uk|advisors\.ubs\.com)\//
 const BLOG_TOPICS = EDUCATION.categories.map((c) => `/blog/${c.anchor}/`)
 const BLOG_TRUNKS = '/blog/every-investor-email/'
 const BLOG_BULMA = '/blog/from-deal-to-payment/'
 const BLOG_CLOSE = '/blog/close-your-deal/'
-const BLOGS = [BLOG_LIST, ...BLOG_TOPICS, BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA, BLOG_CLOSE, ...EDU_URLS]
+// plan 51 C: the glossary
+const BLOG_GLOSSARY = '/blog/glossary/'
+const BLOGS = [BLOG_LIST, ...BLOG_TOPICS, BLOG_GLOSSARY, BLOG_GOTEN, BLOG_TRUNKS, BLOG_BULMA, BLOG_CLOSE, ...EDU_URLS]
 // /docs/ (plan 30): the index and every sidebar item with a route in site-src/docs.json
 const DOCS_SPEC = JSON.parse(read('site-src/docs.json'))
 const DOCS_ITEMS = DOCS_SPEC.products.flatMap((p) => p.groups.flatMap((g) => g.items.filter((i) => i.route).map((i) => ({ ...i, product: p }))))
@@ -630,10 +656,84 @@ for (const sheet of ['styles.css', 'docs.css']) {
         if (html[route] && flat(html[route]) !== flat(built)) fail(`${route}: not what scripts/build-docs.mjs makes from the docs pin`)
       // plan 31: each page's Markdown and /llms.txt, byte for byte, and no other Markdown under /docs/
       const wanted = new Map(markdown)
+      // plan 51 A: each blog article's Markdown, made from the public page only (scripts/blog-md.mjs)
+      let articles = []
+      try {
+        articles = blogArticles()
+      } catch (e) {
+        fail(`blog Markdown: ${e.message}`)
+      }
+      const made = new Set(articles.map((a) => a.slug))
+      // every article the blog index or a category page links to has its Markdown (a page with another head would be skipped)
+      for (const p of ['/blog/', ...EDUCATION.categories.map((c) => `/blog/${c.anchor}/`)])
+        for (const m of (html[p] ?? '').matchAll(/href="\/blog\/([a-z0-9-]+)\/"/g))
+          if (!EDUCATION.categories.some((c) => c.anchor === m[1]) && m[1] !== 'glossary' && !made.has(m[1]))
+            fail(`/blog/${m[1]}/: linked from ${p} but has no Markdown`)
+      for (const a of articles) {
+        const path = blogMarkdownPath(a.slug)
+        wanted.set(path, a.markdown)
+        const page = html[`/blog/${a.slug}/`]
+        if (!page || !page.includes(`<link rel="alternate" type="text/markdown" href="${path}" />`)) {
+          fail(`/blog/${a.slug}/: no link to ${path}`)
+          continue
+        }
+        // checked apart from the converter: the same words in the same order as the article on the page
+        const words = (t) =>
+          t
+            .replace(/https?:\/\/\S+/g, ' ')
+            .replace(/[^\p{L}\p{N}£$%.,:;'’"“”?!()–—-]+/gu, ' ')
+            .trim()
+            .split(' ')
+            .map((w) => w.replace(/[^\p{L}\p{N}£$%]/gu, ''))
+            .filter(Boolean)
+        // the article as the reader sees it, found here without the converter's code: from the title to the feedback line,
+        // "Keep reading" or the end of the article; on the product pages the last paragraph (the form link) is the feedback line
+        const stop = Math.min(...['<p class="article__ask">', '<nav class="article__next"', '</article>'].map((e) => page.indexOf(e)).filter((i) => i > 0))
+        let region = page.slice(page.indexOf('<h1 class="article__title">'), stop)
+        const lastP = region.lastIndexOf('<p>')
+        if (lastP > 0 && /^<p>\s*<a href="https:\/\/docs\.google\.com\/forms\/[^>]*>\s*Send feedback\s*<\/a\s*>\.\s*<\/p>\s*$/.test(region.slice(lastP)))
+          region = region.slice(0, lastP)
+        if (/<(?!span\b)[a-z0-9]+\b[^>]*\s(hidden\b|aria-hidden="true")/.test(region.replace(/<header class="article__head">[\s\S]*?<\/header>/, '')))
+          fail(`/blog/${a.slug}/: hidden content in the article body`)
+        const shown = unentity(
+          region
+            .replace(/<p class="article__way">[\s\S]*?<\/p>/, ' ')
+            .replace(/<span aria-hidden="true">[\s\S]*?<\/span>/g, ' ')
+            .replace(/<(?:img|video)\b[^>]*?\s(?:alt|aria-label)="([^"]*)"[^>]*>/g, ' $1 ')
+            .replace(/<[^>]+>/g, ' '),
+        )
+        const written = a.markdown
+          .replace(/^\s*(#+|>|-|\d+\.)\s/gm, ' ')
+          .replace(/!?\[((?:\\.|[^\]])*)\]\((?:<[^>]*>|[^)]*)\)/g, ' $1 ')
+          .replace(/\\(.)/g, '$1')
+          .replace(/\*\*|\*|`|\|/g, ' ')
+          .replace(/^ *-{3}.*$/gm, ' ')
+        const [x, y] = [words(shown), words(written)]
+        const at = x.findIndex((w, i) => w !== y[i])
+        if (at >= 0 || x.length !== y.length)
+          fail(
+            `${path}: differs from the article on the page at word ${at < 0 ? x.length : at} ("${x.slice(at, at + 6).join(' ')}" / "${y.slice(at, at + 6).join(' ')}")`,
+          )
+        // and the same addresses in the same order: links, pictures, and the still of each silent figure (a film is named only)
+        const full = (u) => (u.startsWith('#') ? a.url + u : u.startsWith('/') ? 'https://vegeta-ops.vercel.app' + u : u)
+        const pageTargets = [
+          ...region.replace(/<p class="article__way">[\s\S]*?<\/p>/, ' ').matchAll(/<a\b[^>]*?\shref="([^"]*)"|<img\b[^>]*?\ssrc="([^"]*)"|<video\b([^>]*)>/g),
+        ]
+          .map((m) => m[1] ?? m[2] ?? (/\sdata-film\b/.test(m[3]) ? null : m[3].match(/\sposter="([^"]*)"/)?.[1]))
+          .filter((u) => u != null)
+          .map((u) => full(unentity(u)))
+        const mdTargets = [...a.markdown.matchAll(/\]\((?:<([^>]*)>|([^)\s]*))\)/g)].map((m) => (m[1] !== undefined ? decodeURIComponent(m[1]) : m[2]))
+        if (JSON.stringify(pageTargets) !== JSON.stringify(mdTargets)) {
+          const k = pageTargets.findIndex((u, i) => u !== mdTargets[i])
+          fail(`${path}: link or picture ${k} differs from the page (${pageTargets[k]} / ${mdTargets[k]})`)
+        }
+      }
+      for (const a of articles)
+        if (!llms.includes(`(https://vegeta-ops.vercel.app${blogMarkdownPath(a.slug)}): `)) fail(`/llms.txt: ${a.slug} is not in the Blog part`)
       const served = walk(SITE)
         .filter((f) => f.endsWith('.md'))
         .map((f) => '/' + relative(SITE, f))
-      for (const path of served) if (!wanted.has(path)) fail(`${path}: Markdown that is not a docs page`)
+      for (const path of served) if (!wanted.has(path)) fail(`${path}: Markdown that is not a docs page or a blog article`)
       for (const [path, text] of wanted)
         if (!existsSync(join(SITE, path)) || read(join(SITE, path)) !== text) fail(`${path}: not what scripts/build-docs.mjs makes from the docs pin`)
       if (!existsSync(join(SITE, 'llms.txt')) || read(join(SITE, 'llms.txt')) !== llms) fail('/llms.txt: not what scripts/build-docs.mjs makes from docs.json')
@@ -1371,6 +1471,32 @@ if (gz > 6400) fail(`site/site.js is ${gz} bytes gzip, over 6.25 KB`)
     if (!existsSync(join(SITE, 'api/_catalog.mjs')) || read(join(SITE, 'api/_catalog.mjs')) !== built.catalog)
       fail('site/api/_catalog.mjs: not what scripts/build-explore.mjs makes')
   }
+  // plan 51 C: the glossary lists exactly site-src/glossary.json; each term links to an article section that exists, and its
+  // sources are on the same list of primary sites as the articles'
+  {
+    const g = JSON.parse(read('site-src/glossary.json'))
+    const page = html[BLOG_GLOSSARY]
+    const dts = [...page.matchAll(/<dt>([^<]*)/g)].map((m) =>
+      m[1]
+        .trim()
+        .replace(/&#39;|&rsquo;/g, "'")
+        .replace(/&amp;/g, '&'),
+    )
+    if (JSON.stringify(dts) !== JSON.stringify(g.terms.map((t) => t.term))) fail(`${BLOG_GLOSSARY}: the terms are not site-src/glossary.json's, in order`)
+    if (JSON.stringify(g.terms.map((t) => t.term.toLowerCase())) !== JSON.stringify(g.terms.map((t) => t.term.toLowerCase()).sort()))
+      fail('site-src/glossary.json: terms are not in A–Z order')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g.checked)) fail('site-src/glossary.json: checked is not a date')
+    for (const t of g.terms) {
+      const target = `/blog/${t.article}/`
+      if (!EDU_URLS.includes(target)) fail(`${BLOG_GLOSSARY}: ${t.term} links to ${target}, which is not an article`)
+      else if (t.anchor && !idsOf(html[target]).includes(t.anchor)) fail(`${BLOG_GLOSSARY}: ${t.term} links to #${t.anchor}, which ${target} does not have`)
+      if (!page.includes(`href="${target}${t.anchor ? '#' + t.anchor : ''}"`)) fail(`${BLOG_GLOSSARY}: ${t.term} has no link to its article`)
+      if (!['UK', 'US', 'General'].includes(t.where)) fail(`site-src/glossary.json: ${t.term}: where is UK, US or General`)
+      for (const u of t.sources ?? [])
+        if (!EDU_SOURCES.test(u) && !u.startsWith('https://vegeta-ops.vercel.app/blog/'))
+          fail(`site-src/glossary.json: ${t.term}: source ${u} is not on the list of primary sites`)
+    }
+  }
   // owner 2026-11-27: every blog page (index, topics, product stories, articles) is in the catalog, so a new article cannot be left out;
   // form entries render as form links whatever their url says (Codex 2026-11-27), and urls are compared as written: the catalog uses canonical addresses
   const listed = new Set(
@@ -1982,6 +2108,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
     ...DEMO_MODULES.map((m) => `/demos/${m}/`),
     BLOG_LIST,
     ...BLOG_TOPICS,
+    BLOG_GLOSSARY,
     BLOG_GOTEN,
     BLOG_TRUNKS,
     BLOG_BULMA,

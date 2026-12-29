@@ -1,6 +1,6 @@
 # Walk the demo
 
-> Trunks v0.5.1. Source: https://github.com/vegeta-labs/trunks/blob/3d366394c7c9461c278197351ef45bf568ccdf17/docs/en/use/getting-started.md
+> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/use/getting-started.md
 
 Sign in to the Trunks demo, read the inbox, deal with one case from start to finish and see how a bank details request is checked. The demo holds 30 emails, nearly all about Senzu Labs round, the same fictional deal as the Bulma and Goten demos; one is about Son Goku's earlier deal, Snake Way Logistics round, and one is a newsletter.
 
