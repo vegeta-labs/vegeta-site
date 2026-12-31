@@ -40,7 +40,7 @@
       "head": ".case-main > h3:text-is(\"Attachments\")"
     },
     "T5": {
-      "open": "E3003",
+      "open": "E3021",
       "steps": [],
       "panel": {
         "selector": "section:has(> h3:text-is(\"Email type\"))"

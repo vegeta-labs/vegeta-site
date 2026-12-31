@@ -1,7 +1,7 @@
 {
   "film": "Vegeta Cut 18 (Cut 17 plus Bulma closing; wide web cut: same words; design repo vegeta-design docs/bulma-closing-film, films/cut_18; plan 50: Senzu figures from site-src/senzu.json, design branch films/plan50-senzu)",
   "goten": "1b0b3e1733ac2def362564dccc06941a8e72735f",
-  "trunks": "efda7c82a7d7f4c86dc8416295d80070f05785ac",
+  "trunks": "968ca326b8db0f86d1be996750233104c1af4667",
   "claims": [
     {
       "says": "The operator's reviewer approves a deal before investors see it",
@@ -151,7 +151,7 @@
     {
       "says": "Flags look-alike domains and first mail with an account number as high risk",
       "module": "trunks",
-      "evidence": "vendor/trunks/src/web/presentation.ts:59"
+      "evidence": "vendor/trunks/src/web/presentation.ts:61"
     },
     {
       "says": "Never applies bank details from an email",
@@ -161,7 +161,7 @@
     {
       "says": "Holds a bank details change for a call-back to the number on file and a second person",
       "module": "trunks",
-      "evidence": "vendor/trunks/docs/en/use/risk-and-verification.md:55"
+      "evidence": "vendor/trunks/docs/en/use/risk-and-verification.md:57"
     },
     {
       "says": "Cooling-off period of 24 hours by default",

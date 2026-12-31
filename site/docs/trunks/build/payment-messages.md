@@ -1,6 +1,6 @@
 # Accounts in payment messages
 
-> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/payment-messages.md
+> Trunks v0.6.0. Source: https://github.com/vegeta-labs/trunks/blob/968ca326b8db0f86d1be996750233104c1af4667/docs/en/payment-messages.md
 
 An IBAN or UK account in an attachment normally adds the `bank_details` label: the reply is limited to `safe_ack`, and
 a verification task opens. A structurally valid MT103 or pacs.008 is the exception, when every condition below holds.
@@ -20,7 +20,7 @@ The mail:
 - has every reference the rules find pointing to that same deal;
 - has no attachment blocked by the virus scan or over a size or page limit, and was fully decoded;
 - has no account or redirect wording in the subject, body or file names;
-- has model labels limited to payment query and payment evidence;
+- was sent to the model (not held back by the tax-number rule), and has model labels limited to payment query and payment evidence;
 - belongs to a Case that has never had the `bank_details` rule label.
 
 If a condition fails, the account counts as it did before. That includes a bank's printed PDF, an MT103 pasted into the

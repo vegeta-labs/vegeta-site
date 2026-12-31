@@ -168,7 +168,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Configuration reference</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>A configuration directory holds three YAML files:</p>
 <div class="docs__table" tabindex="0"><table>
@@ -877,7 +877,9 @@ match what was sent. Each request carries <code>Idempotency-Key: &lt;delivery_id
 </tbody></table></div>
 <h2 id="casesyaml"><code>cases.yaml</code><a class="docs__anchor" href="#casesyaml" aria-label="Link to this section">#</a></h2>
 <p>The case categories. Order matters: on a tie, the class listed first wins. The class <code>unclassified</code> is required. Ids
-must be unique.</p>
+must be unique. If your file does not list <code>tax_self_certification</code> (a file written before v0.6.0), Trunks adds it with
+its defaults (medium, <code>compliance</code>, field <code>form_types</code>) after <code>tax_certificates</code>, or before <code>unclassified</code> if your file
+has no <code>tax_certificates</code>.</p>
 <div class="docs__table" tabindex="0"><table>
 <thead>
 <tr>
@@ -953,7 +955,7 @@ values come from code:</p>
 <td><code>templates[].id</code></td>
 <td>id</td>
 <td>required</td>
-<td>Template id. Every template the code can choose is required: <code>safe_ack</code>, <code>notify_old_contact</code>, the payment templates and the per-class defaults. A missing one stops the start. Ids must be unique.</td>
+<td>Template id. Every template the code can choose is required: <code>safe_ack</code>, <code>notify_old_contact</code>, the payment templates and the per-class defaults. A missing one stops the start, except two optional ones: without <code>payment_evidence_received</code> the Case gets <code>payment_need_evidence</code>, and without <code>tax_form_redirect</code> it gets <code>safe_ack</code>. Ids must be unique.</td>
 </tr>
 <tr>
 <td><code>templates[].subject</code></td>

@@ -171,7 +171,7 @@ The account fields then do not count as a change of bank details." />
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Accounts in payment messages</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>An IBAN or UK account in an attachment normally adds the <code>bank_details</code> label: the reply is limited to <code>safe_ack</code>, and
 a verification task opens. A structurally valid MT103 or pacs.008 is the exception, when every condition below holds.
@@ -190,7 +190,7 @@ The account fields then do not count as a change of bank details.</p>
 <li>has every reference the rules find pointing to that same deal;</li>
 <li>has no attachment blocked by the virus scan or over a size or page limit, and was fully decoded;</li>
 <li>has no account or redirect wording in the subject, body or file names;</li>
-<li>has model labels limited to payment query and payment evidence;</li>
+<li>was sent to the model (not held back by the tax-number rule), and has model labels limited to payment query and payment evidence;</li>
 <li>belongs to a Case that has never had the <code>bank_details</code> rule label.</li>
 </ul>
 <p>If a condition fails, the account counts as it did before. That includes a bank&#39;s printed PDF, an MT103 pasted into the

@@ -189,7 +189,7 @@ DPIA steps." />
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Data protection impact assessment (DPIA): template</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p><strong>For the organisation that deploys Trunks</strong> (the controller). The structure follows the usual UK GDPR
 DPIA steps.</p>
@@ -242,7 +242,7 @@ software contains no analytics or telemetry.</p>
 flags or deletes mail.</li>
 <li>Scans attachments for viruses, then parses those that passed in a sandbox with no network.</li>
 <li>Extracts facts with fixed rules: references, amounts, dates, UETRs, payment messages.</li>
-<li>Decides with fixed code which attachments may be KYC documents. Their content is never sent to any model.</li>
+<li>Decides with fixed code which attachments may be KYC documents (tax forms included). Their content is never sent to any model. An email in which a tax-ID keyword (UTR, TIN, SSN and others) is followed by a digit within 120 characters, in the same text, is not sent to any model at all.</li>
 <li>Redacts sensitive values (account numbers, sort codes, ID numbers, dates of birth, addresses, phone numbers, email
 local parts, names in the directory) and sends the <strong>redacted</strong> text to the configured language model. The model
 classifies the email and extracts fields. It writes no outbound text and takes no action.</li>
@@ -288,7 +288,7 @@ cooling-off period.</li>
 </tr>
 <tr>
 <td>Personal data</td>
-<td>Names, email addresses, phone numbers, postal addresses; email contents and attachments; bank account details and payment information in emails; identity documents in attachments (possible-KYC); commitment and ledger amounts from your directory; user accounts and actions of your staff</td>
+<td>Names, email addresses, phone numbers, postal addresses; email contents and attachments; bank account details and payment information in emails; identity documents and investors&#39; tax forms (W-8, W-9, CRS self-certifications) in attachments (possible-KYC); tax identification numbers in emails; commitment and ledger amounts from your directory; user accounts and actions of your staff</td>
 <td>[to complete]</td>
 </tr>
 <tr>
@@ -419,7 +419,7 @@ connection.</p>
 </tr>
 <tr>
 <td><strong>Language model provider</strong> (hosted, or a local Ollama)</td>
-<td><strong>redacted</strong> email text and file names; never possible-KYC attachment content</td>
+<td><strong>redacted</strong> email text and file names; never possible-KYC attachment content; nothing of an email in which a tax-ID keyword is followed by a number</td>
 <td>[to complete]</td>
 <td>[to complete]</td>
 <td>[to complete: the <code>model.dpa</code> setting records only your declaration]</td>
@@ -451,7 +451,7 @@ connection.</p>
 </tr>
 <tr>
 <td><strong>KYC webhook or KYC folder</strong></td>
-<td>possible-KYC attachment files, with Case id and SHA-256</td>
+<td>possible-KYC attachment files (identity documents and tax forms), with Case id and SHA-256</td>
 <td>[to complete]</td>
 <td>[to complete]</td>
 <td>[to complete]</td>
@@ -618,7 +618,7 @@ connection.</p>
 </tr>
 <tr>
 <td>Data minimisation</td>
-<td>Only configured mailboxes and labels or folders are read. Sent, drafts, spam and trash are never received from Gmail. The model receives redacted text only, and no possible-KYC content. Events and CSV exports have a fixed list of fields.</td>
+<td>Only configured mailboxes and labels or folders are read. Sent, drafts, spam and trash are never received from Gmail. The model receives redacted text only, no possible-KYC content, and nothing of an email in which a tax-ID keyword is followed by a number. Events and CSV exports have a fixed list of fields.</td>
 <td>[to complete]</td>
 </tr>
 <tr>
@@ -677,7 +677,7 @@ they do not decide the residual risk.</p>
 <tr>
 <td>R2</td>
 <td>Disclosure to the model provider</td>
-<td>Redaction before every call; possible-KYC content never sent; start-up refusal without an agreement; option of a local model</td>
+<td>Redaction before every call; possible-KYC content never sent; emails with a tax-ID keyword and a number never sent (a tax number with no keyword may still reach the model); start-up refusal without an agreement; option of a local model</td>
 <td>[to complete]</td>
 <td>[to complete]</td>
 <td>[to complete]</td>

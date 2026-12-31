@@ -186,7 +186,7 @@ security assessment." />
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Security model</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>This page describes what the software does to limit harm, and where its limits are. It does not replace your own
 security assessment.</p>
@@ -230,7 +230,7 @@ account (see <a href="/docs/trunks/build/mailboxes/#imap">Mailboxes</a>).</p>
 <li>The model only classifies and extracts fields from redacted text.</li>
 <li>It has no tools, writes no outbound text and chooses no template.</li>
 <li>Its output is checked against a schema and can never lower risk.</li>
-<li>Possible-KYC attachment content goes to no model.</li>
+<li>Possible-KYC attachment content goes to no model, and an email in which a tax-ID keyword is followed by a number goes to no model at all.</li>
 </ul>
 <p>See <a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a>.</p>
 <h2 id="3-containers">3. Containers<a class="docs__anchor" href="#3-containers" aria-label="Link to this section">#</a></h2>
@@ -485,6 +485,10 @@ relationship with every possible completer, restarting cannot solve it; close th
 <tr>
 <td>No OCR.</td>
 <td>Image and scan content is never read.</td>
+</tr>
+<tr>
+<td>The tax-number rules catch a tax number only after a keyword (UTR, TIN, SSN and others), or in two shapes (US <code>123-45-6789</code>, UK UTR followed by <code>K</code>).</td>
+<td>A tax number with no keyword and another shape is handled only by the other redaction and possible-KYC rules, and may reach the model. Use a local model if that matters.</td>
 </tr>
 <tr>
 <td>PostgreSQL&#39;s own server log can record the <code>DETAIL</code> of a constraint error, which may hold values from an email. The app&#39;s own error logs carry only fixed reason codes.</td>

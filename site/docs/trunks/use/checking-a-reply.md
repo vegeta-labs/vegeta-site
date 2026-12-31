@@ -1,6 +1,6 @@
 # Check and send a reply
 
-> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/use/checking-a-reply.md
+> Trunks v0.6.0. Source: https://github.com/vegeta-labs/trunks/blob/968ca326b8db0f86d1be996750233104c1af4667/docs/en/use/checking-a-reply.md
 
 Trunks prepares a reply from a fixed template. You check it, approve it, copy it and send it from your own mail client. Trunks never sends email.
 

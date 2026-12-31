@@ -111,7 +111,7 @@
         },
         {
           "id": "T5",
-          "title": "Rules set some types, a person confirms the rest",
+          "title": "A person confirms the types the model is unsure of",
           "head": {
             "extracted": true
           },
@@ -121,10 +121,10 @@
           },
           "covers": {},
           "copy": [
-            ["Payment confirmation came from a fixed rule; the model's guess, Commitment change, needs confirming and meanwhile counts for risk.", "B5"],
+            ["The model's unsure guess, Bank details, needs confirming and meanwhile counts for risk.", "B5"],
             ["A type set by a fixed rule cannot be removed; removing a model's bank details or identity change type needs an approver and a reason.", "B6"]
           ],
-          "alt": "Email type: Payment confirmation, set by a rule; Commitment change, low confidence, needs confirmation, counts for risk."
+          "alt": "Email type: Other known request; Bank details, low confidence, needs confirmation, counts for risk."
         },
         {
           "id": "T6",

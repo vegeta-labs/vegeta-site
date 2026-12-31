@@ -1,8 +1,8 @@
 {
-  "trunks": "efda7c82a7d7f4c86dc8416295d80070f05785ac",
-  "version": "0.5.2",
-  "built": "2026-12-24T05:28:59.605Z",
-  "steps": "e8e8c34e2ef08bdc6435369fc7d6aa0ad224a180ebb9b922ab5490b25e0b5f09",
+  "trunks": "968ca326b8db0f86d1be996750233104c1af4667",
+  "version": "0.6.0",
+  "built": "2026-12-30T12:50:04.372Z",
+  "steps": "48b47501711981eb53200ecdb94d2ca9e28a330094dd4d366fe1d4852f2c7c75",
   "clock": "2026-12-20T20:02:47Z",
   "scenes": {
     "T1": {
@@ -188,10 +188,10 @@
       ]
     },
     "T5": {
-      "case": "E3003",
-      "wide": ["Email type", "Payment confirmation (rule)", "Commitment change (low confidence — needs confirmation; counts for risk)"],
+      "case": "E3021",
+      "wide": ["Email type", "Other known request", "Bank details (low confidence — needs confirmation; counts for risk)"],
       "head": "Email type",
-      "narrow": ["Email type", "Payment confirmation (rule)", "Commitment change (low confidence — needs confirmation; counts for risk)"]
+      "narrow": ["Email type", "Other known request", "Bank details (low confidence — needs confirmation; counts for risk)"]
     },
     "T6": {
       "case": "E3007",
@@ -396,7 +396,7 @@
         "How replies are prepared",
         "Acknowledgement Draft",
         ["To", "—"],
-        ["Subject", "Re: 5FAB847D"],
+        ["Subject", "Re: EE4B934B"],
         "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.",
         "",
         "Kestrel Syndicate Operations",
@@ -413,7 +413,7 @@
         "How replies are prepared",
         "Acknowledgement Draft",
         ["To", "—"],
-        ["Subject", "Re: 5FAB847D"],
+        ["Subject", "Re: EE4B934B"],
         "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.",
         "",
         "Kestrel Syndicate Operations",

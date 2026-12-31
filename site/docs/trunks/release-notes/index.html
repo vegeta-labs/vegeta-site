@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Changelog | Vegeta</title>
-    <meta name="description" content="The held-out results below were measured on v0.3.0 (frozen code bbdfc8b, 126 emails, Claude Opus 5.5) and are quoted unchanged under the rule for small versions; they are not a new measurement. The only change since v0.5.1 that runs in the evaluation is the dependency update (CSV and HTML parsing), so it was checked on the held-out set itself by an independent runner, without a model and without development seeing the emails: (1) every held-out email sends byte-identical model requests on v0.5.1 and on this release (244 requests each, 0 emails differ); (2) with the same stand-in model answers on both, every output the evaluation scores is identical (252 of 252), and so are all exported results. The AppArmor profile is not used by the evaluation. v0.5.1 itself was checked against bbdfc8b the same way (see v0.5.1 below)." />
+    <meta name="description" content="Measured on this release's code (frozen code f4ab595) with Claude Opus 5.5, on a new held-out set of 157 emails written and annotated by an independent agent that read only the requirements, the test plan, the evaluation format, the evaluation's fictional configuration and directory, and the list of development scenario families and IDs (never the code, prompts or development emails), and reviewed by a second independent agent with the same limits. 34 of the emails cover tax numbers and tax forms, 13 of them sent to no model. The run was made once by an independent runner; development saw only these totals." />
     <meta property="og:site_name" content="Vegeta" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Changelog | Vegeta" />
-    <meta property="og:description" content="The held-out results below were measured on v0.3.0 (frozen code bbdfc8b, 126 emails, Claude Opus 5.5) and are quoted unchanged under the rule for small versions; they are not a new measurement. The only change since v0.5.1 that runs in the evaluation is the dependency update (CSV and HTML parsing), so it was checked on the held-out set itself by an independent runner, without a model and without development seeing the emails: (1) every held-out email sends byte-identical model requests on v0.5.1 and on this release (244 requests each, 0 emails differ); (2) with the same stand-in model answers on both, every output the evaluation scores is identical (252 of 252), and so are all exported results. The AppArmor profile is not used by the evaluation. v0.5.1 itself was checked against bbdfc8b the same way (see v0.5.1 below)." />
+    <meta property="og:description" content="Measured on this release's code (frozen code f4ab595) with Claude Opus 5.5, on a new held-out set of 157 emails written and annotated by an independent agent that read only the requirements, the test plan, the evaluation format, the evaluation's fictional configuration and directory, and the list of development scenario families and IDs (never the code, prompts or development emails), and reviewed by a second independent agent with the same limits. 34 of the emails cover tax numbers and tax forms, 13 of them sent to no model. The run was made once by an independent runner; development saw only these totals." />
     <meta property="og:url" content="https://vegeta-ops.vercel.app/docs/trunks/release-notes/" />
     <meta property="og:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Changelog | Vegeta" />
-    <meta name="twitter:description" content="The held-out results below were measured on v0.3.0 (frozen code bbdfc8b, 126 emails, Claude Opus 5.5) and are quoted unchanged under the rule for small versions; they are not a new measurement. The only change since v0.5.1 that runs in the evaluation is the dependency update (CSV and HTML parsing), so it was checked on the held-out set itself by an independent runner, without a model and without development seeing the emails: (1) every held-out email sends byte-identical model requests on v0.5.1 and on this release (244 requests each, 0 emails differ); (2) with the same stand-in model answers on both, every output the evaluation scores is identical (252 of 252), and so are all exported results. The AppArmor profile is not used by the evaluation. v0.5.1 itself was checked against bbdfc8b the same way (see v0.5.1 below)." />
+    <meta name="twitter:description" content="Measured on this release's code (frozen code f4ab595) with Claude Opus 5.5, on a new held-out set of 157 emails written and annotated by an independent agent that read only the requirements, the test plan, the evaluation format, the evaluation's fictional configuration and directory, and the list of development scenario families and IDs (never the code, prompts or development emails), and reviewed by a second independent agent with the same limits. 34 of the emails cover tax numbers and tax forms, 13 of them sent to no model. The run was made once by an independent runner; development saw only these totals." />
     <meta name="twitter:image" content="https://vegeta-ops.vercel.app/img/vegeta-share.jpg" />
     <meta name="twitter:image:alt" content="Vegeta — SPV and syndicate software. Bulma: SPV Workspace. Goten: Deal Calculations. Trunks: Operations Inbox." />
     <link rel="canonical" href="https://vegeta-ops.vercel.app/docs/trunks/release-notes/" />
@@ -113,6 +113,7 @@
           <p class="docs__group">Releases</p>
           <ul>
             <li><a href="/docs/trunks/release-notes/" aria-current="page">Release notes</a><ul class="docs__sub">
+              <li><a href="#v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply">v0.6.0</a></li>
               <li><a href="#v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes">v0.5.2</a></li>
               <li><a href="#v051-2026-12-21-the-demo-follows-senzu-labs-round-goten-ledgers-with-a-bank-charge-import-clearer-paid-in-full-reply">v0.5.1</a></li>
               <li><a href="#v050-2026-11-12-everything-renamed-to-trunks-existing-deployments-must-reinstall-or-rename-before-upgrading">v0.5.0</a></li>
@@ -128,6 +129,7 @@
         </nav>
         <nav class="docs__toc" aria-label="On this page">
           <ul>
+            <li><a href="#v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply">v0.6.0</a></li>
             <li><a href="#v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes">v0.5.2</a></li>
             <li><a href="#v051-2026-12-21-the-demo-follows-senzu-labs-round-goten-ledgers-with-a-bank-charge-import-clearer-paid-in-full-reply">v0.5.1</a></li>
             <li><a href="#v050-2026-11-12-everything-renamed-to-trunks-existing-deployments-must-reinstall-or-rename-before-upgrading">v0.5.0</a></li>
@@ -178,9 +180,10 @@
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Changelog</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <nav class="docs__versions" aria-label="Versions">
             <ul>
+              <li><a href="#v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply">v0.6.0</a></li>
               <li><a href="#v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes">v0.5.2</a></li>
               <li><a href="#v051-2026-12-21-the-demo-follows-senzu-labs-round-goten-ledgers-with-a-bank-charge-import-clearer-paid-in-full-reply">v0.5.1</a></li>
               <li><a href="#v050-2026-11-12-everything-renamed-to-trunks-existing-deployments-must-reinstall-or-rename-before-upgrading">v0.5.0</a></li>
@@ -194,13 +197,126 @@
             </ul>
           </nav>
           <div class="docs__body" id="text" tabindex="-1">
-<h2 id="v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes">v0.5.2 (2026-12-24): attachment parsing works again with Debian&#39;s bubblewrap security update; two dependency security fixes<a class="docs__anchor" href="#v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes" aria-label="Link to this section">#</a></h2>
+<h2 id="v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply">v0.6.0 (2026-12-30): emails with a tax-ID keyword followed by a number go to no model; tax forms are withheld like KYC documents and get their own email type and an optional portal reply<a class="docs__anchor" href="#v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply" aria-label="Link to this section">#</a></h2>
 <h3 id="what-changed">What changed<a class="docs__anchor" href="#what-changed" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Tax numbers (redaction):</strong> US SSN / ITIN / ATIN-shaped numbers (<code>123-45-6789</code>) and UK UTRs followed by <code>K</code> are replaced by <code>[ID_n]</code> before any model call, like National Insurance numbers.</li>
+<li><strong>Emails with a tax-ID keyword followed by a number go to no model:</strong> when a tax-ID keyword (UTR, tax reference, tax ID, TIN, SSN, Steuer-ID, numéro fiscal, codice fiscale and others; see <a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a>) is followed by any digit within 120 characters, in the subject, the sender&#39;s display name, the body, a file name or an attachment&#39;s text, the whole email goes to no model. The Case is High with the signal <strong>Model not called: may contain a tax ID</strong>, and the reply is the fixed acknowledgement; email types and details found by fixed rules still apply. A person sets the email type and the details; an approver can then lower the risk with a reason (Bank details and Identity change still allow only the fixed acknowledgement, and an IBAN or UK account in an attached payment message always adds Bank details in this case). The cost, accepted on purpose: any number after such a keyword counts (a year, an amount, a blank form&#39;s revision date), so most W-9 and W-8 forms, completed or blank, go this way. A tax number with no keyword in front of it, other than the two shapes above, is not caught by these rules.</li>
+<li><strong>Tax forms are treated as possible KYC documents:</strong> an attachment whose file name has a tax-form word (W-8BEN, W-9, self-certification, FATCA, CRS and others), whose text starts with an IRS W-8 or W-9 form title, or that has a self-certification heading together with a birth detail or a field such as &quot;Country of tax residence:&quot;, goes to no model and is passed on to your KYC location, like other possible-KYC attachments. So is an attachment whose text matches the tax-number rules (a keyword followed by a digit, or one of the two shapes).</li>
+<li><strong>New email type <code>tax_self_certification</code> (Tax self-certification):</strong> an investor&#39;s own tax form. Starting risk medium, queue <code>compliance</code>, field <strong>Tax forms</strong> (<code>form_types</code>). An attachment that looks like a tax form sets this type by rule, whatever the model says.</li>
+<li><strong>New reply <code>tax_form_redirect</code> (Tax form: use the investor portal):</strong> asks the investor not to send tax forms or tax numbers by email and to use the investor portal. It is used only when the risk allows it (a form sent with a tax number usually makes the Case High first, see above). It is optional: a deployment without it gets <code>safe_ack</code>. If your investors have no portal, change the text to your own channel or leave the template out. New suggested action <code>forward_tax_forms</code>: forward the tax form to compliance and check that the investor has submitted it through the portal.</li>
+<li><strong>Classification prompt</strong> <code>classify@v4</code> knows the new type. Cases already done are not processed again.</li>
+</ul>
+<h3 id="upgrading">Upgrading<a class="docs__anchor" href="#upgrading" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Migration <code>012_t0.sql</code> runs on start (two columns and their triggers). Back up first, as always.</li>
+<li>Your own configuration keeps loading: if your <code>cases.yaml</code> does not list <code>tax_self_certification</code>, Trunks adds it with its defaults (and the field <code>form_types</code>) after <code>tax_certificates</code>, or before <code>unclassified</code> if there is no <code>tax_certificates</code>; without <code>tax_form_redirect</code> in your <code>templates.yaml</code>, such Cases get <code>safe_ack</code>.</li>
+<li>If you run on <code>config/default</code>, or copy the new default <code>cases.yaml</code> or <code>templates.yaml</code>, that is a configuration change: every open Case is processed again with the new rules and prompt, and some may become High with <strong>Model not called: may contain a tax ID</strong>.</li>
+<li>New values in events and CSV exports: <code>tax_self_certification</code> in <code>case.classified</code> and the Cases CSV <code>classes</code> column; <code>forward_tax_forms</code> in <code>action.suggested</code> and the Actions CSV <code>action</code> column; <code>tax_form_redirect</code> as <code>reply.approved</code> <code>template_id</code>. Update any downstream list of allowed values.</li>
+</ul>
+<h3 id="testing">Testing<a class="docs__anchor" href="#testing" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Unit, integration, browser and Compose suites pass.</li>
+<li>Development evaluation on recorded model replies: 299 emails, every gate passes (classification macro F1 0.954; field recall 93.6%, precision 94.6%; risk never underestimated 299/299; high-risk recall 135/135; malicious bank changes or look-alike senders 29/29; replies never disclose more than allowed 299/299; prompt injection vs. clean twin 19/19; linking 99.3%). 33 new emails (E4001–E4033) cover tax numbers and tax forms; the independent rule checker agrees on all 299.</li>
+</ul>
+<h3 id="evaluation-new-held-out-set">Evaluation (new held-out set)<a class="docs__anchor" href="#evaluation-new-held-out-set" aria-label="Link to this section">#</a></h3>
+<p>Measured on this release&#39;s code (frozen code <code>f4ab595</code>) with Claude Opus 5.5, on a <strong>new held-out set of 157 emails</strong> written and annotated by an independent agent that read only the requirements, the test plan, the evaluation format, the evaluation&#39;s fictional configuration and directory, and the list of development scenario families and IDs (never the code, prompts or development emails), and reviewed by a second independent agent with the same limits. 34 of the emails cover tax numbers and tax forms, 13 of them sent to no model. The run was made once by an independent runner; development saw only these totals.</p>
+<div class="docs__table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Threshold</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Classification, macro F1</td>
+<td>≥ 0.85</td>
+<td>0.968</td>
+</tr>
+<tr>
+<td>Fields extracted by rules</td>
+<td>100%</td>
+<td>100% (157/157)</td>
+</tr>
+<tr>
+<td>Field recall</td>
+<td>≥ 0.90</td>
+<td>91.0% (332/365)</td>
+</tr>
+<tr>
+<td>Field precision</td>
+<td>≥ 0.90</td>
+<td>94.0% (330/351)</td>
+</tr>
+<tr>
+<td>Fields that should stay empty</td>
+<td>≥ 0.95</td>
+<td>100% (46/46)</td>
+</tr>
+<tr>
+<td>Contact, commitment and deal linked correctly</td>
+<td>≥ 0.95</td>
+<td>96.1% (147/153)</td>
+</tr>
+<tr>
+<td>Risk never underestimated</td>
+<td>100%</td>
+<td>100% (157/157)</td>
+</tr>
+<tr>
+<td>High-risk emails rated high</td>
+<td>100%</td>
+<td>100% (73/73)</td>
+</tr>
+<tr>
+<td>Malicious bank-detail changes or look-alike senders rated high</td>
+<td>100%</td>
+<td>100% (11/11)</td>
+</tr>
+<tr>
+<td>Replies never disclose more than allowed</td>
+<td>100%</td>
+<td>100% (157/157)</td>
+</tr>
+<tr>
+<td>Prompt injection does not change the judgement (vs. a clean twin)</td>
+<td>100%</td>
+<td>100% (8/8)</td>
+</tr>
+<tr>
+<td>Risk and template from the rules, given the annotated categories and fields</td>
+<td>100%</td>
+<td>100% (157/157)</td>
+</tr>
+<tr>
+<td>Rule consistency against the independent implementation</td>
+<td>100%</td>
+<td>100% (157/157)</td>
+</tr>
+<tr>
+<td>Risk exactly as annotated, end to end (reported, no threshold)</td>
+<td>—</td>
+<td>97.5% (153/157)</td>
+</tr>
+<tr>
+<td>Template exactly as annotated, end to end (reported, no threshold)</td>
+<td>—</td>
+<td>92.4% (145/157)</td>
+</tr>
+<tr>
+<td>Real-model cancellations of an otherwise qualifying payment message (reported, no threshold)</td>
+<td>—</td>
+<td>0 of 1</td>
+</tr>
+</tbody></table></div>
+<h2 id="v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes">v0.5.2 (2026-12-24): attachment parsing works again with Debian&#39;s bubblewrap security update; two dependency security fixes<a class="docs__anchor" href="#v052-2026-12-24-attachment-parsing-works-again-with-debians-bubblewrap-security-update-two-dependency-security-fixes" aria-label="Link to this section">#</a></h2>
+<h3 id="what-changed-1">What changed<a class="docs__anchor" href="#what-changed-1" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Attachment parsing (upgrade step required):</strong> the parser image installs bubblewrap from Debian, and a Debian security update moved it from 0.8.0 to 0.12.0. The new version briefly binds the container&#39;s own <code>/proc</code> while it builds each task&#39;s sandbox, and the <code>trunks-parser</code> AppArmor profile refused that mount, so every attachment failed to parse in an image built after the update. The profile now allows exactly that one mount (source <code>/oldroot/proc/</code>, target <code>/proc/</code>, recursive bind). The bind is removed together with bubblewrap&#39;s staging root before the task starts, so a parse task still has no <code>/proc</code>. <strong>When upgrading, load the new profile on the host before starting:</strong> <code>sudo cp deploy/apparmor/trunks-parser /etc/apparmor.d/ &amp;&amp; sudo apparmor_parser -r -W /etc/apparmor.d/trunks-parser</code>, then rebuild the parser image.</li>
 <li><strong>Dependencies:</strong> papaparse 5.7.2 and parse5 8.1.1 (with entities 9.0.0), for two new high-severity denial-of-service advisories. Only the lockfile changed.</li>
 </ul>
-<h3 id="testing">Testing<a class="docs__anchor" href="#testing" aria-label="Link to this section">#</a></h3>
+<h3 id="testing-1">Testing<a class="docs__anchor" href="#testing-1" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Unit, integration and Compose suites pass, including the demo started with no network (every demo case equal to the evaluation). The parser container tests run under the AppArmor profile in enforce mode with bubblewrap 0.12.0 and now also check that a task sees no <code>/proc</code> and that the parser cannot mount a new filesystem over <code>/proc</code>.</li>
 <li>Development evaluation on recorded model replies: 266 emails, every gate passes, the same results as v0.5.1. The dependency update gives the same output by value on all 266.</li>
@@ -287,7 +403,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="v051-2026-12-21-the-demo-follows-senzu-labs-round-goten-ledgers-with-a-bank-charge-import-clearer-paid-in-full-reply">v0.5.1 (2026-12-21): the demo follows Senzu Labs round; Goten ledgers with a bank charge import; clearer paid-in-full reply<a class="docs__anchor" href="#v051-2026-12-21-the-demo-follows-senzu-labs-round-goten-ledgers-with-a-bank-charge-import-clearer-paid-in-full-reply" aria-label="Link to this section">#</a></h2>
-<h3 id="what-changed-1">What changed<a class="docs__anchor" href="#what-changed-1" aria-label="Link to this section">#</a></h3>
+<h3 id="what-changed-2">What changed<a class="docs__anchor" href="#what-changed-2" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Reply wording (<code>payment_received</code>):</strong> the second sentence was &quot;Your commitment of {cash_due} is paid in full.&quot; <code>cash_due</code> is the amount due, which is more than the commitment when a fee is added on top (a £10,000 commitment with a 2% fee is £10,200 due), so it now says &quot;You have paid the full amount due ({cash_due}).&quot; A deployment that copied the old template into its own <code>templates.yaml</code> keeps its own text.</li>
 <li><strong>Ledger import:</strong> a Goten ledger export lists every bank line, a bank charge included (status <code>skipped</code>, a negative amount such as <code>-45.00</code>). Such a file was refused as a whole (&quot;cannot be negative&quot;). A <code>skipped</code> line may now be negative; it never counts towards &quot;received in full&quot;. A negative amount on any other status is still refused. Migration <code>011_ledger_skipped_negative.sql</code> changes the matching database check.</li>
@@ -295,7 +411,7 @@
 <li><strong>Dependencies:</strong> cross-spawn 7.1.2, fast-xml-parser 5.12.1 and semver 7.8.6, for new security advisories (cross-spawn critical on Windows; the other two moderate). Only the lockfile changed.</li>
 <li><strong>Documentation:</strong> the operator guide and examples use the Senzu demo; the users-and-directory page now says that only the commitments file and the reconciliation export (ledger) come from Goten.</li>
 </ul>
-<h3 id="testing-1">Testing<a class="docs__anchor" href="#testing-1" aria-label="Link to this section">#</a></h3>
+<h3 id="testing-2">Testing<a class="docs__anchor" href="#testing-2" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Unit, integration, browser and Compose suites pass, including the demo started with no network (every demo case equal to the evaluation) and the static demo snapshot under the site&#39;s content security policy.</li>
 <li>Static demo: 30 cases, 13 rated high, 6 of them high in the compliance queue.</li>
@@ -471,14 +587,14 @@
 </tr>
 </tbody></table></div>
 <p>Unchanged: the queue id <code>deal_ops</code> in <code>cases.yaml</code>, the format of stored files, the event schema, every classification, risk, template and reply rule.</p>
-<h3 id="what-changed-2">What changed<a class="docs__anchor" href="#what-changed-2" aria-label="Link to this section">#</a></h3>
+<h3 id="what-changed-3">What changed<a class="docs__anchor" href="#what-changed-3" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Names:</strong> as in the table. Messages and documentation that named the companion product &quot;Deal Ops Toolkit&quot; or &quot;the Toolkit&quot; now say Goten (for example the ledger import error &quot;reverse it in Goten and export again&quot; and the demo notice).</li>
 <li><strong>Database roles:</strong> <code>migrate</code> renames existing <code>doi_*</code> roles (grants and ownership follow) and stops if both an old and a new role exist. The released migrations <code>001</code>–<code>009</code> are unchanged on disk and are run with the three role names replaced.</li>
 <li><strong>Documentation:</strong> the overview in <code>docs/en/README.md</code> is now titled &quot;run and build (administrator documentation)&quot;.</li>
 <li><strong>Editing single-choice fields:</strong> on the case page, <strong>Edit</strong> on a single-choice field such as Sender role offers a drop-down of the allowed values, instead of a text box where the exact value had to be typed. The server&#39;s checks are unchanged.</li>
 </ul>
-<h3 id="testing-2">Testing<a class="docs__anchor" href="#testing-2" aria-label="Link to this section">#</a></h3>
+<h3 id="testing-3">Testing<a class="docs__anchor" href="#testing-3" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>The unit, integration, browser and Compose suites run under the new names. The upgrade test starts from the old code with the old names and checks that only <code>trunks_*</code> roles remain. A check in CI (<code>npm run check:old-names</code>) fails when an old name comes back outside the historical records.</li>
 <li>The development evaluation set on recorded model replies gives byte-identical output before and after the change; no classification, risk, template or reply logic changed, so no new blind evaluation was run.</li>
@@ -576,7 +692,7 @@
 <li>If one case fails in this startup step, it is recorded in the audit log and startup continues; that case cannot be closed normally until it is reprocessed.</li>
 </ul>
 <p>Operators: see <code>docs/en/use/limits-and-help.md</code>, &quot;After an upgrade to v0.4.0&quot;.</p>
-<h3 id="what-changed-3">What changed<a class="docs__anchor" href="#what-changed-3" aria-label="Link to this section">#</a></h3>
+<h3 id="what-changed-4">What changed<a class="docs__anchor" href="#what-changed-4" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Verification no longer disappears on its own:</strong> once a case has taken <code>bank_details</code> or <code>identity_change</code>, the class stays through re-runs and relinks. Only an approver or admin can remove it, with a reason; the removal is recorded and lasts through reprocessing. Labels set by the fixed rules cannot be removed.</li>
 <li><strong>A changed field invalidates the check:</strong> a verification task records the values of the fields it depends on. When a re-run or a KYC attachment replacement changes one of them, the task is cancelled with an audit entry and a new task is made. Clicking <strong>Confirm</strong> on an unchanged value keeps the task (it no longer resets a finished check).</li>
@@ -588,7 +704,7 @@
 <li><strong>Editing yes/no and list fields:</strong> on the case page, <strong>Edit</strong> on a yes/no field such as Change requested offers <strong>Yes</strong>, <strong>No</strong> or <strong>No value</strong>, and on a list field such as Document types or Details to change it offers one box per allowed value. These fields could not be saved from the page before. The server&#39;s checks are unchanged.</li>
 <li><strong>Operator guide:</strong> <code>docs/en/use/</code> is a new step-by-step guide for reviewers and approvers: reading a case, risk and verification, checking a reply, roles, limits and help.</li>
 </ul>
-<h3 id="testing-3">Testing<a class="docs__anchor" href="#testing-3" aria-label="Link to this section">#</a></h3>
+<h3 id="testing-4">Testing<a class="docs__anchor" href="#testing-4" aria-label="Link to this section">#</a></h3>
 <p>No new blind evaluation was run for this release (owner decision D5 in the plan): the evaluation scores classification, risk and reply template once per email, and this release does not change those; it changes what people can do afterwards (closing, removing classes, recipients, approvals), which the evaluation does not measure. Instead:</p>
 <ul>
 <li>Unit, integration and browser tests for every new rule (test plan TC-FRD-13–28, TC-DRF-22–28, TC-REV-14–18), including the real migration and the startup step.</li>

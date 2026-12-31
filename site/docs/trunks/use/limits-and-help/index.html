@@ -174,7 +174,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Limits and help</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>Trunks reads email and helps you prepare a response. People decide and act.</p>
 <h2 id="what-trunks-does-not-do">What Trunks does not do<a class="docs__anchor" href="#what-trunks-does-not-do" aria-label="Link to this section">#</a></h2>
@@ -250,7 +250,7 @@
 <ul>
 <li><strong>Cases CSV</strong> and <strong>Actions CSV</strong> on the list page download the cases and suggested actions.</li>
 <li>By default, an email and its case are kept for 5 years from when it arrived. An approver can keep a case longer with a <strong>Retention hold</strong>. See <a href="/docs/trunks/build/retention/">Retention</a>.</li>
-<li>A language model may see the redacted subject, text and sender display name of an email, the redacted text of its attachments, and each attachment&#39;s name and type, to classify it and extract details, depending on how your team set it up. It does not see the contents of a <strong>Possible KYC document</strong>, though it does see that file&#39;s name and type. See <a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a>.</li>
+<li>A language model may see the redacted subject, text and sender display name of an email, the redacted text of its attachments, and each attachment&#39;s name and type, to classify it and extract details, depending on how your team set it up. It does not see the contents of a <strong>Possible KYC document</strong>, though it does see that file&#39;s name and type. It sees nothing at all of an email in which a tax-ID keyword is followed by a number (see <strong>Model not called: may contain a tax ID</strong> in <a href="/docs/trunks/use/risk-and-verification/">Risk and verification</a>). See <a href="/docs/trunks/build/models-and-data-protection/">Models and data protection</a>.</li>
 </ul>
 <h2 id="who-to-ask">Who to ask<a class="docs__anchor" href="#who-to-ask" aria-label="Link to this section">#</a></h2>
 <div class="docs__table" tabindex="0"><table>

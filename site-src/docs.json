@@ -228,10 +228,10 @@
       "id": "trunks",
       "name": "Trunks",
       "role": "Operations Inbox",
-      "version": "v0.5.2",
+      "version": "v0.6.0",
       "source": {
         "repo": "https://github.com/vegeta-labs/trunks",
-        "ref": "efda7c82a7d7f4c86dc8416295d80070f05785ac",
+        "ref": "968ca326b8db0f86d1be996750233104c1af4667",
         "notes": "CHANGELOG.md"
       },
       "groups": [

@@ -189,7 +189,7 @@
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Read a case</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p>Each inbound email becomes one case. Read it in this order: what the email says, what kind of email Trunks thinks it is, the facts it pulled out, who and what it linked it to, and why it rated the risk as it did.</p>
 <p>Trunks can be wrong at every one of these steps. A person remains responsible for every reply and every risk decision.</p>
@@ -229,7 +229,7 @@
 </ul>
 <h3 id="attachments">Attachments<a class="docs__anchor" href="#attachments" aria-label="Link to this section">#</a></h3>
 <p>Each attachment shows its file name, type and two results, for example <strong>MT103_Krillin.txt — txt, scan clean, parse parsed</strong>. <strong>scan</strong> is the virus scan. <strong>parse</strong> is whether Trunks could read the file&#39;s contents.</p>
-<p>A file marked <strong>Possible KYC document</strong> may be an identity document. KYC stands for &quot;know your customer&quot;: the identity checks on investors. Trunks does not send the contents of these files to any model, and it passes them on to your KYC location. The tag next to the file shows how that went:</p>
+<p>A file marked <strong>Possible KYC document</strong> may be an identity document or an investor&#39;s tax form (W-8, W-9, self-certification). KYC stands for &quot;know your customer&quot;: the identity checks on investors. Trunks does not send the contents of these files to any model, and it passes them on to your KYC location. The tag next to the file shows how that went:</p>
 <div class="docs__table" tabindex="0"><table>
 <thead>
 <tr>
@@ -361,6 +361,11 @@
 <td>Legal</td>
 </tr>
 <tr>
+<td>Tax self-certification</td>
+<td>Medium</td>
+<td>Compliance</td>
+</tr>
+<tr>
 <td>Exit distribution</td>
 <td>Medium</td>
 <td>Deal operations</td>
@@ -391,6 +396,7 @@
 <td>Operations</td>
 </tr>
 </tbody></table></div>
+<p><strong>Tax self-certification</strong> is an investor&#39;s own tax form: W-8BEN, W-8BEN-E, W-9, a CRS self-certification or a tax residence declaration. <strong>Tax certificates</strong> are certificates the deal issues, such as EIS or SEIS certificates. When an attachment looks like a tax form, Trunks sets <strong>Tax self-certification</strong> itself, whatever the model says; the form&#39;s contents go to no model and are passed on to your KYC location. When the risk allows it, the reply <strong>Tax form: use the investor portal</strong> asks the investor not to send tax forms or tax numbers by email. Check that your team has passed the form to compliance.</p>
 <h2 id="3-check-the-key-details">3. Check the key details<a class="docs__anchor" href="#3-check-the-key-details" aria-label="Link to this section">#</a></h2>
 <p><strong>Key details</strong> lists the facts Trunks took from the email, such as <strong>Amount</strong>, <strong>Payment date</strong> and <strong>Payment reference</strong>. Which ones appear depends on the email type. For example, <strong>Payment tracking reference (UETR)</strong> is a tracking number for a bank payment.</p>
 <p>Compare each value with the email. Beside each one:</p>

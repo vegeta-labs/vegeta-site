@@ -15,10 +15,10 @@
    "app": "fe9a7cc8940762aadcf0227e0cd21c58ed513f21da5bd5ddff420aa4897d7002"
   },
   "trunks": {
-   "pack": "trunks-demo-v0.5.2.tar.gz",
-   "sha256": "0e285a20941ad3ce42d24c37a413036ee183a0df309f7ee0a7e4cb69c4b4692b",
-   "commit": "efda7c82a7d7f4c86dc8416295d80070f05785ac",
-   "ref": "efda7c82a7d7f4c86dc8416295d80070f05785ac"
+   "pack": "trunks-demo-v0.6.0.tar.gz",
+   "sha256": "865d243449d76ccf2b05f79e0cdf4e3231b7f18a81f7d6ec8e9c4d521476f05b",
+   "commit": "968ca326b8db0f86d1be996750233104c1af4667",
+   "ref": "968ca326b8db0f86d1be996750233104c1af4667"
   }
  },
  "deal": {
@@ -1686,7 +1686,7 @@
    "reply": {
     "template": "payment_wait",
     "to": "yamcha@investors.example",
-    "subject": "Re: B4092ADC",
+    "subject": "Re: 2DBDCBE4",
     "text": "Dear Yamcha,\n\nThank you for letting us know about your payment for Senzu Labs round (your payment reference BU-GTBER3). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1779,7 +1779,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "krillin@investors.example",
-    "subject": "Re: 1F6A84ED",
+    "subject": "Re: A39D3B15",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1805,7 +1805,7 @@
    "reply": {
     "template": "payment_need_evidence",
     "to": "yamcha@investors.example",
-    "subject": "Re: E12C5A2B",
+    "subject": "Re: 475D62F2",
     "text": "Dear Yamcha,\n\nThank you for your email about your payment for Senzu Labs round (your payment reference BU-GTBER3). We have not been able to match it yet. Please send us the payment confirmation from your bank (MT103 or pacs.008), including the UETR, so that we can trace it.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1830,7 +1830,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "korin@senzu-labs.example",
-    "subject": "Re: 9C0B9CAC",
+    "subject": "Re: 28A13DB6",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1855,7 +1855,7 @@
    "reply": {
     "template": "closing_ack",
     "to": "bulma@capsule-angels.example",
-    "subject": "Re: ABD49D40",
+    "subject": "Re: AB4136B6",
     "text": "Thank you for your confirmation. We will be in touch about the next steps for the closing.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1880,7 +1880,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "noreply@esign.example",
-    "subject": "Re: 76AD83E4",
+    "subject": "Re: D700678D",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1905,7 +1905,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "korin@senzu-labs.example",
-    "subject": "Re: 0E227A09",
+    "subject": "Re: 5CC466D9",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1930,7 +1930,7 @@
    "reply": {
     "template": "safe_ack",
     "to": null,
-    "subject": "Re: 5FAB847D",
+    "subject": "Re: EE4B934B",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1955,7 +1955,7 @@
    "reply": {
     "template": "safe_ack",
     "to": null,
-    "subject": "Re: 99A13BD3",
+    "subject": "Re: 1800DFFC",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -1980,7 +1980,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "tien@investors.example",
-    "subject": "Re: 6EC968DA",
+    "subject": "Re: FDF7A4E5",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2005,7 +2005,7 @@
    "reply": {
     "template": "tax_cert_info",
     "to": "krillin@investors.example",
-    "subject": "Re: 70AD78CF",
+    "subject": "Re: 45E32F20",
     "text": "Thank you for your email about tax certificates. Certificates are issued once the scheme has been approved, and we will send yours as soon as it is available.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2030,7 +2030,7 @@
    "reply": {
     "template": "exit_info",
     "to": "son.goku@investors.example",
-    "subject": "Re: 54B9C940",
+    "subject": "Re: 3CA8FA45",
     "text": "Dear Son Goku,\n\nThank you for your question about distributions from Senzu Labs round. We will send you the details as soon as they are confirmed.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2055,7 +2055,7 @@
    "reply": {
     "template": "bank_letter_info",
     "to": "yamcha@investors.example",
-    "subject": "Re: E746F6A0",
+    "subject": "Re: 7418B701",
     "text": "Thank you for your request. We will prepare the letter and send it to you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2080,7 +2080,7 @@
    "reply": {
     "template": "bank_letter_info",
     "to": "krillin@investors.example",
-    "subject": "Re: 490C2DF1",
+    "subject": "Re: BA35F889",
     "text": "Thank you for your request. We will prepare the letter and send it to you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2105,7 +2105,7 @@
    "reply": {
     "template": "account_access_info",
     "to": "tien@investors.example",
-    "subject": "Re: A0029DCF",
+    "subject": "Re: 04388C75",
     "text": "Thank you for your email about access to your account. For your protection, we will confirm any change with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2130,7 +2130,7 @@
    "reply": {
     "template": "complaint_ack",
     "to": "yamcha@investors.example",
-    "subject": "Re: 1F7C11A7",
+    "subject": "Re: B16655DD",
     "text": "Thank you for telling us about this, and we are sorry for the trouble. Your message has been passed to a senior member of the team, who will reply to you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2155,7 +2155,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "yamcha@investors.example",
-    "subject": "Re: 8A054135",
+    "subject": "Re: 4E0E5193",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2201,7 +2201,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "tien@investors.example",
-    "subject": "Re: F6DDB997",
+    "subject": "Re: 0AF36EA5",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2226,7 +2226,7 @@
    "reply": {
     "template": "exit_info",
     "to": "son.goku@investors.example",
-    "subject": "Re: 641A4582",
+    "subject": "Re: 4F0B6981",
     "text": "Dear Son Goku,\n\nThank you for your question about distributions from Snake Way Logistics round. We will send you the details as soon as they are confirmed.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2251,7 +2251,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "krillin@investors.example",
-    "subject": "Re: 99CD9EE3",
+    "subject": "Re: 8642B68C",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2301,7 +2301,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "yamcha@investors.example",
-    "subject": "Re: 8A1AEC97",
+    "subject": "Re: F0533D2C",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2326,7 +2326,7 @@
    "reply": {
     "template": "payment_wait",
     "to": "yamcha@investors.example",
-    "subject": "Re: BBF4BAF0",
+    "subject": "Re: 34FF3760",
     "text": "Dear Yamcha,\n\nThank you for letting us know about your payment for Senzu Labs round (your payment reference BU-GTBER3). Bank transfers can take a few working days to arrive. We will check again and contact you if it has not reached us.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2358,7 +2358,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "yamcha@investors.example",
-    "subject": "Re: FA8990A4",
+    "subject": "Re: CABAC95C",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   },
@@ -2383,7 +2383,7 @@
    "reply": {
     "template": "safe_ack",
     "to": "son.goku@investors.example",
-    "subject": "Re: 33140280",
+    "subject": "Re: 7004407F",
     "text": "Thank you for your email. We have received it and will confirm next steps with you through the contact details we already hold for you.\n\nKestrel Syndicate Operations\n"
    }
   }

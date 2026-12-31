@@ -1,6 +1,6 @@
 # Users and directory
 
-> Trunks v0.5.2. Source: https://github.com/vegeta-labs/trunks/blob/efda7c82a7d7f4c86dc8416295d80070f05785ac/docs/en/users-and-directory.md
+> Trunks v0.6.0. Source: https://github.com/vegeta-labs/trunks/blob/968ca326b8db0f86d1be996750233104c1af4667/docs/en/users-and-directory.md
 
 **This version has no screen for users or for the directory.** An admin manages both through the app's HTTP API
 with `curl`, from a terminal on any machine that can reach the app. The commands on this page are run by the

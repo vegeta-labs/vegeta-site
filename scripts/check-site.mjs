@@ -927,9 +927,9 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
         ? /measured on/
         : n === trunksVersion
           ? new RegExp(`^## v${esc(trunksVersion)}\\b`, 'm')
-          : { 126: /held-out set of 126 emails/, 5.5: /Claude Opus 5\.5/ }[n]
+          : { 157: /held-out set of 157 emails/, 5.5: /Claude Opus 5\.5/ }[n]
     // the held-out set belongs to the measured release (the same as the current one unless the figures are carried forward)
-    if (!proof?.test(n === '126' ? measuredInboxNotes : currentInboxNotes)) fail(`/trunks/ trust note: ${n} is not backed by the current Trunks release`)
+    if (!proof?.test(n === '157' ? measuredInboxNotes : currentInboxNotes)) fail(`/trunks/ trust note: ${n} is not backed by the current Trunks release`)
   }
   // N15: the problem section quotes figures from an external report; they were checked against the report itself
   // (UK Finance, Annual Fraud Report 2026, p. 42: invoice & mandate scam, value £41.3m, 68 per cent on non-personal
@@ -1043,7 +1043,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
     else if (c && !(snapshot?.details?.[c]?.e3?.adopted ?? []).includes(USE_CASE_KIND[id]))
       fail(`/trunks/ use case ${id} opens ${c}, which is not a ${USE_CASE_KIND[id]} email in the demo pack`)
   }
-  // the 18 kinds of email (plan 38 §8): the default configuration, the user docs' table and the page agree.
+  // the kinds of email (plan 38 §8): the default configuration, the user docs' table and the page agree.
   // config/default/cases.yaml gives each kind's risk floor in order; docs/en/use/reading-a-case.md names them as the UI does
   const cfgKinds = [...read(join(TRUNKS, 'config/default/cases.yaml')).matchAll(/\{ id: ([a-z_]+), risk_floor: ([a-z]+), queue: ([a-z_]+) \}/g)].map((m) => ({
     id: m[1],
@@ -1254,7 +1254,7 @@ function faqOf(url, prefix, numbers, count, oneParagraph = true, quoted = {}) {
   }
   // Each trust value is already parsed and validated against its current release metric above.
   const releaseFigureNumbers = new Set(Object.values(trunksTrust).flatMap((value) => value.split(' / ')))
-  const INBOX_FIGURES = { 126: /held-out set of 126 emails/, 5.5: /Claude Opus 5\.5/ }
+  const INBOX_FIGURES = { 157: /held-out set of 157 emails/, 5.5: /Claude Opus 5\.5/ }
   // the kinds of email block's counts are checked against the configuration above, so its numbers are left out here
   for (const [n] of figures(html['/trunks/'].replace(/<div class="kinds" id="case-categories">[\s\S]*?\n {8}<\/div>\n/, ' '))) {
     if (numbering.includes(n) || names[n]) continue
@@ -1859,14 +1859,12 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
   if (tr.reply.template !== 'payment_received') fail('blog: the reply to Son Goku is no longer the paid-in-full one')
   if (ev.ledger !== 'not_received' || ev.reply.template !== 'payment_wait' || ev.source !== 'mt103')
     fail('blog: Yamcha\'s MT103 no longer shows "not fully received" with the reply that transfers take a few days')
-  if (!/^\s*\| Malicious bank-detail changes or look-alike senders rated high \|[^|]*\|\s*100% \(18\/18\)\s*\|/m.test(currentInboxNotes))
-    fail('blog: 18 of 18 is not in the Trunks release notes')
-  if (!/^\s*\| Contact, commitment and deal linked correctly \|[^|]*\|\s*[\d.]+% \(123\/125\)\s*\|/m.test(currentInboxNotes))
-    fail('blog: 123 of 125 is not in the Trunks release notes')
+  if (!/^\s*\| Malicious bank-detail changes or look-alike senders rated high \|[^|]*\|\s*100% \(11\/11\)\s*\|/m.test(currentInboxNotes))
+    fail('blog: 11 of 11 is not in the Trunks release notes')
+  if (!/^\s*\| Contact, commitment and deal linked correctly \|[^|]*\|\s*[\d.]+% \(147\/153\)\s*\|/m.test(currentInboxNotes))
+    fail('blog: 147 of 153 is not in the Trunks release notes')
   // the article labels these as measured on the measured release, so they are held to that release's notes
-  if (!/held-out set of 126 emails/.test(measuredInboxNotes)) fail('blog: 126 is not in the Trunks release notes')
-  if (!/in both blind sets the qualifying samples were pacs\.008/.test(measuredInboxNotes))
-    fail('blog: the pacs.008 coverage note is not in the Trunks release notes')
+  if (!/held-out set of 157 emails/.test(measuredInboxNotes)) fail('blog: 157 is not in the Trunks release notes')
   if (!read(join(TRUNKS, 'docs/en/security-model.md')).includes('default 24 hours')) fail('blog: 24 hours is not the Trunks default')
   // the rule came with v0.4.0; the current role table must still give it to approvers and admins only
   if (!read(join(TRUNKS, 'docs/en/use/roles.md')).includes('| Close a case that is not ready to close, with a reason | No | Yes | Yes |'))
@@ -1907,7 +1905,7 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       ...moneyOf(quoted),
       ...moneyOf(`${ev.amount} ${ev.cashDue}`),
       ...`${tr.reply.text} ${ev.reference}`.match(/BU-\w+/g).flatMap((r) => r.match(/\d+/g) ?? []),
-      ...`24 126 5.5 18 123 125 103 008 ${trunksVersion} ${trunksMeasuredVersion}`.split(' '),
+      ...`24 157 5.5 11 147 153 103 008 ${trunksVersion} ${trunksMeasuredVersion}`.split(' '),
     ],
     figures: {
       inbox: `Trunks inbox with ${count(inboxMails.length)} emails. The first, ${inboxMails[0].subject} from ${inboxMails[0].fromName}, is selected.`,
@@ -1930,11 +1928,10 @@ if (clips.length) fail('obsolete step clips remain: ' + clips.map((f) => relativ
       'It has no connection to your bank and cannot stop a payment',
       'An approver or admin can still close a case with its task open, giving a reason',
       'a taken-over mailbox would pass',
-      'One run with one model, Claude Opus 5.5, on 126 test emails that development never read',
+      'One run with one model, Claude Opus 5.5, on 157 test emails that development never read',
       `measured on v${trunksMeasuredVersion}`,
-      'rated high in 18 of 18',
-      'linked correctly in 123 of 125',
-      'were all pacs.008',
+      'rated high in 11 of 11',
+      'linked correctly in 147 of 153',
       `Trunks v${trunksVersion} runs on your own server with Docker`,
     ],
   })

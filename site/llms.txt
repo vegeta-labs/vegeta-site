@@ -51,7 +51,7 @@
 
 - [Release notes](https://vegeta-ops.vercel.app/docs/goten/release-notes.md)
 
-## Trunks v0.5.2: Use it
+## Trunks v0.6.0: Use it
 
 - [Overview](https://vegeta-ops.vercel.app/docs/trunks.md)
 - [Walk the demo](https://vegeta-ops.vercel.app/docs/trunks/use/getting-started.md)
@@ -61,7 +61,7 @@
 - [Roles](https://vegeta-ops.vercel.app/docs/trunks/use/roles.md)
 - [Limits and help](https://vegeta-ops.vercel.app/docs/trunks/use/limits-and-help.md)
 
-## Trunks v0.5.2: Run and build
+## Trunks v0.6.0: Run and build
 
 - [Overview](https://vegeta-ops.vercel.app/docs/trunks/build.md)
 - [Quick start](https://vegeta-ops.vercel.app/docs/trunks/build/quickstart.md)
@@ -77,7 +77,7 @@
 - [Retention](https://vegeta-ops.vercel.app/docs/trunks/build/retention.md)
 - [Backup and upgrade](https://vegeta-ops.vercel.app/docs/trunks/build/backup-and-upgrade.md)
 
-## Trunks v0.5.2: Releases
+## Trunks v0.6.0: Releases
 
 - [Release notes](https://vegeta-ops.vercel.app/docs/trunks/release-notes.md)
 

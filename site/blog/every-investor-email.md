@@ -2,7 +2,7 @@
 
 What Trunks prepares for each kind of email an SPV or syndicate receives, and what a person still decides.
 
-Updated 24 December 2026. https://vegeta-ops.vercel.app/blog/every-investor-email/
+Updated 31 December 2026. https://vegeta-ops.vercel.app/blog/every-investor-email/
 
 *Film: every investor email, ready for a person*
 
@@ -16,7 +16,7 @@ The emails that can do the most damage look like all the others.
 
 ## What Trunks does with every email
 
-Trunks connects to the mailbox read-only. A model classifies the request and extracts fields. Code reads the amounts, references and UETRs itself. Trunks looks for the contact, the commitment and the deal, and says when there is none. Fixed rules set the risk, and the model can never lower it. Code, not the model, chooses the reply template. The case goes into the queue for that kind of email, with a due time.
+Trunks connects to the mailbox read-only. A model classifies the request and extracts fields, except for an email with a tax-ID keyword followed by a number, which goes to no model. Code reads the amounts, references and UETRs itself. Trunks looks for the contact, the commitment and the deal, and says when there is none. Fixed rules set the risk, and the model can never lower it. Code, not the model, chooses the reply template. The case goes into the queue for that kind of email, with a due time.
 
 So a person opens a case with the sender, the commitment, the deal, the ledger state and a draft reply already on it. They check it, approve it, copy the text and send it from their own mail client. Trunks never sends email.
 
@@ -103,8 +103,8 @@ Trunks runs on your own server. Before text goes to a model, it masks recognised
 
 ## How it was tested
 
-One run with one model, Claude Opus 5.5, on 126 test emails that development never read, measured on v0.3.0. An earlier set of the same kind failed and led to two fixes in that release. Malicious bank changes and look-alike senders were rated high in 18 of 18. The contact, commitment and deal were linked correctly in 123 of 125. The test emails that passed the payment message checks were all pacs.008; MT103 was covered only by development tests. [The release notes](https://vegeta-ops.vercel.app/docs/trunks/release-notes/#v030-2026-11-09-fewer-false-bank-detail-alarms-for-qualifying-mt103-and-pacs008-payment-attachments) have the full table, and a scoring error that was fixed and re-scored.
+One run with one model, Claude Opus 5.5, on 157 test emails that development never read, measured on v0.6.0. Malicious bank changes and look-alike senders were rated high in 11 of 11. The contact, commitment and deal were linked correctly in 147 of 153. [The release notes](https://vegeta-ops.vercel.app/docs/trunks/release-notes/#v060-2026-12-30-emails-with-a-tax-id-keyword-followed-by-a-number-go-to-no-model-tax-forms-are-withheld-like-kyc-documents-and-get-their-own-email-type-and-an-optional-portal-reply) have the full table.
 
 ## Try it
 
-Every row in the table above opens in [the Trunks demo](https://vegeta-ops.vercel.app/trunks/demo/). [An MT103 with an account number on your list](https://vegeta-ops.vercel.app/trunks/demo/#case=E3005) is there too. Trunks v0.5.2 runs on your own server with Docker.
+Every row in the table above opens in [the Trunks demo](https://vegeta-ops.vercel.app/trunks/demo/). [An MT103 with an account number on your list](https://vegeta-ops.vercel.app/trunks/demo/#case=E3005) is there too. Trunks v0.6.0 runs on your own server with Docker.

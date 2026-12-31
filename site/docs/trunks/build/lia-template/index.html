@@ -177,7 +177,7 @@ for some or all of the processing. The structure follows the three-part test: pu
           </details>
           <p class="docs__kicker"><a href="/docs/trunks/">Trunks</a></p>
           <h1 class="docs__title">Legitimate interests assessment (LIA): template</h1>
-          <p class="docs__version">v0.5.2</p>
+          <p class="docs__version">v0.6.0</p>
           <div class="docs__body" id="text" tabindex="-1">
 <p><strong>For the organisation that deploys Trunks</strong>, if it relies on legitimate interests (UK GDPR Article 6(1)(f))
 for some or all of the processing. The structure follows the three-part test: purpose, necessity and balancing.</p>
@@ -265,7 +265,7 @@ the retention table there apply here too.</p>
 </tr>
 <tr>
 <td>Is only the data needed processed?</td>
-<td>The model receives redacted text only. Possible-KYC attachment content goes to no model. Exports and events carry a fixed list of fields, and bank accounts as the last four digits. Images and scans are never read (no OCR). Small inline signature images within <code>kyc.inline_image</code> stay in the stored email instead of being transferred (so would an ID image scaled down to fit the limits).</td>
+<td>The model receives redacted text only. Possible-KYC attachment content (tax forms included) goes to no model, nor does an email in which a tax-ID keyword is followed by a number. Exports and events carry a fixed list of fields, and bank accounts as the last four digits. Images and scans are never read (no OCR). Small inline signature images within <code>kyc.inline_image</code> stay in the stored email instead of being transferred (so would an ID image scaled down to fit the limits).</td>
 <td>[to complete]</td>
 </tr>
 <tr>
